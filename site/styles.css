@@ -1,17 +1,19 @@
+@import url("./vendor/radix-colors/gray.css");
+@import url("./vendor/radix-colors/gray-dark.css") (prefers-color-scheme: dark);
+
 :root {
   color-scheme: light dark;
   --background: #ffffff;
   --text: #000000;
-  --muted: #666666;
-  --line: #dddddd;
+  --muted: var(--gray-11, #666666);
+  --line: var(--gray-6, #dddddd);
+  --hover: color-mix(in srgb, var(--text) 5%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #000000;
     --text: #ffffff;
-    --muted: #aaaaaa;
-    --line: #333333;
   }
 }
 
@@ -72,7 +74,8 @@ ul {
 
 h1 {
   margin-bottom: 0.15rem;
-  font-size: 1.3rem;
+  font-size: clamp(1.55rem, 4vw, 1.9rem);
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -94,7 +97,7 @@ h3 {
 
 p,
 li {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .intro {
@@ -115,6 +118,23 @@ a {
 
 a:hover {
   text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+a.project:hover,
+a.project:focus-visible {
+  background: var(--hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.project {
+    transition: background-color 140ms ease;
+  }
 }
 
 .experience,
@@ -188,12 +208,13 @@ article ul {
     display: block;
   }
 
-  .experience-item {
+  .experience .experience-item {
     display: block;
   }
 
   .experience-item span {
     display: block;
+    white-space: normal;
     margin-top: 0.1rem;
   }
 
