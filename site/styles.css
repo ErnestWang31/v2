@@ -1,20 +1,14 @@
-@import url("./vendor/radix-colors/gray.css");
-@import url("./vendor/radix-colors/gray-dark.css") (prefers-color-scheme: dark);
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;550;600&display=swap");
 
 :root {
-  color-scheme: light dark;
-  --background: #ffffff;
-  --text: #000000;
-  --muted: var(--gray-11, #666666);
-  --line: var(--gray-6, #dddddd);
-  --hover: color-mix(in srgb, var(--text) 5%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --text: #ffffff;
-  }
+  color-scheme: light;
+  --sky-0: #81b3d6;
+  --sky-1: #bad5e5;
+  --sky-2: #e3edf0;
+  --text: #0e1724;
+  --muted: #0e1724;
+  --line: rgba(14, 23, 36, 0.18);
+  --hover: rgba(14, 23, 36, 0.05);
 }
 
 * {
@@ -27,9 +21,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background: var(--sky-1);
   color: var(--text);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -43,25 +37,17 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("./interstellar-bg.jpg") center bottom / cover no-repeat;
-  filter: grayscale(1) contrast(1.08);
-  opacity: 0.06;
-  transform: scale(1.35);
+  background:
+    radial-gradient(ellipse at 12% 55%, var(--sky-2), transparent 70%),
+    linear-gradient(165deg, var(--sky-0) 0%, var(--sky-1) 52%, var(--sky-2) 100%);
 }
 
 main {
   position: relative;
   z-index: 1;
-  width: min(100% - 40px, 620px);
+  width: min(100% - 48px, 640px);
   margin: 0 auto;
-  padding: 12vh 0 10vh;
-}
-
-@media (prefers-color-scheme: dark) {
-  body::before {
-    filter: grayscale(1) contrast(1.18);
-    opacity: 0.14;
-  }
+  padding: clamp(64px, 11vh, 128px) 0 80px;
 }
 
 h1,
@@ -73,26 +59,29 @@ ul {
 }
 
 h1 {
-  margin-bottom: 0.15rem;
-  font-size: clamp(1.55rem, 4vw, 1.9rem);
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(3rem, 7vw, 4rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 h2 {
   margin: 3rem 0 1rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--muted);
 }
 
 h3 {
   margin: 2rem 0 0.4rem;
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
 }
 
 p,
@@ -112,7 +101,8 @@ li {
 
 a {
   color: inherit;
-  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
   text-underline-offset: 3px;
 }
 
@@ -157,7 +147,7 @@ a.project:focus-visible {
 
 .experience-item span {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .project {
@@ -170,8 +160,8 @@ a.project:focus-visible {
 }
 
 .project span {
-  font-size: 0.85rem;
-  white-space: nowrap;
+  font-size: 0.9rem;
+  white-space: normal;
 }
 
 .links {
@@ -183,7 +173,7 @@ a.project:focus-visible {
 .back {
   display: inline-block;
   margin-bottom: 2.5rem;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 article img,
@@ -221,5 +211,31 @@ article ul {
   .project span {
     display: block;
     margin-top: 0.1rem;
+  }
+}
+
+/* Content stays directly on the sky, with simple rules instead of panels. */
+.muted {
+  max-width: 36rem;
+}
+
+.project > div,
+.experience-item a {
+  font-weight: 500;
+}
+
+.project span,
+.experience-item span {
+  text-align: right;
+}
+
+article h1 {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+@media (max-width: 480px) {
+  .project span,
+  .experience-item span {
+    text-align: left;
   }
 }
