@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Harmonic actuator — Ernest Wang</title><meta name="description" content="A custom 3D-printed strain-wave actuator designed for the U robotic arm." /><link rel="stylesheet" href="/styles.css?v=img-5" /><script src="/sky.js?v=img-5"></script>
+</head>
+<body><main><a class="back" href="/portfolio/">← Ernest Wang</a><article>
+  <h1>Harmonic actuator</h1><p class="muted">Custom strain-wave actuator for the U arm</p>
+  <figure class="plate hero"><img src="/assets/harmonic.png" alt="Harmonic actuator assembly" style="--zoom: 1.25" /></figure>
+
+  <p>A compact strain-wave (harmonic) actuator I designed and 3D-printed for the <a href="/portfolio/Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a>. A wave generator flexes a thin flexspline against a rigid circular spline. The two differ by only a few teeth, which gives a big reduction in a small, nearly backlash-free package.</p>
+
+  <figure><div class="plate" style="aspect-ratio: 16 / 10"><img src="/assets/harmonic/exploded.webp" alt="Exploded view of the custom strain-wave actuator" /></div><figcaption>Exploded view of the custom actuator</figcaption></figure>
+
+  <h2>Testing</h2>
+  <p>I tested the printed actuator against a dial indicator. For the precision and accuracy the arm needed, I moved it to off-the-shelf MINIS11 harmonic reducers.</p>
+  <div class="gallery tall">
+    <figure><div class="plate photo" style="aspect-ratio: 592 / 720"><video src="/assets/harmonic/test.mp4" poster="/assets/harmonic/test.jpg" autoplay muted loop playsinline aria-label="Dial indicator test of the custom actuator"></video></div><figcaption>Dial indicator test of the custom actuator</figcaption></figure>
+    <figure><div class="plate" style="aspect-ratio: 592 / 720"><img src="/assets/harmonic/ots.webp" alt="Off-the-shelf harmonic reducer" /></div><figcaption>Off-the-shelf harmonic reducer used in the arm</figcaption></figure>
+  </div>
+  <figure><div class="plate" style="aspect-ratio: 16 / 10"><img src="/assets/harmonic-parts.png" alt="Harmonic actuator components" /></div><figcaption>Components laid out before assembly</figcaption></figure>
+
+  <h2>Choosing a reduction</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Type</th><th>Typical ratio</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td>Planetary</td><td>5–10 : 1</td><td>Common, compact, good torque density. A great default.</td></tr>
+      <tr><td>Cycloidal</td><td>10–20 : 1</td><td>Strong and durable, but bulkier and less efficient.</td></tr>
+      <tr><td>Harmonic</td><td>50–100 : 1</td><td>Precise and compact, but expensive and less impact-resistant.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Many robot designers are moving toward lower reductions, or quasi-direct drive. That cuts mechanical impedance and makes the joint more responsive, but the motor then has to produce more of the torque itself. My <a href="/portfolio/Projects/Wolfrom-Actuator/">Wolfrom actuator</a> sits between the two: 38.4:1 in one stage that you can still backdrive.</p>
+</article></main></body></html>

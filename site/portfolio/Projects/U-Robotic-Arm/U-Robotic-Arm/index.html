@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>U robotic arm — Ernest Wang</title><meta name="description" content="A desktop robotic arm with harmonic-drive joints, custom PCBs and FOC control." /><link rel="stylesheet" href="/styles.css?v=img-5" /><script src="/sky.js?v=img-5"></script>
+</head>
+<body><main><a class="back" href="/portfolio/">← Ernest Wang</a><article>
+  <h1>U robotic arm</h1><p class="muted">Desktop robotic arm · 38.5 cm reach</p>
+
+  <figure class="plate hero"><img src="/assets/robotic-arm.png" alt="U robotic arm render" /></figure>
+
+  <p>Inspired by Tony Stark's Dum-E and U, this arm explores practical robotic help on a desk. It's a full-stack project, covering mechanical design, custom electronics, firmware, kinematics and controls.</p>
+
+  <dl class="specs">
+    <div><dt>Reach</dt><dd>38.5 cm</dd></div>
+    <div><dt>Static load</dt><dd>2 kg</dd></div>
+    <div><dt>Repeatability</dt><dd>0.04 mm</dd></div>
+    <div><dt>Joints</dt><dd>NEMA 17 + 50:1 harmonic</dd></div>
+    <div><dt>Controller</dt><dd>STM32F4 · FreeRTOS</dd></div>
+    <div><dt>Peak joint torque</dt><dd>14.31 N·m</dd></div>
+  </dl>
+
+  <figure><div class="plate photo" style="aspect-ratio: 16 / 9"><video src="/assets/arm/arm.mp4" poster="/assets/arm/arm.jpg" autoplay muted loop playsinline aria-label="The arm moving on a desk"></video></div><figcaption>Joint motion test</figcaption></figure>
+
+  <h2>Actuators</h2>
+  <p>I first planned to use custom 3D-printed strain-wave actuators. I switched to off-the-shelf MINIS11 harmonic reducers to get the precision and accuracy the arm needed. The custom actuator lives on as its own project: see the <a href="/portfolio/Projects/Harmonic-Actuator/">harmonic actuator</a>.</p>
+
+  <h2>Electronics</h2>
+  <p>I designed two PCBs from the ground up. The main controller is STM32F4-based, with an OLED screen and CAN bus, running FreeRTOS with prioritized, multi-threaded tasks. Each joint has an STM32F1-based NEMA 17 stepper driver with a Hall-effect sensor.</p>
+  <div class="gallery">
+    <figure><div class="plate"><img src="/assets/arm/pcb-main-design.webp" alt="Main controller board layout" /></div><figcaption>Main controller, layout</figcaption></figure>
+    <figure><div class="plate"><img src="/assets/arm/pcb-main.webp" alt="Assembled main controller board with OLED" /></div><figcaption>Main controller, assembled</figcaption></figure>
+    <figure><div class="plate"><img src="/assets/arm/pcb-driver-design.webp" alt="Stepper driver board layout" /></div><figcaption>Motor driver, layout</figcaption></figure>
+    <figure><div class="plate"><img src="/assets/arm/pcb-driver.webp" alt="Assembled stepper driver board" /></div><figcaption>Motor driver, assembled</figcaption></figure>
+  </div>
+
+  <h2>Calculations</h2>
+  <h3>Link lengths</h3>
+  <figure><div class="plate" style="aspect-ratio: 4 / 3"><img src="/assets/arm/links.webp" alt="Arm with labelled link lengths" /></div></figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Segment</th><th>Length</th></tr></thead>
+    <tbody>
+      <tr><td>L<sub>arm</sub></td><td>146 mm</td></tr>
+      <tr><td>L<sub>elbow</sub></td><td>52 mm</td></tr>
+      <tr><td>L<sub>forearm</sub></td><td>115 mm</td></tr>
+      <tr><td>L<sub>wrist</sub></td><td>72 mm</td></tr>
+      <tr><td><strong>Total reach</strong></td><td><strong>385 mm</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Static torque</h3>
+  <p>The worst case is a 3 kg payload with the arm fully extended. Static torque at the base joint is the sum of each mass times its lever arm:</p>
+  <div class="eq">
+    <div>τ = Σ m<sub>i</sub> · g · r<sub>i</sub></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Source</th><th>Torque</th></tr></thead>
+    <tbody>
+      <tr><td>Payload</td><td>9.981 N·m</td></tr>
+      <tr><td>Wrist</td><td>0.31 N·m</td></tr>
+      <tr><td>Forearm</td><td>0.27 N·m</td></tr>
+      <tr><td>Elbow</td><td>0.085 N·m</td></tr>
+      <tr><td>Arm</td><td>0.11 N·m</td></tr>
+      <tr><td>Total static</td><td>12.11 N·m</td></tr>
+      <tr><td>+ Dynamic</td><td>+2.2 N·m</td></tr>
+      <tr><td><strong>Worst case</strong></td><td><strong>14.31 N·m</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>Each NEMA 17 holds 0.35 N·m, and gives about 0.28 N·m at 300 rpm. Torque falls off fast above 1,000 rpm. Through a 50:1 reducer, the motor-side torque the worst case asks for is:</p>
+  <div class="eq">
+    <div><span class="frac"><span>14.31</span><span>50</span></span> = <strong>0.286 N·m</strong> at the motor</div>
+  </div>
+
+  <h3>FEA</h3>
+  <p>L<sub>arm</sub> sees the highest torque. It's ABS (ρ ≈ 1,040 kg/m³, E ≈ 2.1 GPa), loaded with the equivalent downward force:</p>
+  <div class="eq">
+    <div>F = <span class="frac"><span>14.31 N·m</span><span>0.03 m</span></span> = 477 N</div>
+    <div>σ<sub>max</sub> = 25 MPa &nbsp;&lt;&nbsp; 40 MPa ABS yield &nbsp; (SF ≈ 1.6)</div>
+  </div>
+  <figure><div class="plate" style="aspect-ratio: 16 / 10"><img src="/assets/arm/fea.webp" alt="FEA stress plot of the upper arm link" /></div></figure>
+
+  <h2>Results</h2>
+  <p>The arm held a 2 kg static load and returned to position within 0.04 mm on a dial indicator.</p>
+  <div class="gallery three">
+    <figure><div class="plate photo"><img src="/assets/arm/arm-photo.jpg" alt="The arm holding a 2 kg load" /></div><figcaption>2 kg static load</figcaption></figure>
+    <figure><div class="plate photo"><img src="/assets/arm/repeat-a.jpg" alt="Dial indicator against the arm" /></div><figcaption>Repeatability test</figcaption></figure>
+    <figure><div class="plate photo"><img src="/assets/arm/repeat-b.jpg" alt="Dial indicator reading after a repeated move" /></div><figcaption>0.04 mm repeatability</figcaption></figure>
+  </div>
+
+  <h2>Software and control</h2>
+  <p>Each joint runs field-oriented control that tracks step position commands. Position error drives velocity, which produces sinusoidal phase currents and torque, so the joints react quickly.</p>
+  <figure><div class="plate chart"><img src="/assets/arm/foc.webp" alt="FOC position tracking, velocity, phase current and error plots" /></div><figcaption>FOC tracking step commands</figcaption></figure>
+  <figure><div class="plate chart"><img src="/assets/arm/ik.webp" alt="Inverse kinematics solution in 3D" /></div><figcaption>Jacobian inverse kinematics</figcaption></figure>
+  <figure><div class="plate chart"><img src="/assets/arm/pid.webp" alt="Single joint PID simulation" /></div><figcaption>Single-joint PID simulation</figcaption></figure>
+  <ul>
+    <li>Forward kinematics and Jacobian inverse kinematics</li>
+    <li>Motion planning and joint control</li>
+    <li>Encoder calibration and stepper motor control</li>
+  </ul>
+</article></main></body></html>

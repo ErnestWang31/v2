@@ -533,3 +533,180 @@ thead th {
     font-size: 0.95rem;
   }
 }
+
+/* Video loops sit in plates like images */
+.plate video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+
+.plate.photo {
+  background: #1b2430;
+}
+
+.gallery.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery.three .plate {
+  aspect-ratio: 3 / 4;
+}
+
+article ol {
+  padding-left: 1.3rem;
+}
+
+article li + li {
+  margin-top: 0.25rem;
+}
+
+article h2 {
+  margin-top: 3.5rem;
+}
+
+@media (max-width: 560px) {
+  .gallery.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .gallery.three figcaption {
+    font-size: 0.75rem;
+  }
+}
+
+/* Galleries: every plate in a row shares one shape */
+.gallery .plate {
+  aspect-ratio: 4 / 3 !important;
+}
+
+.gallery.tall .plate {
+  aspect-ratio: 4 / 5 !important;
+}
+
+.gallery.three .plate {
+  aspect-ratio: 3 / 4 !important;
+}
+
+.gallery .plate.chart {
+  display: grid;
+  padding: 0;
+}
+
+.gallery .plate.chart img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 5%;
+  object-fit: contain;
+}
+
+/* Homepage grid: featured row, then rows of two and three */
+.project-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.card {
+  grid-column: span 3;
+}
+
+.card.featured {
+  grid-column: 1 / -1;
+}
+
+.card.third {
+  grid-column: span 2;
+}
+
+.card.third .card-meta {
+  display: block;
+}
+
+.card.third .card-tag {
+  display: block;
+  margin-top: 0.1rem;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .card.third {
+    grid-column: 1 / -1;
+  }
+
+  .card.third .card-meta {
+    display: flex;
+  }
+
+  .card.third .card-tag {
+    margin-top: 0;
+    text-align: right;
+  }
+}
+
+/* Simple list: small thumbnail beside each project */
+.project.thumbed {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+.project.thumbed .thumb {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.9), transparent 70%),
+    var(--plate);
+  box-shadow: inset 0 0 0 1px var(--plate-edge), 0 1px 2px rgba(14, 23, 36, 0.08);
+}
+
+.project.thumbed .thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  object-fit: contain;
+  scale: var(--zoom, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project.thumbed .thumb img {
+    transition: transform 240ms ease;
+  }
+
+  a.project.thumbed:hover .thumb img {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 480px) {
+  .project.thumbed {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0 0.85rem;
+  }
+
+  .project.thumbed .thumb {
+    width: 3rem;
+    grid-row: span 2;
+  }
+
+  .project.thumbed span:not(.thumb) {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Cycloidal actuator — Ernest Wang</title><meta name="description" content="A custom two-stage cycloidal actuator prototype with a generated disk profile." /><link rel="stylesheet" href="/styles.css?v=img-5" /><script src="/sky.js?v=img-5"></script>
+</head>
+<body><main><a class="back" href="/portfolio/">← Ernest Wang</a><article>
+  <h1>Cycloidal actuator</h1><p class="muted">Two-stage cycloidal reducer · prototype</p>
+
+  <figure class="plate hero"><img src="/assets/cycloidal/disk.webp" alt="Cycloidal disks mounted on a BLDC motor" /></figure>
+
+  <p>A custom cycloidal actuator built around a 5010-class BLDC with an integrated encoder. The motor drives an eccentric cam that makes the first-stage disk orbit inside a fixed ring of 16 rollers. That orbit becomes oscillating motion, and a second stage of output rollers turns it into smooth, continuous output torque.</p>
+  <p>Running two stages spreads the force over more contact points. That raises torque and lowers stress on each lobe.</p>
+
+  <dl class="specs">
+    <div><dt>Ratio</dt><dd>16 : 1</dd></div>
+    <div><dt>Disk</dt><dd>15 lobes</dd></div>
+    <div><dt>Rollers</dt><dd>16, press-fit</dd></div>
+    <div><dt>Outer diameter</dt><dd>70 mm</dd></div>
+    <div><dt>Eccentricity</dt><dd>1.25 mm</dd></div>
+    <div><dt>Motor</dt><dd>5010 BLDC + encoder</dd></div>
+  </dl>
+
+  <div class="gallery">
+    <figure><div class="plate"><img src="/assets/cycloidal/assembly.webp" alt="Assembled cycloidal actuator" /></div><figcaption>Assembled actuator</figcaption></figure>
+    <figure><div class="plate"><img src="/assets/cycloidal/housing.webp" alt="Housing with 16 press-fit rollers" /></div><figcaption>Fixed housing with 16 press-fit rollers</figcaption></figure>
+  </div>
+
+  <h2>Fixed roller housing</h2>
+  <p>Each roller is a non-rotating cam follower. As the disk orbits, it presses against the rollers, and the reaction force drives the output.</p>
+
+  <h2>Generating the profile</h2>
+  <p>I generated the cycloidal disk shape from the 1.25 mm eccentricity and the roller pitch circle, then exported it as a DXF ready for CAM machining.</p>
+  <figure><div class="plate square" style="max-width: 420px"><img src="/assets/cycloidal/profile.webp" alt="Generated cycloidal disk profile" /></div><figcaption>Generated 15-lobe profile inside the roller circle</figcaption></figure>
+
+  <p>Compare with the <a href="/portfolio/Projects/Harmonic-Actuator/">harmonic actuator</a> and the <a href="/portfolio/Projects/Wolfrom-Actuator/">Wolfrom actuator</a>.</p>
+</article></main></body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Wheel-legged robot — Ernest Wang</title><meta name="description" content="A self-balancing wheel-legged robot with 5-bar legs and torque-transparent BLDC control." /><link rel="stylesheet" href="/styles.css?v=img-5" /><script src="/sky.js?v=img-5"></script>
+</head>
+<body><main><a class="back" href="/portfolio/">← Ernest Wang</a><article>
+  <h1>Wheel-legged robot</h1><p class="muted">Wheels for efficiency, legs for adaptability</p>
+
+  <figure class="plate hero"><img src="/assets/wheel-legged/v2-cad.webp" alt="Wheel-legged robot with two 5-bar legs" /></figure>
+
+  <p>Inspired by recent research on hybrid locomotion, this robot is a more efficient alternative to walking. Wheels give it speed, and legs let it handle obstacles. It runs full-stack, torque-transparent control.</p>
+  <ul>
+    <li><strong>Mechanical:</strong> 5-bar legs on a lightweight 3D-printed frame</li>
+    <li><strong>Control:</strong> LQR balance plus PID leg control, with torque from FOC drivers</li>
+    <li><strong>Integration:</strong> STM32 motor boards and an ESP32 main controller over CAN</li>
+  </ul>
+
+  <div class="gallery">
+    <figure><div class="plate photo" style="aspect-ratio: 524 / 278"><video src="/assets/wheel-legged/drive.mp4" poster="/assets/wheel-legged/drive.jpg" autoplay muted loop playsinline aria-label="Robot driving off a ramp"></video></div><figcaption>Driving off a step</figcaption></figure>
+    <figure><div class="plate photo" style="aspect-ratio: 800 / 498"><video src="/assets/wheel-legged/jump.mp4" poster="/assets/wheel-legged/jump.jpg" autoplay muted loop playsinline aria-label="Robot jumping"></video></div><figcaption>Jumping</figcaption></figure>
+  </div>
+
+  <dl class="specs">
+    <div><dt>Mass per leg</dt><dd>287 g <span class="note">(target &lt;300)</span></dd></div>
+    <div><dt>Cost per leg</dt><dd>$110 <span class="note">(target $100)</span></dd></div>
+    <div><dt>Robot mass</dt><dd>~1 kg</dd></div>
+    <div><dt>Hip torque needed</dt><dd>1.86 N·m</dd></div>
+    <div><dt>Hip stall, measured</dt><dd>2.4 N·m</dd></div>
+    <div><dt>Leg FOS</dt><dd>~5</dd></div>
+  </dl>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li><strong>Load:</strong> carry body weight plus static and dynamic loads</li>
+    <li><strong>Control:</strong> controllable DOFs for leg extension and rotation</li>
+    <li><strong>Cost:</strong> under $100 per leg, keeping the robot under $400</li>
+    <li><strong>Weight:</strong> under 300 g per leg and under 1 kg for the whole robot</li>
+    <li><strong>Backdrivability:</strong> actuators must be backdrivable</li>
+    <li><strong>Manufacturing:</strong> printable on a Bambu Lab A1</li>
+  </ul>
+
+  <h2>Choosing a leg</h2>
+  <figure><div class="plate chart"><img src="/assets/wheel-legged/concepts.webp" alt="Serial, 5-bar and 4-bar leg concepts" /></div><figcaption>Serial, 5-bar parallel, and 4-bar coupled legs</figcaption></figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Serial</th><th>5-bar parallel</th><th>4-bar coupled</th></tr></thead>
+    <tbody>
+      <tr><td>Load</td><td>On each joint</td><td>Shared per actuator</td><td>Through linkages</td></tr>
+      <tr><td>DOF</td><td>Full</td><td>2</td><td>1</td></tr>
+      <tr><td>Sizing</td><td>Each takes full torque</td><td>Actuators share load</td><td>Linkage gives ratio</td></tr>
+      <tr><td>Cost</td><td>Most, strongest</td><td>2 smaller actuators</td><td>1 actuator, few parts</td></tr>
+      <tr><td>Size</td><td>Bulky</td><td>Compact</td><td>Compact</td></tr>
+    </tbody>
+  </table></div>
+  <p>I chose the 5-bar: a 2-DOF planar linkage with two motor-driven cranks, two couplers and a ground link. Both hip motors share the load, and the wheel can move both vertically and fore-aft.</p>
+
+  <h2>Motor sizing</h2>
+  <h3>Wheel motors</h3>
+  <p>I modeled the robot as an inverted pendulum. The wheel motors have to supply balancing torque, climb slopes and accelerate. The model ignores wheel inertia (light wheels) and reflected inertia (direct-drive BLDC), and uses the small-angle approximation.</p>
+  <div class="eq">
+    <div>τ<sub>wheel</sub> = <span class="frac"><span>Mgr</span><span>2</span></span> θ + <span class="frac"><span>Mgr</span><span>2</span></span> sin α + <span class="frac"><span>Mr</span><span>2</span></span> a</div>
+    <div>Balance: <span class="frac"><span>1 · 9.81 · 0.035</span><span>2</span></span> · 0.436 = 0.0748 N·m</div>
+    <div>Slope (20°): <span class="frac"><span>1 · 9.81 · 0.035</span><span>2</span></span> · sin 20° = 0.0587 N·m</div>
+    <div>Acceleration (1 m/s²): <span class="frac"><span>1 · 0.035</span><span>2</span></span> · 1.0 = 0.0175 N·m</div>
+    <div>× 2 dynamic factor = <strong>0.30 N·m</strong> per wheel</div>
+  </div>
+  <p class="note">M = 1 kg, r = 35 mm, θ = 25° tilt.</p>
+
+  <h3>Hip motors</h3>
+  <p>The wheel carries the robot's weight, so each foot sees a vertical support force. The leg Jacobian maps that force back to the crank torques. I swept every allowed crank angle pair and computed the foot position, Jacobian and torques for each configuration.</p>
+  <div class="eq">
+    <div>F<sub>support</sub> = [ 0, &nbsp;<span class="frac"><span>mg</span><span>N<sub>legs</sub></span></span> ]<sup>T</sup> &nbsp; → &nbsp; τ = J<sup>T</sup> F</div>
+    <div>Worst static case (θ<sub>1</sub> = 270°, θ<sub>2</sub> = 350°): <strong>0.216 N·m</strong></div>
+  </div>
+  <div class="gallery">
+    <figure><div class="plate chart"><img src="/assets/wheel-legged/heatmap.webp" alt="Heatmap of hip torque over the crank-angle workspace" /></div><figcaption>Torque over the workspace</figcaption></figure>
+    <figure><div class="plate chart"><img src="/assets/wheel-legged/worst.webp" alt="Worst-case 5-bar configuration" /></div><figcaption>Worst-case configuration</figcaption></figure>
+  </div>
+  <p>Landing from a drop is the hardest load. I modeled the leg as a spring that absorbs the drop energy over its suspension travel, then scaled the static torque by the resulting dynamic factor:</p>
+  <div class="eq">
+    <div>mgh = ½ k Δy² &nbsp; → &nbsp; F<sub>peak</sub> = <span class="frac"><span>2mgh</span><span>Δy</span></span></div>
+    <div>k<sub>design</sub> = <span class="frac"><span>2h</span><span>Δy</span></span> · SF = <span class="frac"><span>2 · 0.2</span><span>0.07</span></span> · 1.5 ≈ 8.6</div>
+    <div>τ<sub>hip</sub> = 0.216 · 8.6 = <strong>1.86 N·m</strong></div>
+  </div>
+  <p class="note">h = 0.2 m worst-case drop, Δy = 70 mm suspension travel, safety factor 1.5.</p>
+
+  <h3>Why BLDC, and testing it</h3>
+  <p>I used BLDCs on both the wheels and the hips. They sustain torque at high speed, handle continuous duty, and respond quickly under FOC. Running them direct-drive at the hip keeps the leg backdrivable and compliant to impacts. There's no backlash or gearbox to wear out, and the dynamics stay easy to model. Steppers resonate, which is bad for balancing, and brushed motors run hot and lose torque at speed.</p>
+  <div class="gallery tall">
+    <figure><div class="plate photo" style="aspect-ratio: 418 / 538"><video src="/assets/wheel-legged/backdrive.mp4" poster="/assets/wheel-legged/backdrive.jpg" autoplay muted loop playsinline aria-label="Backdriving the leg by hand"></video></div><figcaption>Backdriving the leg by hand</figcaption></figure>
+    <figure><div class="plate photo" style="aspect-ratio: 564 / 604"><video src="/assets/wheel-legged/balance.mp4" poster="/assets/wheel-legged/balance.jpg" autoplay muted loop playsinline aria-label="Leg compliance test"></video></div><figcaption>Leg compliance</figcaption></figure>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Motor</th><th>Required</th><th>Measured stall</th><th>Theoretical stall</th></tr></thead>
+    <tbody>
+      <tr><td>Wheel, 5010</td><td>0.30 N·m</td><td>0.36 N·m</td><td>0.53 N·m</td></tr>
+      <tr><td>Hip, 6010</td><td>1.86 N·m</td><td>2.4 N·m</td><td>3.3 N·m</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">I measured stall torque with a lever arm on a scale.</p>
+
+  <h2>Structure</h2>
+  <p>The links must not flex under load, or control suffers. They also have to survive impacts and print reliably on an A1. PETG gave the best balance of toughness and printability. FEA used the peak drop force from the energy calculation, assuming no joint rotation at the instant of impact.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>PLA+</th><th>PLA-CF</th><th>PETG</th><th>PETG-CF</th></tr></thead>
+    <tbody>
+      <tr><td>Stiffness</td><td>High</td><td>Very high</td><td>Medium</td><td>Very high</td></tr>
+      <tr><td>Toughness</td><td>Low</td><td>Low</td><td>High</td><td>Medium-high</td></tr>
+      <tr><td>Printing</td><td>Easy</td><td>Hard</td><td>Easy</td><td>Hard</td></tr>
+    </tbody>
+  </table></div>
+  <figure><div class="plate" style="aspect-ratio: 16 / 10"><img src="/assets/wheel-legged/fea.webp" alt="FEA stress plot of the leg links" /></div><figcaption>Max stress 5.67 MPa, 0.25% strain, about 5× factor of safety. There's room to take weight out</figcaption></figure>
+
+  <h2>Fixing the joint</h2>
+  <p>The first prototype friction-fitted its bearings. The printed holes varied in size, links cracked during assembly, nothing located the joint axially, and axial load went straight into the ball bearings. Adding a bolt, nut and thrust bearing helped, but the clamp load still ran through the bearing races.</p>
+  <p>The fix was to separate the load paths. The outer race is press-fit into link 1. A shoulder bolt clamps only the inner race, and a washer isolates link 1 from link 2. The thrust bearing is gone, so the joint is simpler, lighter and more reliable.</p>
+  <div class="gallery">
+    <figure><div class="plate"><img src="/assets/wheel-legged/joint-v1.webp" alt="First joint design with bolt and thrust bearing" /></div><figcaption>Before: bolt and thrust bearing</figcaption></figure>
+    <figure><div class="plate"><img src="/assets/wheel-legged/joint-section.webp" alt="Section view of shoulder bolt joint" /></div><figcaption>After: shoulder bolt on the inner race</figcaption></figure>
+  </div>
+  <div class="eq">
+    <div>Outer race → link 1 (press-fit)</div>
+    <div>Inner race → shoulder bolt → washer → link 2 → nut</div>
+  </div>
+
+  <h2>Balance control</h2>
+  <p>A real-time LQR-style controller reads pitch angle, angular velocity, wheel position and wheel speed. Its output maps to wheel torques that keep the robot upright and responsive:</p>
+  <div class="eq">
+    <div>u = K<sub>1</sub>(θ − θ<sub>0</sub>) + K<sub>2</sub> θ̇ + K<sub>3</sub>(φ − φ<sub>0</sub>) + K<sub>4</sub> φ̇</div>
+  </div>
+  <p>The K terms are tunable gains, and θ<sub>0</sub> and φ<sub>0</sub> are adaptive setpoints. The controller also handles roll-stabilized leg height, yaw control, fall detection and recovery.</p>
+  <figure><div class="plate chart"><img src="/assets/wheel-legged/lqr.webp" alt="LQR balance response plots" /></div><figcaption>Recovering from a 5° disturbance to the −2.25° target</figcaption></figure>
+  <p>Jumps run as a sequence of leg-height setpoints: extend to 80 to prepare, retract to 40 to jump, and settle at 32 to recover. LQR balance holds through every phase.</p>
+  <figure><div class="plate chart"><img src="/assets/wheel-legged/jump-plot.webp" alt="Jump sequence trajectory plots" /></div><figcaption>Jump sequence</figcaption></figure>
+
+  <h2>First prototype</h2>
+  <p>Version one used a 1-DOF four-bar leg in a double-rocker layout that satisfies Grashof's law (S + L &lt; P + Q). One actuator per leg kept control simple. I picked the link lengths in CAD so the wheel moved mostly vertically. The carbon-fibre plates were overkill; PLA worked fine.</p>
+  <div class="gallery">
+    <figure><div class="plate photo" style="aspect-ratio: 600 / 480"><video src="/assets/wheel-legged/v1.mp4" poster="/assets/wheel-legged/v1.jpg" autoplay muted loop playsinline aria-label="First prototype balancing"></video></div><figcaption>Version one</figcaption></figure>
+    <figure><div class="plate"><img src="/assets/wheel-legged/v1-diagram.webp" alt="Annotated four-bar leg diagram" /></div><figcaption>Four-bar leg layout</figcaption></figure>
+  </div>
+
+</article></main></body></html>

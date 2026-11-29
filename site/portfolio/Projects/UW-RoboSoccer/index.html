@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>UW RoboSoccer — Ernest Wang</title><meta name="description" content="A budget, open-source 20-DOF humanoid robot for RoboCup 2026." /><link rel="stylesheet" href="/styles.css?v=img-5" /><script src="/sky.js?v=img-5"></script>
+</head>
+<body><main><a class="back" href="/portfolio/">← Ernest Wang</a><article>
+  <h1>UW RoboSoccer</h1><p class="muted">Open-source 20-DOF humanoid for RoboCup 2026 · ongoing</p>
+
+  <figure class="plate hero"><img src="/assets/robosoccer.png" alt="UW RoboSoccer humanoid robot render" /></figure>
+
+  <p>RoboCup is an international humanoid robot soccer competition. Its kid-size league is anything but kid-friendly: competing robots cost over $10,000 USD. We're building W Bot to show that cheap hardware can still walk and kick.</p>
+  <p>The current robot is 43 cm tall and runs 20 STS3215 serial-bus servos at about $30 each. It sees through a $30 stereo camera and is fully 3D-printed. The whole bill of materials comes to about $2,000 USD. We're now working on sim-to-real transfer.</p>
+
+  <dl class="specs">
+    <div><dt>Height</dt><dd>43 cm</dd></div>
+    <div><dt>Degrees of freedom</dt><dd>20</dd></div>
+    <div><dt>BOM</dt><dd>~$2,000 USD</dd></div>
+    <div><dt>Actuators</dt><dd>STS3215 servos</dd></div>
+    <div><dt>Control loop</dt><dd>1 kHz TSID</dd></div>
+    <div><dt>Target</dt><dd>RoboCup 2026</dd></div>
+  </dl>
+
+  <figure><div class="plate photo" style="aspect-ratio: 16 / 9"><video src="/assets/robosoccer/rl-walk.mp4" poster="/assets/robosoccer/rl-walk.jpg" autoplay muted loop playsinline aria-label="Simulated humanoid walking"></video></div><figcaption>PPO locomotion policy in simulation</figcaption></figure>
+
+  <h2>Mechanical</h2>
+  <p>The robot went through three major design iterations. Each one was driven by hardware constraints: the choice of motor, battery, camera and sensors.</p>
+  <div class="gallery three">
+    <figure><div class="plate"><img src="/assets/robosoccer/iter-a.webp" alt="Humanoid design iteration without a head camera" /></div></figure>
+    <figure><div class="plate"><img src="/assets/robosoccer/iter-c.webp" alt="Humanoid design iteration with a box head" /></div></figure>
+    <figure><div class="plate"><img src="/assets/robosoccer/iter-b.webp" alt="Humanoid design iteration with a stereo camera head" /></div></figure>
+  </div>
+
+  <h2>Electronics</h2>
+  <p>I designed two boards in Altium. An STM32F7 interface board runs FreeRTOS and handles all motor control and sensor feedback. A power board supplies regulated power to every motor at up to 20 A.</p>
+  <div class="gallery three">
+    <figure><div class="plate photo"><img src="/assets/robosoccer/power-board.jpg" alt="Assembled power and interface boards" /></div><figcaption>Assembled boards</figcaption></figure>
+    <figure><div class="plate photo"><img src="/assets/robosoccer/power-design.jpg" alt="Power board layout" /></div><figcaption>Power board</figcaption></figure>
+    <figure><div class="plate photo"><img src="/assets/robosoccer/stm32-design.jpg" alt="STM32 interface board layout" /></div><figcaption>STM32 interface board</figcaption></figure>
+  </div>
+
+  <h2>Walking control</h2>
+  <p>Real-time bipedal walking uses task-space inverse dynamics (TSID). DCM, ZMP and LIPM dynamics feed a prioritized QP that runs at 1 kHz. It handles contact constraints, foot placement and center-of-mass stabilization.</p>
+  <figure><div class="plate photo" style="aspect-ratio: 16 / 9"><video src="/assets/robosoccer/tsid-walk.mp4" poster="/assets/robosoccer/tsid-walk.jpg" autoplay muted loop playsinline aria-label="TSID walking in MuJoCo"></video></div><figcaption>TSID walking in MuJoCo</figcaption></figure>
+  <div class="eq">
+    <div>min<sub>q̈</sub> Σ w<sub>i</sub> ‖A<sub>i</sub> q̈ − b<sub>i</sub>‖²</div>
+    <div>s.t. C q̈ = d, &nbsp; q<sub>min</sub> ≤ q ≤ q<sub>max</sub>, &nbsp; τ<sub>min</sub> ≤ τ ≤ τ<sub>max</sub></div>
+  </div>
+  <ol start="0">
+    <li><strong>Contact:</strong> friction cone and support polygon</li>
+    <li><strong>Balance:</strong> CoM dynamics and angular momentum</li>
+    <li><strong>Feet:</strong> swing and stance trajectories</li>
+    <li><strong>Posture:</strong> joint and torque bounds</li>
+  </ol>
+  <figure><div class="plate chart"><img src="/assets/robosoccer/tsid-diagram.webp" alt="Control pipeline: trajectory planning, TSID QP, MuJoCo simulation" /></div></figure>
+  <p>Planning runs in three steps. A footstep planner generates alternating contacts. A DCM planner computes the future divergence trajectory. The CoM trajectory then comes from integrating the LIPM.</p>
+  <div class="gallery">
+    <figure><div class="plate chart"><img src="/assets/robosoccer/footsteps.webp" alt="Planned footsteps along a curved path" /></div><figcaption>Planned footsteps</figcaption></figure>
+    <figure><div class="plate chart"><img src="/assets/robosoccer/dcm.webp" alt="CoM and DCM trajectory plots" /></div><figcaption>CoM vs DCM trajectory</figcaption></figure>
+  </div>
+
+  <p>See the code on <a href="https://github.com/UW-RoboSoccer">GitHub</a>.</p>
+</article></main></body></html>
