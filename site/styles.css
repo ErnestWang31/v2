@@ -140,8 +140,13 @@ a.project:focus-visible {
   text-decoration: none;
 }
 
+.project > div {
+  font-weight: 500;
+}
+
 .project span {
   font-size: 0.9rem;
+  text-align: right;
   white-space: normal;
 }
 
@@ -315,6 +320,7 @@ article ul {
   .project span {
     display: block;
     margin-top: 0.1rem;
+    text-align: left;
   }
 }
 
@@ -334,16 +340,8 @@ article ul {
   max-width: 36rem;
 }
 
-.project > div,
-.project span,
 article h1 {
   font-size: clamp(2.5rem, 6vw, 3.5rem);
-}
-
-@media (max-width: 480px) {
-  .project span {
-    text-align: left;
-  }
 }
 
 /* Plate variants */
