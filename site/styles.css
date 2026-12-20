@@ -1,5 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;550;600&display=swap");
 
+@font-face {
+  font-family: "Scribble";
+  src: url("./assets/fonts/Scribble-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --sky-0: #81b3d6;
@@ -106,6 +114,55 @@ h1 {
   line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.025em;
+}
+
+.site-name {
+  font-family: "Scribble", "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.625rem, 8vw, 3.75rem);
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+@media (forced-colors: none) {
+  .site-name span > span:nth-child(1) {
+    color: light-dark(#102689, #9bd6ff);
+  }
+
+  .site-name span > span:nth-child(2) {
+    color: light-dark(#700914, #ffc1b0);
+  }
+
+  .site-name span > span:nth-child(3) {
+    color: light-dark(#003e33, #a2e2c8);
+  }
+
+  .site-name span > span:nth-child(4) {
+    color: light-dark(#590a7c, #e8c5ff);
+  }
+
+  .site-name span > span:nth-child(5) {
+    color: light-dark(#443200, #f7dc7b);
+  }
+
+  .site-name span > span:nth-child(6) {
+    color: light-dark(#670b48, #ffbee0);
+  }
+
+  .site-name span > span:nth-child(7) {
+    color: light-dark(#00365a, #8ce6f3);
+  }
+
+  .site-name span > span:nth-child(8) {
+    color: light-dark(#5a2600, #ffcc96);
+  }
+
+  .site-name span > span:nth-child(9) {
+    color: light-dark(#123c05, #c1ed91);
+  }
+
+  .site-name span > span:nth-child(10) {
+    color: light-dark(#362176, #cecaff);
+  }
 }
 
 h2 {
