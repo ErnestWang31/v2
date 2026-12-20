@@ -12,9 +12,9 @@ function skyAt(minute) {
   const document = { documentElement: { style }, hidden: false, addEventListener: (event, fn) => listeners[event] = fn }
   let tick
   runInNewContext(source, {
-    Date: class extends Date { constructor() { super(2026, 10, 25, 0, currentMinute) } },
+    Date: class extends Date { static now() { return new this().getTime() } constructor() { super(2026, 10, 25, 0, currentMinute) } },
     document,
-    window: { setInterval(fn, ms) { assert.equal(ms, 60_000); tick = fn } },
+    window: { addEventListener: document.addEventListener, setInterval(fn, ms) { assert.equal(ms, 60_000); tick = fn } },
   })
   return { values, style, document, listeners, tick: () => tick(), setTime: (time) => currentMinute = time }
 }
@@ -59,4 +59,18 @@ test('returning to a hidden tab refreshes the sky immediately', () => {
   sky.document.hidden = false
   sky.listeners.visibilitychange()
   assert.equal(sky.style.colorScheme, 'light')
+})
+
+test('sky loops resume at the same wall-clock phase after back navigation', () => {
+  const { document, listeners } = skyAt(0)
+  const light = { animationName: 'sky-light', effect: { getTiming: () => ({ duration: 11000 }) } }
+  const shade = { animationName: 'sky-shade', effect: { getTiming: () => ({ duration: 15000 }) } }
+  const other = { animationName: 'unrelated', currentTime: 42 }
+  document.getAnimations = () => [light, shade, other]
+  listeners.DOMContentLoaded()
+  const initial = [light.currentTime, shade.currentTime]
+  light.currentTime = shade.currentTime = -1
+  listeners.pageshow({ persisted: true })
+  assert.deepEqual([light.currentTime, shade.currentTime], initial)
+  assert.equal(other.currentTime, 42)
 })

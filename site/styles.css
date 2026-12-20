@@ -47,6 +47,14 @@ body::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 200ms;
+  }
+
   body::before {
     inset: -25%;
     background:

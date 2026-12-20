@@ -52,6 +52,21 @@
     root.style.colorScheme = isDark ? "dark" : "light"
   }
 
+  // Keep the sky in phase across page loads and back/forward cache restores.
+  function syncSkyMotion() {
+    const now = Date.now()
+    for (const animation of document.getAnimations()) {
+      if (animation.animationName === "sky-light" || animation.animationName === "sky-shade") {
+        animation.currentTime = now % animation.effect.getTiming().duration
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", syncSkyMotion)
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) syncSkyMotion()
+  })
+
   updateSky()
   window.setInterval(updateSky, 60_000)
   document.addEventListener("visibilitychange", () => {
