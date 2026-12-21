@@ -1,10 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Cycloidal actuator — Ernest Wang</title><link rel="stylesheet" href="/styles.css?v=flow-2" /><script src="/sky.js?v=flow-2"></script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cycloidal 16:1, Ernest Wang</title>
+<meta name="description" content="Two-stage cycloidal reducer. CAD study. No test results.">
+<meta name="theme-color" content="#81b3d6">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../shared/assets/fonts/scribble.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../shared/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script src="../../js/sky.js"></script>
+<script type="module" src="../../js/site.js"></script>
 </head>
-<body><main><a class="back" href="/">← Ernest Wang</a><article>
-  <h1>Cycloidal actuator</h1><p class="muted">Two-stage cycloidal reducer · prototype</p>
-  <img src="/assets/cycloidal/disk.webp" alt="Cycloidal disks mounted on a BLDC motor" style="max-width: 420px; margin-inline: auto" />
-  <p>A custom cycloidal actuator built around a 5010-class BLDC with an integrated encoder. An eccentric cam makes a 15-lobe disk orbit inside a fixed ring of 16 press-fit rollers. A second stage of output rollers turns that orbit into smooth, continuous output torque.</p>
-  <h2>Highlights</h2><ul><li>16:1 ratio in a 70 mm outer diameter</li><li>1.25 mm eccentricity, with a generated disk profile exported as a DXF for CAM machining</li><li>Two stages spread the load over more contact points, raising torque and lowering stress</li></ul>
-</article></main></body></html>
+<body data-kind="project">
+<div class="sky" aria-hidden="true"></div>
+<main style="--name:light-dark(#102689,#9bd6ff)">
+<nav class="bar" aria-label="Projects"><a class="back" href="../../Projects/Actuators/#cycloidal-actuator">Actuators</a>
+<div class="all"><span><a href="../../Projects/SG4/">SG4</a> <a href="../../Projects/Actuators/" aria-current="page">Actuators</a> <a href="../../Projects/DEXA/">DEXA</a></span><span><a href="../../Projects/VFA/">VFA</a></span><span><a href="../../Projects/Scribble/">Scribble</a> <a href="../../Projects/Bike-Computer/">Bike computer</a> <a href="../../Projects/Travel-Camera/">Travel camera</a></span><span><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a> <a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a> <a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a> <a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></span></div>
+<details class="menu"><summary>Projects</summary><div><section><h2>Serious projects</h2><a href="../../Projects/SG4/">SG4</a><a href="../../Projects/Actuators/" aria-current="page">Actuators</a><a href="../../Projects/DEXA/">DEXA</a></section><section><h2>Probably won’t work projects</h2><a href="../../Projects/VFA/">VFA</a></section><section><h2>Fun projects</h2><a href="../../Projects/Scribble/">Scribble</a><a href="../../Projects/Bike-Computer/">Bike computer</a><a href="../../Projects/Travel-Camera/">Travel camera</a></section><section><h2>Previous projects</h2><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a><a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a><a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a><a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></section></div></details></nav>
+<article>
+<header class="head">
+<div class="words">
+<h1 class="name" tabindex="-1">Cycloidal 16:1</h1>
+<p class="line">Two-stage cycloidal reducer</p>
+<p class="status"><span class="year">2026</span> CAD study. No test results.</p>
+<div class="text"><p>A custom cycloidal actuator built around a 5010-class BLDC with an integrated encoder.</p></div>
+
+<nav class="jump" aria-label="On this page"><a href="#facts">Facts</a> <a href="#media">Media</a></nav>
+</div>
+<div class="slot" data-key="cycloidal-actuator" data-image="../../../shared/assets/media/cycloidal-actuator/disk.webp" data-w="516" data-h="552" data-clear data-cutout="../../../shared/assets/media/cycloidal-actuator/disk.webp"><noscript><img src="../../../shared/assets/media/cycloidal-actuator/disk.webp" width="516" height="552" alt="Two lobed discs on a motor"></noscript></div>
+</header>
+
+<div class="body">
+<section class="facts" id="facts"><h2>Facts</h2><dl><div><dt>Ratio</dt><dd>16:1</dd></div><div><dt>Disc</dt><dd>15 lobes, 16 rollers</dd></div><div><dt>Outer diameter</dt><dd>70 mm</dd></div><div><dt>Eccentricity</dt><dd>1.25 mm</dd></div></dl></section>
+
+<section class="media" id="media"><h2>Media</h2><div class="shelf"><figure class="clear" style="--a:0.935;--w:516px"><a href="../../../shared/assets/media/cycloidal-actuator/disk.webp"><img src="../../../shared/assets/media/cycloidal-actuator/disk.webp" width="516" height="552" loading="lazy" decoding="async" alt="Two lobed discs on a motor"></a><figcaption>Cycloidal discs on the motor, CAD</figcaption></figure>
+<figure class="clear" style="--a:0.823;--w:270px"><a href="../../../shared/assets/media/cycloidal-actuator/assembly.webp"><img src="../../../shared/assets/media/cycloidal-actuator/assembly.webp" width="270" height="328" loading="lazy" decoding="async" alt="Assembled round actuator"></a><figcaption>Assembled actuator, CAD</figcaption></figure>
+<figure class="clear" style="--a:1.173;--w:846px"><a href="../../../shared/assets/media/cycloidal-actuator/housing.webp"><img src="../../../shared/assets/media/cycloidal-actuator/housing.webp" width="846" height="721" loading="lazy" decoding="async" alt="Ring housing with orange rollers"></a><figcaption>Fixed housing with 16 press-fit rollers, CAD</figcaption></figure>
+<figure class="clear" style="--a:1.000;--w:644px"><a href="../../../shared/assets/media/cycloidal-actuator/profile.webp"><img src="../../../shared/assets/media/cycloidal-actuator/profile.webp" width="644" height="644" loading="lazy" decoding="async" alt="Outline of a lobed disc in a circle"></a><figcaption>Generated 15-lobe profile inside the roller circle</figcaption></figure></div></section>
+
+</div>
+</article>
+<nav class="around" aria-label="More projects"><div class="region" aria-hidden="true"></div><a class="next" rel="next" href="../../Projects/DEXA/" style="--name:light-dark(#003e33,#a2e2c8)" data-key="dexa"><span>Next</span> <span class="name">DEXA</span></a><a class="prev" rel="prev" href="../../Projects/Harmonic-Actuator/" style="--name:light-dark(#362176,#cecaff)" data-key="harmonic-actuator" data-image="../../../shared/assets/media/harmonic-actuator/exploded.webp" data-w="884" data-h="694" data-clear data-cutout="../../../shared/assets/media/harmonic-actuator/exploded.webp"><span>Previous</span> <span class="name">Harmonic</span></a></nav>
+</main>
+</body>
+</html>

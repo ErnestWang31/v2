@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VFA, Ernest Wang</title>
+<meta name="description" content="Vision-Force-Action model for peg-in-hole. Simulation only (MuJoCo). No clear benefit from force shown.">
+<meta name="theme-color" content="#81b3d6">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../shared/assets/fonts/scribble.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../shared/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script src="../../js/sky.js"></script>
+<script type="module" src="../../js/site.js"></script>
+</head>
+<body data-kind="project">
+<div class="sky" aria-hidden="true"></div>
+<main style="--name:light-dark(#590a7c,#e8c5ff)">
+<nav class="bar" aria-label="Projects"><a class="back" href="../../#vfa">Ernest Wang</a>
+<div class="all"><span><a href="../../Projects/SG4/">SG4</a> <a href="../../Projects/Actuators/">Actuators</a> <a href="../../Projects/DEXA/">DEXA</a></span><span><a href="../../Projects/VFA/" aria-current="page">VFA</a></span><span><a href="../../Projects/Scribble/">Scribble</a> <a href="../../Projects/Bike-Computer/">Bike computer</a> <a href="../../Projects/Travel-Camera/">Travel camera</a></span><span><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a> <a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a> <a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a> <a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></span></div>
+<details class="menu"><summary>Projects</summary><div><section><h2>Serious projects</h2><a href="../../Projects/SG4/">SG4</a><a href="../../Projects/Actuators/">Actuators</a><a href="../../Projects/DEXA/">DEXA</a></section><section><h2>Probably won’t work projects</h2><a href="../../Projects/VFA/" aria-current="page">VFA</a></section><section><h2>Fun projects</h2><a href="../../Projects/Scribble/">Scribble</a><a href="../../Projects/Bike-Computer/">Bike computer</a><a href="../../Projects/Travel-Camera/">Travel camera</a></section><section><h2>Previous projects</h2><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a><a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a><a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a><a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></section></div></details></nav>
+<article>
+<header class="head">
+<div class="words">
+<h1 class="name" tabindex="-1">VFA</h1>
+<p class="line">Vision-Force-Action model for peg-in-hole</p>
+<p class="status"><span class="year">2026</span> Simulation only (MuJoCo). No clear benefit from force shown.</p>
+<div class="text"><p>A force-aware vision-language-action model for contact-rich manipulation, built on SmolVLA and LeRobot, with an open simulated benchmark to test it on.</p><p>Does adding wrist force/torque sensing to a small VLA help on contact-rich tasks, and which way of fusing force works best?</p></div>
+<p class="credit">Built on SmolVLA and LeRobot. Franka Panda model from MuJoCo Menagerie.</p>
+<nav class="jump" aria-label="On this page"><a href="#facts">Facts</a> <a href="#media">Media</a></nav>
+</div>
+<div class="slot" data-key="vfa" data-video="../../../shared/assets/media/vfa/expert-one-edge.mp4" data-w="512" data-h="256" data-cutout="../../../shared/assets/media/vfa/expert-one-edge-poster.webp"><noscript><img class="print" src="../../../shared/assets/media/vfa/expert-one-edge-poster.webp" width="512" height="256" alt="Simulated robot arm finds a square hole with a peg, front and wrist cameras"></noscript></div>
+</header>
+
+<div class="body">
+<section class="facts" id="facts"><h2>Facts</h2><dl><div><dt>Without force</dt><dd>0 of 50 insertions</dd></div><div><dt>Force in state</dt><dd>1 of 50, best checkpoint</dd></div><div><dt>Force tokens (VFA)</dt><dd>4 of 50, best checkpoint</dd></div><div><dt>Scripted expert</dt><dd>45–47 of 50</dd></div></dl></section>
+<section class="result"><h2>Result</h2><p>Negative result. No trained model learned to search for the hole after contact.</p><p>All three carry the peg to the hole and stop on the rim.</p><p>One training run each, so 4/50 vs 0-1/50 is suggestive, not conclusive.</p><div class="scroll" tabindex="0" role="region" aria-label="Result"><table><thead><tr><th scope="col">Model</th><th scope="col">5k steps</th><th scope="col">10k steps</th><th scope="col">15k steps</th><th scope="col">Median peak force at 15k</th></tr></thead><tbody><tr><th scope="row">No force</th><td>0/50</td><td>0/50</td><td>0/50</td><td>21 N</td></tr><tr><th scope="row">Force in state</th><td>1/50</td><td>0/50</td><td>0/50</td><td>23 N</td></tr><tr><th scope="row">Force tokens (VFA)</th><td>4/50</td><td>1/50</td><td>0/50</td><td>13 N</td></tr></tbody></table></div></section>
+<section class="media" id="media"><h2>Media</h2><div class="shelf"><figure class="" style="--a:2.000;--w:512px"><video controls muted loop playsinline preload="none" width="512" height="256" poster="../../../shared/assets/media/vfa/expert-one-edge-poster.webp" aria-label="Simulated robot arm finds a square hole with a peg, front and wrist cameras"><source src="../../../shared/assets/media/vfa/expert-one-edge.mp4" type="video/mp4"></video><figcaption>Scripted expert, simulation: probes the rim, hops, inserts</figcaption></figure>
+<figure class="" style="--a:2.000;--w:512px"><video controls muted loop playsinline preload="none" width="512" height="256" poster="../../../shared/assets/media/vfa/expert-straight-poster.webp" aria-label="Simulated robot arm inserts a square peg"><source src="../../../shared/assets/media/vfa/expert-straight.mp4" type="video/mp4"></video><figcaption>Scripted expert, simulation: straight insertion</figcaption></figure>
+<figure class="" style="--a:2.000;--w:512px"><video controls muted loop playsinline preload="none" width="512" height="256" poster="../../../shared/assets/media/vfa/policy-fail-poster.webp" aria-label="Simulated robot arm stops with the peg on the rim of the hole"><source src="../../../shared/assets/media/vfa/policy-fail.mp4" type="video/mp4"></video><figcaption>Trained policy without force, simulation: stops on the rim</figcaption></figure>
+<figure class="paper" style="--a:1.455;--w:960px"><a href="../../../shared/assets/media/vfa/force-aligned-vs-jammed.webp"><img src="../../../shared/assets/media/vfa/force-aligned-vs-jammed.webp" width="960" height="660" loading="lazy" decoding="async" alt="Wrist force and insertion depth over time"></a><figcaption>Wrist force and insertion depth, aligned vs 2 mm off (simulation)</figcaption></figure>
+<figure class="paper" style="--a:1.154;--w:1080px"><a href="../../../shared/assets/media/vfa/expert-forces.webp"><img src="../../../shared/assets/media/vfa/expert-forces.webp" width="1080" height="936" loading="lazy" decoding="async" alt="Wrist force in three expert episodes"></a><figcaption>Wrist force by expert phase (simulation)</figcaption></figure>
+<figure class="" style="--a:3.000;--w:768px"><a href="../../../shared/assets/media/vfa/aligned-vs-jammed.webp"><img src="../../../shared/assets/media/vfa/aligned-vs-jammed.webp" width="768" height="256" loading="lazy" decoding="async" alt="Camera views of the peg inserted and jammed"></a><figcaption>Camera views, aligned vs jammed (simulation)</figcaption></figure></div></section>
+
+</div>
+</article>
+<nav class="around" aria-label="More projects"><div class="region" aria-hidden="true"></div><a class="next" rel="next" href="../../Projects/Scribble/" style="--name:light-dark(#443200,#f7dc7b)" data-key="garmin-scribble-face" data-image="../../../shared/assets/media/garmin-scribble-face/scribble-face.webp" data-w="1200" data-h="1200" data-clear data-cutout="../../../shared/assets/media/garmin-scribble-face/scribble-face.webp"><span>Next</span> <span class="name">Scribble</span></a><a class="prev" rel="prev" href="../../Projects/DEXA/" style="--name:light-dark(#003e33,#a2e2c8)" data-key="dexa"><span>Previous</span> <span class="name">DEXA</span></a></nav>
+</main>
+</body>
+</html>

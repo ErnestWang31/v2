@@ -1,0 +1,3 @@
+Scribble
+Made by Ernest Wang, from the hand-drawn digits of the Garmin Scribble watch face.
+Source: garmin-scribble-face/font/. No licence file is included in the source folder.

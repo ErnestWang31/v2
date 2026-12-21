@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" /><title>Wolfrom gear designer</title>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml" /><title>Wolfrom gear designer</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eeeee7;color:#203a3e;font:16px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(20px,5vw,64px)}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;line-height:1.04;margin:0 0 32px}h2{font-size:18px;margin:0 0 20px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:20px}.panel,aside{border:1px solid #bac6be;border-radius:18px;padding:24px;background:#fafaf5}.panel{background:#e0e7df}svg{display:block;width:100%;height:auto}.tabs{display:flex;gap:6px}button,select{font:inherit;border:1px solid #a3b4ac;background:#fafaf5;color:inherit;padding:8px 12px;border-radius:7px}button{cursor:pointer}button[aria-pressed=true]{background:#203a3e;color:white}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}select{width:85px}dl{border-top:1px solid #b9c6bf;margin:25px 0 12px;padding-top:12px}dt,dd{margin:0}dd{font-weight:650;font-variant-numeric:tabular-nums}#ratio{font-size:26px}p{font-size:14px;color:#455e60}.caption{font-size:16px;margin:12px 0 0;min-height:2.6em}a{color:inherit}@media(max-width:660px){.layout{grid-template-columns:1fr}.panel,aside{padding:16px}main{padding:22px 14px}}
+*{box-sizing:border-box}body{margin:0;background:#d3e4ec;color:#0e1724;font:16px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(20px,5vw,64px)}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;line-height:1.04;margin:0 0 32px}h2{font-size:18px;margin:0 0 20px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:20px}.panel,aside{border:1px solid #a9c3d3;border-radius:18px;padding:24px;background:#f1f7fa}.panel{background:#e6f0f4}svg{display:block;width:100%;height:auto}.tabs{display:flex;gap:6px}button,select{font:inherit;border:1px solid #8fb0c4;background:#f1f7fa;color:inherit;padding:8px 12px;border-radius:7px}button{cursor:pointer}button[aria-pressed=true]{background:#0e1724;color:white}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}select{width:85px}dl{border-top:1px solid #a9c3d3;margin:25px 0 12px;padding-top:12px}dt,dd{margin:0}dd{font-weight:650;font-variant-numeric:tabular-nums}#ratio{font-size:26px}p{font-size:14px;color:#34414e}.caption{font-size:16px;margin:12px 0 0;min-height:2.6em}a{color:inherit}@media(max-width:660px){.layout{grid-template-columns:1fr}.panel,aside{padding:16px}main{padding:22px 14px}}
+@font-face{font-family:"Scribble";src:url("../../../../shared/assets/fonts/scribble.woff2")}@font-face{font-family:"Familjen Grotesk";src:url("../../../../shared/assets/fonts/familjen-grotesk.woff2");font-weight:400 700}
+body{font-family:"Familjen Grotesk",system-ui,sans-serif;background:linear-gradient(165deg,#81b3d6,#bad5e5 45%,#e3edf0) fixed}h1{font-family:"Scribble";font-weight:400;letter-spacing:0;margin-top:18px}button,select{min-height:44px}.panel,aside{border-color:#ffffff80}:focus-visible{outline:2px solid #0e1724;outline-offset:3px}.back{text-decoration:none}
 </style>
-<main><h1>Wolfrom gear designer</h1><div class="layout"><section class="panel"><div class="tabs" aria-label="Stage view"><button id="inputStage" aria-pressed="true">Input stage</button><button id="outputStage" aria-pressed="false">Output stage</button></div>
+<main><a class="back" href="../../../Projects/Wolfrom-Actuator/">← Wolfrom actuator</a><h1>Wolfrom gear designer</h1><div class="layout"><section class="panel"><div class="tabs" aria-label="Stage view"><button id="inputStage" aria-pressed="true">Input stage</button><button id="outputStage" aria-pressed="false">Output stage</button></div>
 <svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gear mesh preview"></svg><p id="caption" class="caption"></p></section>
 <aside><h2>Gear geometry</h2><form id="controls">
 <label class="row">Sun teeth<select id="sun"></select></label><label class="row">First planet teeth<select id="first"></select></label><label class="row">Second planet teeth<select id="second"></select></label><label class="row">Module (mm)<select id="moduleSize"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></form>
@@ -23,12 +25,12 @@ function update(){
  const drawing=get('drawing'),ratio=cad.ratios[[s,p,q].join('/')];
  const path=(key,fill,transform='')=>'<path d="'+cad.profiles[key]+'" fill="'+fill+'" transform="'+transform+'"/>';
  const circle=(radius,fill)=>'<circle r="'+radius+'" fill="'+fill+'"/>';
- const background='#e0e7df';
- let mesh=circle(outside,'#203a3e')+path('ring'+ring,background,'rotate('+(stage===1?180/ring:0)+')');
+ const background='#e6f0f4';
+ let mesh=circle(outside,'#0e1724')+path('ring'+ring,background,'rotate('+(stage===1?180/ring:0)+')');
  for(let i=0;i<4;i++){
-  mesh+='<g transform="rotate('+90*i+') translate('+a+',0)">'+path('gear'+planet,'#92aaa8','rotate('+(stage===1?180/planet:0)+')')+circle(4/m,background)+'</g>';
+  mesh+='<g transform="rotate('+90*i+') translate('+a+',0)">'+path('gear'+planet,'#86adc6','rotate('+(stage===1?180/planet:0)+')')+circle(4/m,background)+'</g>';
  }
- if(stage===1)mesh+=path('gear'+s,'#aa702e')+circle(4/m,background);
+ if(stage===1)mesh+=path('gear'+s,'#c8702f')+circle(4/m,background);
  drawing.setAttribute('viewBox',[-extent,-extent,extent*2,extent*2].join(' '));
  drawing.innerHTML='<title>'+ (stage===1?'Input':'Output')+' stage gear geometry</title><rect x="'+(-extent)+'" y="'+(-extent)+'" width="'+(2*extent)+'" height="'+(2*extent)+'" fill="'+background+'"/>'+mesh;
  get('ratio').textContent=ratio===null?'Locked output':Math.abs(ratio).toFixed(2)+':1';

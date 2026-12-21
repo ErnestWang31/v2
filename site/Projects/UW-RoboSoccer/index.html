@@ -1,11 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>UW RoboSoccer — Ernest Wang</title><link rel="stylesheet" href="/styles.css?v=flow-2" /><script src="/sky.js?v=flow-2"></script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UW RoboSoccer, Ernest Wang</title>
+<meta name="description" content="Open-source 20-DOF humanoid for RoboCup. Ongoing. Walking is shown in simulation only.">
+<meta name="theme-color" content="#81b3d6">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../shared/assets/fonts/scribble.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../shared/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script src="../../js/sky.js"></script>
+<script type="module" src="../../js/site.js"></script>
 </head>
-<body><main><a class="back" href="/">← Ernest Wang</a><article>
-  <h1>UW RoboSoccer</h1><p class="muted">Humanoid platform · ongoing</p>
-  <p>We are building four roughly 50 cm tall humanoid robots to compete in RoboCup. The goal is an affordable, accessible platform with reinforcement learning control spanning bipedal movement and game strategy.</p>
-  <img src="/assets/robosoccer.png" alt="UW RoboSoccer humanoid robot" />
-  <h2>Approach</h2><ul><li>Design for manufacturing and low weight</li><li>Low-cost serial bus actuators and accessible hardware</li><li>MuJoCo simulation and specialized reinforcement learning environments</li></ul>
-  <p>See the <a href="https://github.com/UW-RoboSoccer/soccer_env">control environment on GitHub</a>.</p>
-</article></main></body></html>
+<body data-kind="project">
+<div class="sky" aria-hidden="true"></div>
+<main style="--name:light-dark(#362176,#cecaff)">
+<nav class="bar" aria-label="Projects"><a class="back" href="../../#robosoccer">Ernest Wang</a>
+<div class="all"><span><a href="../../Projects/SG4/">SG4</a> <a href="../../Projects/Actuators/">Actuators</a> <a href="../../Projects/DEXA/">DEXA</a></span><span><a href="../../Projects/VFA/">VFA</a></span><span><a href="../../Projects/Scribble/">Scribble</a> <a href="../../Projects/Bike-Computer/">Bike computer</a> <a href="../../Projects/Travel-Camera/">Travel camera</a></span><span><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a> <a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a> <a href="../../Projects/UW-RoboSoccer/" aria-current="page">UW RoboSoccer</a> <a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></span></div>
+<details class="menu"><summary>Projects</summary><div><section><h2>Serious projects</h2><a href="../../Projects/SG4/">SG4</a><a href="../../Projects/Actuators/">Actuators</a><a href="../../Projects/DEXA/">DEXA</a></section><section><h2>Probably won’t work projects</h2><a href="../../Projects/VFA/">VFA</a></section><section><h2>Fun projects</h2><a href="../../Projects/Scribble/">Scribble</a><a href="../../Projects/Bike-Computer/">Bike computer</a><a href="../../Projects/Travel-Camera/">Travel camera</a></section><section><h2>Previous projects</h2><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a><a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a><a href="../../Projects/UW-RoboSoccer/" aria-current="page">UW RoboSoccer</a><a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></section></div></details></nav>
+<article>
+<header class="head">
+<div class="words">
+<h1 class="name" tabindex="-1">UW RoboSoccer</h1>
+<p class="line">Open-source 20-DOF humanoid for RoboCup</p>
+<p class="status"><span class="year">2024–</span> Ongoing. Walking is shown in simulation only.</p>
+<div class="text"><p>The current robot is 43 cm tall and runs 20 STS3215 serial-bus servos at about $30 each.</p><p>It sees through a $30 stereo camera and is fully 3D-printed.</p></div>
+<p class="credit">Team project: UW RoboSoccer.</p>
+<nav class="jump" aria-label="On this page"><a href="#facts">Facts</a> <a href="#media">Media</a> <a href="#links">Links</a></nav>
+</div>
+<div class="slot" data-key="robosoccer" data-image="../../../shared/assets/media/robosoccer/robosoccer.webp" data-w="500" data-h="500" data-clear data-cutout="../../../shared/assets/media/robosoccer/robosoccer.webp"><noscript><img src="../../../shared/assets/media/robosoccer/robosoccer.webp" width="500" height="500" alt="CAD of a small humanoid robot with a stereo camera"></noscript></div>
+</header>
+
+<div class="body">
+<section class="facts" id="facts"><h2>Facts</h2><dl><div><dt>Height</dt><dd>43 cm</dd></div><div><dt>Degrees of freedom</dt><dd>20</dd></div><div><dt>Bill of materials</dt><dd>~$2,000 USD</dd></div><div><dt>Walking control</dt><dd>1 kHz TSID, in simulation</dd></div></dl></section>
+
+<section class="media" id="media"><h2>Media</h2><div class="shelf"><figure class="clear" style="--a:1.000;--w:500px"><a href="../../../shared/assets/media/robosoccer/robosoccer.webp"><img src="../../../shared/assets/media/robosoccer/robosoccer.webp" width="500" height="500" loading="lazy" decoding="async" alt="CAD of a small humanoid robot with a stereo camera"></a><figcaption>Current robot, CAD</figcaption></figure>
+<figure class="" style="--a:1.584;--w:510px"><video controls muted loop playsinline preload="none" width="510" height="322" poster="../../../shared/assets/media/robosoccer/rl-walk-poster.webp" aria-label="Humanoid walks on a checkered floor"><source src="../../../shared/assets/media/robosoccer/rl-walk.mp4" type="video/mp4"></video><figcaption>PPO locomotion policy in simulation</figcaption></figure>
+<figure class="" style="--a:1.778;--w:960px"><video controls muted loop playsinline preload="none" width="960" height="540" poster="../../../shared/assets/media/robosoccer/tsid-walk-poster.webp" aria-label="Humanoid walks on a wooden floor"><source src="../../../shared/assets/media/robosoccer/tsid-walk.mp4" type="video/mp4"></video><figcaption>TSID walking in MuJoCo</figcaption></figure>
+<figure class="clear" style="--a:0.501;--w:277px"><a href="../../../shared/assets/media/robosoccer/iter-a.webp"><img src="../../../shared/assets/media/robosoccer/iter-a.webp" width="277" height="553" loading="lazy" decoding="async" alt="Green and blue humanoid CAD"></a><figcaption>Design iteration, CAD</figcaption></figure>
+<figure class="clear" style="--a:0.638;--w:568px"><a href="../../../shared/assets/media/robosoccer/iter-c.webp"><img src="../../../shared/assets/media/robosoccer/iter-c.webp" width="568" height="890" loading="lazy" decoding="async" alt="Green and brown humanoid CAD"></a><figcaption>Design iteration, CAD</figcaption></figure>
+<figure class="clear" style="--a:0.455;--w:409px"><a href="../../../shared/assets/media/robosoccer/iter-b.webp"><img src="../../../shared/assets/media/robosoccer/iter-b.webp" width="409" height="899" loading="lazy" decoding="async" alt="Grey humanoid CAD with a stereo camera"></a><figcaption>Design iteration, CAD</figcaption></figure>
+<figure class="" style="--a:0.474;--w:427px"><a href="../../../shared/assets/media/robosoccer/power-board.webp"><img src="../../../shared/assets/media/robosoccer/power-board.webp" width="427" height="900" loading="lazy" decoding="async" alt="Two green circuit boards on a table"></a><figcaption>Assembled boards</figcaption></figure>
+<figure class="" style="--a:1.289;--w:980px"><a href="../../../shared/assets/media/robosoccer/power-design.webp"><img src="../../../shared/assets/media/robosoccer/power-design.webp" width="980" height="760" loading="lazy" decoding="async" alt="3D view of a power board"></a><figcaption>Power board</figcaption></figure>
+<figure class="" style="--a:1.223;--w:900px"><a href="../../../shared/assets/media/robosoccer/stm32-design.webp"><img src="../../../shared/assets/media/robosoccer/stm32-design.webp" width="900" height="736" loading="lazy" decoding="async" alt="3D view of a circuit board"></a><figcaption>STM32 interface board</figcaption></figure>
+<figure class="paper" style="--a:1.842;--w:943px"><a href="../../../shared/assets/media/robosoccer/footsteps.webp"><img src="../../../shared/assets/media/robosoccer/footsteps.webp" width="943" height="512" loading="lazy" decoding="async" alt="Plot of planned left and right footsteps"></a><figcaption>Planned footsteps</figcaption></figure></div></section>
+<section class="downloads" id="links"><h2>Links</h2><ul><li><a href="https://github.com/UW-RoboSoccer">UW RoboSoccer on GitHub</a></li></ul></section>
+</div>
+</article>
+<nav class="around" aria-label="More projects"><div class="region" aria-hidden="true"></div><a class="next" rel="next" href="../../Projects/Biomechanical-Hand/" style="--name:light-dark(#102689,#9bd6ff)" data-key="biomechanical-hand" data-image="../../../shared/assets/media/biomechanical-hand/hand.webp" data-w="500" data-h="500" data-clear data-cutout="../../../shared/assets/media/biomechanical-hand/hand.webp"><span>Next</span> <span class="name">Biomechanical hand</span></a><a class="prev" rel="prev" href="../../Projects/Wheel-legged-Robot/" style="--name:light-dark(#123c05,#c1ed91)" data-key="wheel-legged-robot" data-image="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp" data-w="579" data-h="527" data-clear data-cutout="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp"><span>Previous</span> <span class="name">Wheel-legged robot</span></a></nav>
+</main>
+</body>
+</html>

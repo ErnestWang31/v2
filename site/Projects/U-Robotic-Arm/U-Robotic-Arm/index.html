@@ -1,10 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>U robotic arm — Ernest Wang</title><link rel="stylesheet" href="/styles.css?v=flow-2" /><script src="/sky.js?v=flow-2"></script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U robotic arm, Ernest Wang</title>
+<meta name="description" content="Desktop 6-DOF robotic arm. Prototype built and tested.">
+<meta name="theme-color" content="#81b3d6">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../shared/assets/fonts/scribble.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../shared/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css">
+<script src="../../../js/sky.js"></script>
+<script type="module" src="../../../js/site.js"></script>
 </head>
-<body><main><a class="back" href="/">← Ernest Wang</a><article>
-  <h1>U robotic arm</h1><p class="muted">6-DOF robotic arm</p>
-  <img src="/assets/robotic-arm.png" alt="U six-axis robotic arm" />
-  <p>A six-axis robotic arm built as a full-stack controls and mechatronics project.</p>
-  <h2>Systems</h2><ul><li>Forward and inverse kinematics</li><li>Motion planning and joint control</li><li>Field-oriented motor control and custom motor drivers</li><li>Encoder calibration and stepper motor control</li></ul>
-</article></main></body></html>
+<body data-kind="project">
+<div class="sky" aria-hidden="true"></div>
+<main style="--name:light-dark(#5a2600,#ffcc96)">
+<nav class="bar" aria-label="Projects"><a class="back" href="../../../#u-robotic-arm">Ernest Wang</a>
+<div class="all"><span><a href="../../../Projects/SG4/">SG4</a> <a href="../../../Projects/Actuators/">Actuators</a> <a href="../../../Projects/DEXA/">DEXA</a></span><span><a href="../../../Projects/VFA/">VFA</a></span><span><a href="../../../Projects/Scribble/">Scribble</a> <a href="../../../Projects/Bike-Computer/">Bike computer</a> <a href="../../../Projects/Travel-Camera/">Travel camera</a></span><span><a href="../../../Projects/U-Robotic-Arm/U-Robotic-Arm/" aria-current="page">U robotic arm</a> <a href="../../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a> <a href="../../../Projects/UW-RoboSoccer/">UW RoboSoccer</a> <a href="../../../Projects/Biomechanical-Hand/">Biomechanical hand</a></span></div>
+<details class="menu"><summary>Projects</summary><div><section><h2>Serious projects</h2><a href="../../../Projects/SG4/">SG4</a><a href="../../../Projects/Actuators/">Actuators</a><a href="../../../Projects/DEXA/">DEXA</a></section><section><h2>Probably won’t work projects</h2><a href="../../../Projects/VFA/">VFA</a></section><section><h2>Fun projects</h2><a href="../../../Projects/Scribble/">Scribble</a><a href="../../../Projects/Bike-Computer/">Bike computer</a><a href="../../../Projects/Travel-Camera/">Travel camera</a></section><section><h2>Previous projects</h2><a href="../../../Projects/U-Robotic-Arm/U-Robotic-Arm/" aria-current="page">U robotic arm</a><a href="../../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a><a href="../../../Projects/UW-RoboSoccer/">UW RoboSoccer</a><a href="../../../Projects/Biomechanical-Hand/">Biomechanical hand</a></section></div></details></nav>
+<article>
+<header class="head">
+<div class="words">
+<h1 class="name" tabindex="-1">U robotic arm</h1>
+<p class="line">Desktop 6-DOF robotic arm</p>
+<p class="status"><span class="year">2024</span> Prototype built and tested.</p>
+<div class="text"><p>Inspired by Tony Stark's Dum-E and U, this arm explores practical robotic help on a desk.</p><p>The arm held a 2 kg static load and returned to position within 0.04 mm on a dial indicator.</p></div>
+<p class="credit">Based on the Dummy-Robot arm by Peng Zhihui (github.com/peng-zhihui/Dummy-Robot).</p>
+<nav class="jump" aria-label="On this page"><a href="#facts">Facts</a> <a href="#media">Media</a> <a href="#links">Links</a></nav>
+</div>
+<div class="slot" data-key="arm" data-model="arm" data-cutout="../../../../shared/assets/media/u-robotic-arm/arm-cad-cutout.webp"><noscript><img src="../../../../shared/assets/media/u-robotic-arm/arm-cad-cutout.webp" width="1600" height="1000" alt="White six-axis arm on a black plate"></noscript></div>
+</header>
+<section class="stage" data-stage="arm" data-cutout="../../../../shared/assets/media/u-robotic-arm/arm-cad-cutout.webp" aria-label="U robotic arm, parts"><div class="pin">
+<div class="steps" role="group" aria-label="U robotic arm"><button type="button" aria-pressed="true">Assembled</button> <button type="button" aria-pressed="false">Exploded</button></div>
+
+<ol class="parts"><li data-part="wrist_body">Wrist body</li><li data-part="motor_j6">J6 geared stepper<span>, PK513PA-H50S</span></li><li data-part="forearm_body">Forearm</li><li data-part="elbow_body">J4 body</li><li data-part="upper_arm_body">Upper arm</li><li data-part="motor_j2">J2 stepper<span>, NEMA 17</span></li><li data-part="shoulder_body">J1 turret body</li><li data-part="base_body">Base</li><li data-part="motor_j1">J1 geared stepper<span>, CRK543AP-H50</span></li></ol></div></section>
+<div class="body">
+<section class="facts" id="facts"><h2>Facts</h2><dl><div><dt>Reach</dt><dd>38.5 cm</dd></div><div><dt>Static load</dt><dd>2 kg</dd></div><div><dt>Repeatability</dt><dd>0.04 mm</dd></div><div><dt>Joints</dt><dd>NEMA 17 with 50:1 harmonic reducers</dd></div></dl></section>
+
+<section class="media" id="media"><h2>Media</h2><div class="shelf"><figure class="" style="--a:1.778;--w:960px"><video controls muted loop playsinline preload="none" width="960" height="540" poster="../../../../shared/assets/media/u-robotic-arm/joint-motion-poster.webp" aria-label="Grey robotic arm moving its joints on a desk"><source src="../../../../shared/assets/media/u-robotic-arm/joint-motion.mp4" type="video/mp4"></video><figcaption>Joint motion test</figcaption></figure>
+<figure class="" style="--a:1.778;--w:960px"><a href="../../../../shared/assets/media/u-robotic-arm/arm.webp"><img src="../../../../shared/assets/media/u-robotic-arm/arm.webp" width="960" height="540" loading="lazy" decoding="async" alt="Grey robotic arm on a desk"></a><figcaption>Printed arm on the desk</figcaption></figure>
+<figure class="" style="--a:0.773;--w:850px"><a href="../../../../shared/assets/media/u-robotic-arm/static-load.webp"><img src="../../../../shared/assets/media/u-robotic-arm/static-load.webp" width="850" height="1100" loading="lazy" decoding="async" alt="Red robotic arm holding a load"></a><figcaption>2 kg static load</figcaption></figure>
+<figure class="" style="--a:1.066;--w:486px"><a href="../../../../shared/assets/media/u-robotic-arm/repeatability.webp"><img src="../../../../shared/assets/media/u-robotic-arm/repeatability.webp" width="486" height="456" loading="lazy" decoding="async" alt="Dial indicator against the arm"></a><figcaption>0.04 mm repeatability</figcaption></figure>
+<figure class="clear" style="--a:0.827;--w:402px"><a href="../../../../shared/assets/media/u-robotic-arm/pcb-main.webp"><img src="../../../../shared/assets/media/u-robotic-arm/pcb-main.webp" width="402" height="486" loading="lazy" decoding="async" alt="Assembled controller board with an OLED"></a><figcaption>Main controller, assembled</figcaption></figure>
+<figure class="clear" style="--a:1.003;--w:575px"><a href="../../../../shared/assets/media/u-robotic-arm/pcb-driver.webp"><img src="../../../../shared/assets/media/u-robotic-arm/pcb-driver.webp" width="575" height="573" loading="lazy" decoding="async" alt="Assembled motor driver board"></a><figcaption>Motor driver, assembled</figcaption></figure>
+<figure class="clear" style="--a:1.341;--w:1181px"><a href="../../../../shared/assets/media/u-robotic-arm/links.webp"><img src="../../../../shared/assets/media/u-robotic-arm/links.webp" width="1181" height="881" loading="lazy" decoding="async" alt="Arm CAD with link lengths marked"></a><figcaption>Link lengths</figcaption></figure>
+<figure class="clear" style="--a:1.624;--w:1044px"><a href="../../../../shared/assets/media/u-robotic-arm/fea.webp"><img src="../../../../shared/assets/media/u-robotic-arm/fea.webp" width="1044" height="643" loading="lazy" decoding="async" alt="Stress plot of the upper arm"></a><figcaption>FEA of the upper arm</figcaption></figure>
+<figure class="" style="--a:1.154;--w:1200px"><a href="../../../../shared/assets/media/u-robotic-arm/ik.webp"><img src="../../../../shared/assets/media/u-robotic-arm/ik.webp" width="1200" height="1040" loading="lazy" decoding="async" alt="Plot of the arm following a path"></a><figcaption>Jacobian inverse kinematics</figcaption></figure></div></section>
+<section class="downloads" id="links"><h2>Links</h2><ul><li><a href="https://github.com/ErnestWang31/Arm">Arm on GitHub</a></li></ul></section>
+</div>
+</article>
+<nav class="around" aria-label="More projects"><div class="region" aria-hidden="true"></div><a class="next" rel="next" href="../../../Projects/Wheel-legged-Robot/" style="--name:light-dark(#123c05,#c1ed91)" data-key="wheel-legged-robot" data-image="../../../../shared/assets/media/wheel-legged-robot/v2-cad.webp" data-w="579" data-h="527" data-clear data-cutout="../../../../shared/assets/media/wheel-legged-robot/v2-cad.webp"><span>Next</span> <span class="name">Wheel-legged robot</span></a><a class="prev" rel="prev" href="../../../Projects/Travel-Camera/" style="--name:light-dark(#00365a,#8ce6f3)" data-key="travel-camera" data-model="travel-camera" data-cutout="../../../../shared/assets/media/travel-camera/travel-camera-cutout.webp"><span>Previous</span> <span class="name">Travel camera</span></a></nav>
+</main>
+</body>
+</html>
