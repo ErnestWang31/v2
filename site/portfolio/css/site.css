@@ -265,3 +265,9 @@ html:not(.gl) .six{padding-top:110px}
 .triad .z{color:light-dark(#244f96,#a9c8ff)}
 .leaving .triad,.leaving .spin{opacity:0}
 @media (max-width:899px){.triad{right:16px;bottom:0;width:66px;height:66px}}
+
+/* steps in point form */
+.flash ul{list-style:disc;padding-left:1.1rem;max-width:560px}
+.flash li{padding:.22rem 0}
+.flash li::marker{color:color-mix(in srgb,currentColor 55%,transparent)}
+.flash b{font-weight:600}

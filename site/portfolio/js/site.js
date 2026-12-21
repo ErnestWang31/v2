@@ -11,8 +11,8 @@ root.classList.toggle('still', still.matches);
 
 // ---------- what an element asks to have floating
 const spec = (el) => el && { key: el.dataset.key, model: el.dataset.model, image: el.dataset.image && new URL(el.dataset.image, document.baseURI).href, video: el.dataset.video && new URL(el.dataset.video, document.baseURI).href, w: +el.dataset.w, h: +el.dataset.h, clear: 'clear' in el.dataset, cutout: el.dataset.cutout && new URL(el.dataset.cutout, document.baseURI).href };
-// objects in the list and at the top of a page are small; a group picture needs more room to be read
-const SMALL = 0.5, GROUP = 0.78;
+// CAD may be large, pictures stay small; the group picture needs more room to be read
+const CAD = 0.76, SMALL = 0.5, GROUP = 0.78;
 const rectOf = (b, pad = 0) => ({ x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width * (1 - pad), h: b.height * (1 - pad) });
 const VH = () => document.documentElement.clientHeight;
 const sideW = () => { const s = $('.side'); return s ? s.offsetWidth : 0; }; // 0 when the list is behind the menu
@@ -70,7 +70,7 @@ class Page {
     if (this.kind === 'home') {
       const a = this.focusRow || (this.hover && wide.matches ? this.hover : null) || this.byScroll(y); this.setActive(a);
       this.ride.classList.toggle('drawn', still.matches || !a || (!wide.matches ? this.ride.getBoundingClientRect().top < this.vh * 0.8 : this.max < 60));
-      if (!a) return null; const r = this.region.getBoundingClientRect(); const s = spec(a); s.rect = rectOf(r, wide.matches ? 1 - (/^group-act/.test(s.key) ? GROUP : SMALL) : 0.16); if (!wide.matches) { s.rect.h *= 0.94; } s.dir = dir; s.row = a; return s;
+      if (!a) return null; const r = this.region.getBoundingClientRect(); const s = spec(a); s.rect = rectOf(r, wide.matches ? 1 - (/^group-act/.test(s.key) ? GROUP : s.model ? CAD : SMALL) : 0.16); if (!wide.matches) { s.rect.h *= 0.94; } s.dir = dir; s.row = a; return s;
     }
     const vh = this.vh, tall = innerWidth < innerHeight * 0.86, x0 = sideW(), free = innerWidth - x0, view = { x: x0 + free / 2, y: vh / 2, w: free, h: vh, inW: tall ? innerWidth * 0.44 : free * 0.8, inH: tall ? vh * 0.74 : vh * 0.46 };
     const first = this.stages[0] || (this.six && { ...this.sixAt, el: this.six });
@@ -89,7 +89,7 @@ class Page {
         const p = clamp((y - g.top) / (g.h - vh)), n = this.rows.length; let i = Math.min(n - 1, Math.floor(p * n)), q = p * n - i; const forced = this.focusRow || (still.matches ? this.hover || this.rows[this.pick || 0] : this.hover);
         if (forced) { i = this.rows.indexOf(forced); q = 0; } this.setActive(this.rows[i]); if (still.matches && forced) this.pick = i;
         if (y > g.top + g.h - vh * 0.75) { this.setActive(null); return null; }
-        const s = spec(this.rows[i]); s.rect = rectOf(this.region.getBoundingClientRect(), wide.matches ? 1 - 0.62 : 0.02); s.rect.inW = s.rect.w * 0.96; s.rect.inH = s.rect.h * 0.7; s.dir = dir; s.row = this.rows[i]; if (!s.model) return s;
+        const s = spec(this.rows[i]); s.rect = rectOf(this.region.getBoundingClientRect(), wide.matches ? 1 - (s.model ? 0.86 : 0.62) : 0.02); s.rect.inW = s.rect.w * 0.96; s.rect.inH = s.rect.h * 0.7; s.dir = dir; s.row = this.rows[i]; if (!s.model) return s;
         const open = still.matches ? 0 : smooth(clamp((q - 0.1) / 0.32)) - smooth(clamp((q - 0.62) / 0.3)); s.e = open; s.stage = smooth(clamp(open * 3)); return s;
       }
       this.setActive(null);
@@ -98,7 +98,7 @@ class Page {
     const s = spec(this.slot); s.rect = this.headRect(y, !first); s.dir = dir; return s;
   }
   // the model in the opening view stays put while the page starts to move, once it is fully in view
-  headRect(y, free) { const a = this.slotAt, pin = Math.min(a.y, this.vh * 0.54); return { x: a.x, y: free ? a.y - y : Math.max(a.y - y, pin), w: a.w * (wide.matches ? 0.74 : 0.78), h: a.h * (wide.matches ? 0.58 : 0.8) }; }
+  headRect(y, free) { const a = this.slotAt, pin = Math.min(a.y, this.vh * 0.54); return { x: a.x, y: free ? a.y - y : Math.max(a.y - y, pin), w: a.w * (wide.matches ? (this.slot.dataset.model ? 1.02 : 0.74) : 0.78), h: a.h * (wide.matches ? (this.slot.dataset.model ? 0.84 : 0.58) : 0.8) }; }
   after(y, dt) {
     // the side list follows the page: the section being read, or the actuator being shown
     if (this.secs.length) { let at = this.secs[0].el; for (const s of this.secs) if (s.el && s.el.getBoundingClientRect().top <= this.vh * 0.45) at = s.el; if (y >= this.max - 2) at = this.secs.at(-1).el; if (at !== this.at) { this.at = at; for (const s of this.secs) s.el === at ? s.a.setAttribute('aria-current', 'location') : s.a.removeAttribute('aria-current'); } }
