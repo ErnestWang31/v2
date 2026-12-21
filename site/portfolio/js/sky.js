@@ -49,6 +49,7 @@
     root.style.setProperty("--text", `rgb(${text.join(", ")})`)
     root.style.setProperty("--line", `rgba(${text.join(", ")}, 0.2)`)
     root.style.colorScheme = isDark ? "dark" : "light"
+    document.querySelector?.("meta[name=theme-color]")?.setAttribute("content", `rgb(${colors[0].join(", ")})`)
     root.classList.toggle("dark", isDark)
     window.skyNow = { hour, colors, isDark }
     window.dispatchEvent(new Event("skychange"))

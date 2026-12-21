@@ -11,7 +11,9 @@
   --slow:cubic-bezier(.22,.7,.12,1);
 }
 *{box-sizing:border-box}
-html{font-size:17px;-webkit-text-size-adjust:100%;scroll-padding-top:88px;background:var(--sky-1)}
+html{font-size:17px;-webkit-text-size-adjust:100%;scroll-padding-top:88px;background:var(--sky-0)}
+/* phones paint the strip behind the clock in the page's own colour, so the sky starts from that colour */
+@media (max-width:899px){.sky{-webkit-mask:linear-gradient(transparent,#000 min(22vh,190px));mask:linear-gradient(transparent,#000 min(22vh,190px))}}
 body{margin:0;min-height:100vh;color:var(--text);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}

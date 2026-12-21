@@ -45,18 +45,30 @@
 /* phones: one plain list of projects, then photos */
 @media (max-width:899px){
   .home{width:auto;padding:9vh clamp(26px,7vw,112px) clamp(32px,6vh,60px)}
-  .home .site-name{font-size:clamp(3.4rem,17vw,5rem)}
+  .home .site-name{font-size:min(14.5vw,5rem)}
+  /* sized by the screen's width, so each line stays one line on any phone */
+  .who p{font-size:min(4vw,1.05rem);white-space:nowrap}
   .go,.more,.cad,.show,.what section h2{display:none}
   .phone{display:block}
-  .what,.else{margin-top:3.2rem}
+  .what,.else{margin-top:2.7rem}
   .what section+section{margin-top:0}
-  .what h2.phone,.else h2{font-size:2rem;margin-bottom:.8rem}
-  .what li a,.what li:last-child a{grid-template-columns:58px auto minmax(0,1fr);gap:0 1rem;padding:.65rem 0;border-top:1px solid var(--line);border-bottom:0}
+  .what h2.phone,.else h2{font-size:min(7.6vw,2rem);margin-bottom:.7rem}
+  .else .links{flex-wrap:nowrap;gap:min(4vw,1.4rem);font-size:min(3.75vw,1rem)}
+  .what li a,.what li:last-child a{grid-template-columns:48px auto minmax(0,1fr);gap:0 .8rem;padding:.55rem 0;border-top:1px solid var(--line);border-bottom:0}
   .what section:last-child li:last-child a{border-bottom:1px solid var(--line)}
-  .photo{display:block;width:58px;height:58px;object-fit:contain}
-  .what .name{font-size:1.06rem}
-  .what .line{max-width:none;font-size:.88rem;line-height:1.3;text-wrap:balance}
-  .one{display:block;padding:96px clamp(26px,7vw,56px) 56px}
+  .photo{display:block;width:48px;height:48px;object-fit:contain}
+  .what .name{font-size:min(3.95vw,1.06rem);white-space:nowrap}
+  .what .line{max-width:none;font-size:min(3.35vw,.9rem);white-space:nowrap}
+  .one{display:block;padding:84px clamp(26px,7vw,56px) 56px}
+  .one .back{font-size:.92rem}
+  .say h1{font-size:min(11.4vw,4rem);white-space:nowrap}
+  .say .line{font-size:min(4.2vw,1.15rem)}
+  .say dl{font-size:min(3.6vw,1rem)}
+  .say dl div{display:block;padding:.5rem 0}
+  .say dt{font-size:.88em;opacity:.75}
+  .say .flash h2{font-size:min(6.6vw,1.6rem)}
+  .say .flash ul{font-size:min(3.45vw,1rem);padding-left:1rem}
+  .say .credit{font-size:min(3.2vw,.86rem)}
   .photos{display:grid;gap:2.4rem;margin-top:2.4rem}
   .photos img{width:100%;max-height:62svh;object-fit:contain}
 }
