@@ -1,0 +1,64 @@
+/* main page: who on the left, a few things on the right */
+.home{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:1fr auto;column-gap:7vw;padding:clamp(40px,8vh,84px) clamp(26px,7vw,112px) clamp(32px,6vh,60px)}
+.who{align-self:center}
+.home .site-name{font-size:clamp(3.8rem,7.6vw,6.6rem)}
+.who p{margin-top:.35rem;font-size:1.08rem}
+.who h1+p{margin-top:1.5rem}
+.go,.more{display:inline-block;padding:.4rem 0;font:400 2.1rem/1.15 var(--title);text-decoration:none}
+.go{margin-top:2.2rem}
+.go i,.more i{font:400 .66em/1 "Familjen Grotesk",sans-serif;display:inline-block;margin-left:.35em;transition:transform .6s var(--slow)}
+.go:hover i,.more:hover i,.go:focus-visible i,.more:focus-visible i{transform:translateX(.35em)}
+.what{align-self:center;grid-row:1/3;grid-column:2}
+.what section+section{margin-top:2.4rem}
+.what h2,.else h2{font-size:1.7rem;margin-bottom:.5rem}
+.what li a{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:0 1.1rem;padding:.28rem 0;border-top:1px solid var(--line);text-decoration:none}
+.what li:last-child a{border-bottom:1px solid var(--line)}
+.what .name{font-size:1.14rem;font-weight:500;letter-spacing:-.01em;text-decoration:underline transparent 1px;text-underline-offset:.3em;transition:text-decoration-color .4s}
+.what a:hover .name,.what a:focus-visible .name{text-decoration-color:currentColor}
+.what .line{font-size:.9rem;text-align:right}
+/* the CAD itself: a strip of 48 frames, turning while pointed at and resting where it was left */
+.cad{width:76px;height:76px;background-size:4800% 100%;background-repeat:no-repeat}
+.cad.still{background-size:86%;background-position:center}
+@media (prefers-reduced-motion:no-preference){.cad:not(.still){animation:turn 5s steps(47) infinite paused}.what a:hover .cad,.what a:focus-visible .cad{animation-play-state:running}}
+@keyframes turn{to{background-position:100% 0}}
+.else{align-self:end}
+.else .links{width:auto;gap:.1rem 1.3rem}
+.else .links a{display:inline-block;padding:.35rem 0}
+
+/* minimal project page */
+.one{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:center;gap:6vw;padding:90px clamp(26px,7vw,112px) 60px}
+.one .back{position:absolute;left:clamp(26px,7vw,112px);top:max(30px,env(safe-area-inset-top));text-decoration:none;padding:.35rem 0}
+.one .back:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.say h1{font-size:clamp(3.2rem,6vw,5.2rem);line-height:1}
+.say p{margin-top:1.1rem}
+.say .line{margin-top:.9rem;font-size:1.2rem}
+.say dl{margin-top:1.6rem}
+.say dl div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.say dl div:last-child{border-bottom:1px solid var(--line)}
+.say dd{font-weight:500}
+.say .credit{font-size:.86rem}
+.more{margin-top:1.5rem;font-size:1.7rem}
+.show{height:min(44vh,400px);display:grid;place-items:center}
+.show img{max-width:min(100%,300px);max-height:100%;transition:opacity .4s}
+.gl .show img{opacity:0}
+.photo,.photos,.phone{display:none}
+/* phones: one plain list of projects, then photos */
+@media (max-width:899px){
+  .home{display:block;padding-top:9vh}
+  .home .site-name{font-size:clamp(3.4rem,17vw,5rem)}
+  .go,.more,.cad,.show,.what section h2{display:none}
+  .phone{display:block}
+  .what,.else{margin-top:3.2rem}
+  .what section+section{margin-top:0}
+  .what h2.phone,.else h2{font-size:2rem;margin-bottom:.8rem}
+  .what li a,.what li:last-child a{grid-template-columns:58px auto minmax(0,1fr);gap:0 1rem;padding:.65rem 0;border-top:1px solid var(--line);border-bottom:0}
+  .what section:last-child li:last-child a{border-bottom:1px solid var(--line)}
+  .photo{display:block;width:58px;height:58px;object-fit:contain}
+  .what .name{font-size:1.06rem}
+  .what .line{max-width:none;font-size:.88rem;line-height:1.3;text-wrap:balance}
+  .one{display:block;padding:96px clamp(26px,7vw,56px) 56px}
+  .photos{display:grid;gap:2.4rem;margin-top:2.4rem}
+  .photos img{width:100%;max-height:62svh;object-fit:contain}
+  /* the soft shadow in a picture ends in the sky, not at an edge */
+  .photos img[src*=cutout]{--fade:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 8%,#000 84%,transparent);-webkit-mask:var(--fade);-webkit-mask-composite:source-in;mask:var(--fade);mask-composite:intersect}
+}

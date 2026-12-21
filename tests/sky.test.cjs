@@ -3,18 +3,19 @@ const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
 const { runInNewContext } = require('node:vm')
 
-const source = readFileSync(new URL('../site/sky.js', `file://${__filename}`), 'utf8')
+const source = readFileSync(new URL('../site/portfolio/js/sky.js', `file://${__filename}`), 'utf8')
 function skyAt(minute) {
   let currentMinute = minute
   const values = {}
   const listeners = {}
   const style = { setProperty: (key, value) => values[key] = value }
-  const document = { documentElement: { style }, hidden: false, addEventListener: (event, fn) => listeners[event] = fn }
+  const document = { documentElement: { style, classList: { toggle() {}, add() {} } }, hidden: false, addEventListener: (event, fn) => listeners[event] = fn }
   let tick
   runInNewContext(source, {
     Date: class extends Date { static now() { return new this().getTime() } constructor() { super(2026, 10, 25, 0, currentMinute) } },
     document,
-    window: { addEventListener: document.addEventListener, setInterval(fn, ms) { assert.equal(ms, 60_000); tick = fn } },
+    Event: class {},
+    window: { addEventListener: document.addEventListener, dispatchEvent() {}, setInterval(fn, ms) { assert.equal(ms, 60_000); tick = fn } },
   })
   return { values, style, document, listeners, tick: () => tick(), setTime: (time) => currentMinute = time }
 }
