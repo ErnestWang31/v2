@@ -1,52 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wolfrom 38.4:1, Ernest Wang</title>
-<meta name="description" content="Stepped-planet compound reducer. CAD and calculations. Torque and efficiency are model predictions, not yet confirmed on hardware.">
-<meta name="theme-color" content="#81b3d6">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../../shared/assets/fonts/scribble.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../shared/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css">
-<script src="../../js/sky.js"></script>
-<script type="module" src="../../js/site.js"></script>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Wolfrom actuator — Ernest Wang</title><link rel="stylesheet" href="/styles.css?v=flow-2" /><script src="/sky.js?v=flow-2"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
-<body data-kind="project">
-<div class="sky" aria-hidden="true"></div>
-<main style="--name:light-dark(#123c05,#c1ed91)">
-<nav class="bar" aria-label="Projects"><a class="back" href="../../Projects/Actuators/#planetary">Actuators</a>
-<div class="all"><span><a href="../../Projects/SG4/">SG4</a> <a href="../../Projects/Actuators/" aria-current="page">Actuators</a> <a href="../../Projects/DEXA/">DEXA</a></span><span><a href="../../Projects/VFA/">VFA</a></span><span><a href="../../Projects/Scribble/">Scribble</a> <a href="../../Projects/Bike-Computer/">Bike computer</a> <a href="../../Projects/Travel-Camera/">Travel camera</a></span><span><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a> <a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a> <a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a> <a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></span></div>
-<details class="menu"><summary>Projects</summary><div><section><h2>Serious projects</h2><a href="../../Projects/SG4/">SG4</a><a href="../../Projects/Actuators/" aria-current="page">Actuators</a><a href="../../Projects/DEXA/">DEXA</a></section><section><h2>Probably won’t work projects</h2><a href="../../Projects/VFA/">VFA</a></section><section><h2>Fun projects</h2><a href="../../Projects/Scribble/">Scribble</a><a href="../../Projects/Bike-Computer/">Bike computer</a><a href="../../Projects/Travel-Camera/">Travel camera</a></section><section><h2>Previous projects</h2><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a><a href="../../Projects/Wheel-legged-Robot/">Wheel-legged robot</a><a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a><a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></section></div></details></nav>
-<article>
-<header class="head">
-<div class="words">
-<h1 class="name" tabindex="-1">Wolfrom 38.4:1</h1>
-<p class="line">Stepped-planet compound reducer</p>
-<p class="status"><span class="year">2026</span> CAD and calculations. Torque and efficiency are model predictions, not yet confirmed on hardware.</p>
-<div class="text"><p>A compact actuator built around a stepped-planet Wolfrom (3K) gearbox. A pancake BLDC drives a 20-tooth sun. Four compound planets roll inside a fixed 68-tooth ring, and their second gear drives a 64-tooth output ring.</p><p>Because the two rings differ by only four teeth, the output turns slowly: 38.4 motor turns per output turn, in one compact stage.</p></div>
-
-<nav class="jump" aria-label="On this page"><a href="#facts">Facts</a> <a href="#media">Media</a> <a href="#downloads">Downloads</a> <a href="#links">Links</a></nav>
-</div>
-<div class="slot" data-key="planetary" data-model="planetary" data-cutout="../../../shared/assets/media/planetary/planetary-cutout.webp"><noscript><img src="../../../shared/assets/media/planetary/planetary-cutout.webp" width="1600" height="1000" alt="Blue-grey actuator with six mounting ears"></noscript></div>
-</header>
-<section class="stage" data-stage="planetary" data-cutout="../../../shared/assets/media/planetary/planetary-exploded-cutout.webp" aria-label="Wolfrom 38.4:1, parts"><div class="pin">
-<div class="steps" role="group" aria-label="Wolfrom 38.4:1"><button type="button" aria-pressed="true">Assembled</button> <button type="button" aria-pressed="false">Exploded</button></div>
-<noscript><img src="../../../shared/assets/media/planetary/planetary-exploded-cutout.webp" width="1600" height="800" loading="lazy" alt="Actuator parts spread along the axis"></noscript>
-<ol class="parts"><li data-part="output_flange">Output flange</li><li data-part="output_bearing_outer" data-minor>Output bearing 6812</li><li data-part="ring_gear_2">Ring gear 2<span>, 64 teeth, output</span></li><li data-part="carrier_plate_front">Floating carrier</li><li data-part="planet_1">Compound planet<span>, 24 and 20 teeth</span></li><li data-part="sun_gear">Sun gear<span>, 20 teeth</span></li><li data-part="ring_gear_1">Ring gear 1<span>, 68 teeth, fixed</span></li><li data-part="motor_rotor">Motor rotor<span>, Tarot 5008 size</span></li><li data-part="housing">Housing</li></ol></div></section>
-<div class="body">
-<section class="facts" id="facts"><h2>Facts</h2><dl><div><dt>Ratio</dt><dd>38.4:1</dd></div><div><dt>Peak torque</dt><dd>~40 N·m, predicted</dd></div><div><dt>Continuous torque</dt><dd>~16 N·m, predicted</dd></div><div><dt>Size</dt><dd>Ø86 × 63 mm</dd></div></dl></section>
-
-<section class="media" id="media"><h2>Media</h2><div class="shelf"><figure class="clear" style="--a:1.166;--w:1200px"><a href="../../../shared/assets/media/planetary/inside.webp"><img src="../../../shared/assets/media/planetary/inside.webp" width="1200" height="1029" loading="lazy" decoding="async" alt="Cutaway showing four stepped planets around a sun gear"></a><figcaption>Cutaway render</figcaption></figure>
-<figure class="clear" style="--a:1.166;--w:1200px"><a href="../../../shared/assets/media/planetary/iso.webp"><img src="../../../shared/assets/media/planetary/iso.webp" width="1200" height="1029" loading="lazy" decoding="async" alt="Assembled actuator with a copper-coloured flange"></a><figcaption>Render. Output flange takes 6× M4 on a Ø48 mm circle</figcaption></figure>
-<figure class="clear" style="--a:1.000;--w:800px"><a href="../../../shared/assets/media/planetary/gear-input-stage.webp"><img src="../../../shared/assets/media/planetary/gear-input-stage.webp" width="800" height="800" loading="lazy" decoding="async" alt="Sun gear, four planets and a ring gear"></a><figcaption>Stage 1: sun 20T, planets 24T, fixed ring 68T</figcaption></figure>
-<figure class="clear" style="--a:1.000;--w:800px"><a href="../../../shared/assets/media/planetary/gear-output-stage.webp"><img src="../../../shared/assets/media/planetary/gear-output-stage.webp" width="800" height="800" loading="lazy" decoding="async" alt="Four planets in a ring gear"></a><figcaption>Stage 2: planets 20T, output ring 64T</figcaption></figure>
-<figure class="paper" style="--a:2.500;--w:1600px"><a href="../../../shared/assets/media/planetary/performance.webp"><img src="../../../shared/assets/media/planetary/performance.webp" width="1600" height="640" loading="lazy" decoding="async" alt="Efficiency and torque-speed charts"></a><figcaption>Calculated efficiency and 24 V torque-speed envelope</figcaption></figure></div></section>
-<section class="downloads" id="downloads"><h2>Downloads</h2><ul><li><a href="../../../shared/assets/downloads/planetary-cad.zip" download>Printed parts STL, gear DXF, OpenSCAD</a> <span>1.0 MB</span><br><span>No STEP files exist for this project.</span></li></ul></section><section class="downloads" id="links"><h2>Links</h2><ul><li><a href="../../portfolio/Projects/Wolfrom-Actuator/gear-designer.html">Interactive gear designer</a></li></ul></section>
-</div>
-</article>
-<nav class="around" aria-label="More projects"><div class="region" aria-hidden="true"></div><a class="next" rel="next" href="../../Projects/Harmonic-Actuator/" style="--name:light-dark(#362176,#cecaff)" data-key="harmonic-actuator" data-image="../../../shared/assets/media/harmonic-actuator/exploded.webp" data-w="884" data-h="694" data-clear data-cutout="../../../shared/assets/media/harmonic-actuator/exploded.webp"><span>Next</span> <span class="name">Harmonic</span></a><a class="prev" rel="prev" href="../../Projects/QDD-Actuator/" style="--name:light-dark(#5a2600,#ffcc96)" data-key="qdd-outrunner" data-model="qdd-outrunner" data-cutout="../../../shared/assets/media/qdd-actuator/qdd-actuator-cutout.webp"><span>Previous</span> <span class="name">QDD outrunner and inrunner</span></a></nav>
-</main>
-</body>
-</html>
+<body><main><a class="back" href="/">← Ernest Wang</a><article>
+  <h1>Wolfrom actuator</h1><p class="muted">Compound planetary reducer · current project</p>
+  <img src="/assets/wolfrom/inside.webp" alt="Cutaway render of the Wolfrom actuator" />
+  <p>A compact actuator for humanoid joints, built around a stepped-planet Wolfrom (3K) gearbox. A pancake BLDC drives a 20-tooth sun, and four compound planets drive a 64-tooth output ring against a fixed 68-tooth ring. The result is a 38.4:1 reduction in one compact, backdrivable stage.</p>
+  <h2>Highlights</h2><ul><li>38.4:1 ratio, ~40 N·m peak and ~16 N·m continuous</li><li>~88% forward and ~86% backdriving efficiency</li><li>Ø86 × 63 mm, using off-the-shelf module 1 spur gears and two custom rings</li><li>3D-printed prototype first, then wire-EDM steel rings</li></ul>
+</article></main></body></html>

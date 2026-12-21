@@ -1,58 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wheel-legged robot, Ernest Wang</title>
-<meta name="description" content="Balancing robot with 5-bar legs. Prototype built. Balances, drives off a step and jumps in the videos.">
-<meta name="theme-color" content="#81b3d6">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../../shared/assets/fonts/scribble.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../../shared/assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css">
-<script src="../../js/sky.js"></script>
-<script type="module" src="../../js/site.js"></script>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Wheel-legged robot — Ernest Wang</title><link rel="stylesheet" href="/styles.css?v=flow-2" /><script src="/sky.js?v=flow-2"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
-<body data-kind="project">
-<div class="sky" aria-hidden="true"></div>
-<main style="--name:light-dark(#123c05,#c1ed91)">
-<nav class="bar" aria-label="Projects"><a class="back" href="../../#wheel-legged-robot">Ernest Wang</a>
-<div class="all"><span><a href="../../Projects/SG4/">SG4</a> <a href="../../Projects/Actuators/">Actuators</a> <a href="../../Projects/DEXA/">DEXA</a></span><span><a href="../../Projects/VFA/">VFA</a></span><span><a href="../../Projects/Scribble/">Scribble</a> <a href="../../Projects/Bike-Computer/">Bike computer</a> <a href="../../Projects/Travel-Camera/">Travel camera</a></span><span><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a> <a href="../../Projects/Wheel-legged-Robot/" aria-current="page">Wheel-legged robot</a> <a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a> <a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></span></div>
-<details class="menu"><summary>Projects</summary><div><section><h2>Serious projects</h2><a href="../../Projects/SG4/">SG4</a><a href="../../Projects/Actuators/">Actuators</a><a href="../../Projects/DEXA/">DEXA</a></section><section><h2>Probably won’t work projects</h2><a href="../../Projects/VFA/">VFA</a></section><section><h2>Fun projects</h2><a href="../../Projects/Scribble/">Scribble</a><a href="../../Projects/Bike-Computer/">Bike computer</a><a href="../../Projects/Travel-Camera/">Travel camera</a></section><section><h2>Previous projects</h2><a href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/">U robotic arm</a><a href="../../Projects/Wheel-legged-Robot/" aria-current="page">Wheel-legged robot</a><a href="../../Projects/UW-RoboSoccer/">UW RoboSoccer</a><a href="../../Projects/Biomechanical-Hand/">Biomechanical hand</a></section></div></details></nav>
-<article>
-<header class="head">
-<div class="words">
-<h1 class="name" tabindex="-1"><span class="keep">Wheel-legged</span> robot</h1>
-<p class="line">Balancing robot with 5-bar legs</p>
-<p class="status"><span class="year">2024–2025</span> Prototype built. Balances, drives off a step and jumps in the videos.</p>
-<div class="text"><p>Wheels give it speed, and legs let it handle obstacles.</p><p>5-bar legs on a lightweight 3D-printed frame</p></div>
-
-<nav class="jump" aria-label="On this page"><a href="#facts">Facts</a> <a href="#media">Media</a></nav>
-</div>
-<div class="slot" data-key="wheel-legged-robot" data-image="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp" data-w="579" data-h="527" data-clear data-cutout="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp"><noscript><img src="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp" width="579" height="527" alt="CAD of the second version"></noscript></div>
-</header>
-
-<div class="body">
-<section class="facts" id="facts"><h2>Facts</h2><dl><div><dt>Robot mass</dt><dd>~1 kg</dd></div><div><dt>Mass per leg</dt><dd>287 g</dd></div><div><dt>Hip torque</dt><dd>1.86 N·m needed, 2.4 N·m stall measured</dd></div><div><dt>Control</dt><dd>LQR balance, PID legs, FOC drivers</dd></div></dl></section>
-
-<section class="media" id="media"><h2>Media</h2><div class="shelf"><figure class="" style="--a:1.885;--w:524px"><video controls muted loop playsinline preload="none" width="524" height="278" poster="../../../shared/assets/media/wheel-legged-robot/drive-poster.webp" aria-label="Two-wheeled legged robot drives off a wooden step"><source src="../../../shared/assets/media/wheel-legged-robot/drive.mp4" type="video/mp4"></video><figcaption>Driving off a step</figcaption></figure>
-<figure class="" style="--a:1.606;--w:800px"><video controls muted loop playsinline preload="none" width="800" height="498" poster="../../../shared/assets/media/wheel-legged-robot/jump-poster.webp" aria-label="Legged robot jumps off a ledge"><source src="../../../shared/assets/media/wheel-legged-robot/jump.mp4" type="video/mp4"></video><figcaption>Jumping</figcaption></figure>
-<figure class="" style="--a:0.934;--w:564px"><video controls muted loop playsinline preload="none" width="564" height="604" poster="../../../shared/assets/media/wheel-legged-robot/balance-poster.webp" aria-label="Legged robot is set down and balances"><source src="../../../shared/assets/media/wheel-legged-robot/balance.mp4" type="video/mp4"></video><figcaption>Balancing</figcaption></figure>
-<figure class="" style="--a:0.777;--w:418px"><video controls muted loop playsinline preload="none" width="418" height="538" poster="../../../shared/assets/media/wheel-legged-robot/backdrive-poster.webp" aria-label="A hand turns the wheel and leg"><source src="../../../shared/assets/media/wheel-legged-robot/backdrive.mp4" type="video/mp4"></video><figcaption>Backdriving the leg</figcaption></figure>
-<figure class="" style="--a:1.250;--w:600px"><video controls muted loop playsinline preload="none" width="600" height="480" poster="../../../shared/assets/media/wheel-legged-robot/v1-poster.webp" aria-label="Black first version balancing on a table"><source src="../../../shared/assets/media/wheel-legged-robot/v1.mp4" type="video/mp4"></video><figcaption>First version balancing</figcaption></figure>
-<figure class="" style="--a:1.481;--w:838px"><a href="../../../shared/assets/media/wheel-legged-robot/v2-photo.webp"><img src="../../../shared/assets/media/wheel-legged-robot/v2-photo.webp" width="838" height="566" loading="lazy" decoding="async" alt="White printed robot with four hip motors and two wheels"></a><figcaption>Second version</figcaption></figure>
-<figure class="clear" style="--a:1.099;--w:579px"><a href="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp"><img src="../../../shared/assets/media/wheel-legged-robot/v2-cad.webp" width="579" height="527" loading="lazy" decoding="async" alt="CAD of the second version"></a><figcaption>Second version, CAD</figcaption></figure>
-<figure class="clear" style="--a:1.067;--w:640px"><a href="../../../shared/assets/media/wheel-legged-robot/v2-front.webp"><img src="../../../shared/assets/media/wheel-legged-robot/v2-front.webp" width="640" height="600" loading="lazy" decoding="async" alt="Side view of the five-bar leg"></a><figcaption>Five-bar leg</figcaption></figure>
-<figure class="clear" style="--a:1.433;--w:397px"><a href="../../../shared/assets/media/wheel-legged-robot/v1-cad.webp"><img src="../../../shared/assets/media/wheel-legged-robot/v1-cad.webp" width="397" height="277" loading="lazy" decoding="async" alt="CAD of the first version"></a><figcaption>First version, CAD</figcaption></figure>
-<figure class="" style="--a:1.045;--w:598px"><a href="../../../shared/assets/media/wheel-legged-robot/v1-carbon.webp"><img src="../../../shared/assets/media/wheel-legged-robot/v1-carbon.webp" width="598" height="572" loading="lazy" decoding="async" alt="Carbon fibre plates"></a><figcaption>Carbon plates for the first version</figcaption></figure>
-<figure class="paper" style="--a:2.170;--w:1224px"><a href="../../../shared/assets/media/wheel-legged-robot/concepts.webp"><img src="../../../shared/assets/media/wheel-legged-robot/concepts.webp" width="1224" height="564" loading="lazy" decoding="async" alt="Line drawings of three leg types"></a><figcaption>Serial, 5-bar parallel, and 4-bar coupled legs</figcaption></figure>
-<figure class="clear" style="--a:0.687;--w:618px"><a href="../../../shared/assets/media/wheel-legged-robot/joint-section.webp"><img src="../../../shared/assets/media/wheel-legged-robot/joint-section.webp" width="618" height="900" loading="lazy" decoding="async" alt="Section through a leg joint"></a><figcaption>Leg joint section</figcaption></figure>
-<figure class="" style="--a:1.272;--w:590px"><a href="../../../shared/assets/media/wheel-legged-robot/heatmap.webp"><img src="../../../shared/assets/media/wheel-legged-robot/heatmap.webp" width="590" height="464" loading="lazy" decoding="async" alt="Heatmap of motor torque"></a><figcaption>Torque over the workspace</figcaption></figure>
-<figure class="clear" style="--a:1.246;--w:771px"><a href="../../../shared/assets/media/wheel-legged-robot/fea.webp"><img src="../../../shared/assets/media/wheel-legged-robot/fea.webp" width="771" height="619" loading="lazy" decoding="async" alt="Stress plot of the leg"></a><figcaption>Leg FEA</figcaption></figure></div></section>
-
-</div>
-</article>
-<nav class="around" aria-label="More projects"><div class="region" aria-hidden="true"></div><a class="next" rel="next" href="../../Projects/UW-RoboSoccer/" style="--name:light-dark(#362176,#cecaff)" data-key="robosoccer" data-image="../../../shared/assets/media/robosoccer/robosoccer.webp" data-w="500" data-h="500" data-clear data-cutout="../../../shared/assets/media/robosoccer/robosoccer.webp"><span>Next</span> <span class="name">UW RoboSoccer</span></a><a class="prev" rel="prev" href="../../Projects/U-Robotic-Arm/U-Robotic-Arm/" style="--name:light-dark(#5a2600,#ffcc96)" data-key="arm" data-model="arm" data-cutout="../../../shared/assets/media/u-robotic-arm/arm-cad-cutout.webp"><span>Previous</span> <span class="name">U robotic arm</span></a></nav>
-</main>
-</body>
-</html>
+<body><main><a class="back" href="/">← Ernest Wang</a><article>
+  <h1>Wheel-legged robot</h1><p class="muted">Mobility in unstructured environments</p>
+  <img src="/assets/wheel-legged.png" alt="Wheel-legged balancing robot" />
+  <p>A self-balancing robot designed around stability, low mechanical complexity, and energy efficiency. Each leg is a four-bar linkage driven by one hip actuator, keeping the platform level while changing ride height.</p>
+  <h2>Controls</h2><ul><li>BLDC torque control with SimpleFOC and magnetic encoder feedback</li><li>Pitch and position stabilization using a four-term feedback controller</li><li>Roll-stabilized leg height, yaw control, fall detection, and recovery</li><li>Synchronized jump trajectories using serial bus servos</li></ul>
+</article></main></body></html>
