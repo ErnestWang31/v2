@@ -64,12 +64,14 @@ test('returning to a hidden tab refreshes the sky immediately', () => {
 
 test('sky loops resume at the same wall-clock phase after back navigation', () => {
   const { document, listeners } = skyAt(0)
-  const light = { animationName: 'sky-light', effect: { getTiming: () => ({ duration: 11000 }) } }
-  const shade = { animationName: 'sky-shade', effect: { getTiming: () => ({ duration: 15000 }) } }
+  const light = { animationName: 'sky-light-x', effect: { getTiming: () => ({ duration: 11000 }) } }
+  const shade = { animationName: 'sky-shade-x', effect: { getTiming: () => ({ duration: 15000 }) } }
   const other = { animationName: 'unrelated', currentTime: 42 }
   document.getAnimations = () => [light, shade, other]
   listeners.DOMContentLoaded()
   const initial = [light.currentTime, shade.currentTime]
+  const now = new Date(2026, 10, 25).getTime()
+  assert.deepEqual(initial, [now % 22000, now % 30000])
   light.currentTime = shade.currentTime = -1
   listeners.pageshow({ persisted: true })
   assert.deepEqual([light.currentTime, shade.currentTime], initial)

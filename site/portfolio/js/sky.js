@@ -60,7 +60,8 @@
     const now = Date.now()
     for (const animation of document.getAnimations()) {
       if (animation.animationName?.startsWith("sky-")) {
-        animation.currentTime = now % animation.effect.getTiming().duration
+        // there and back is one full cycle
+        animation.currentTime = now % (animation.effect.getTiming().duration * 2)
       }
     }
   }
