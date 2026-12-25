@@ -81,6 +81,116 @@
 <p class="print-only note">Test footage at <a href="https://ernestwang.ca/pdf#wheeled-leg">ernestwang.ca/pdf</a></p>
 </section>
 <section class="sheet" data-project="Wheeled leg">
+<h3><span class="n">1</span>5-bar vs. 4-bar</h3>
+<p>I went with the 5-bar because it splits the load across two motors, avoids a gearbox, and lets me place the wheel under the body. The 4-bar is lighter, uses two fewer motors, and is simpler to control.</p>
+<p>I ran the same analysis on two open-source robots, one with each linkage. Every number in the comparison below is for those two designs.</p>
+<table class="cmp" aria-label="Summary of the comparison">
+<thead><tr><th scope="col">Summary</th><th scope="col">5-bar robot</th><th scope="col">4-bar robot</th><th scope="col">Section</th></tr></thead>
+<tbody>
+<tr><th scope="row">Robot mass</th><td>1.04 kg</td><td>0.40 kg</td><td>2</td></tr>
+<tr><th scope="row">Hip torque per newton lifted <small>calculated</small></th><td>about 20 N·mm</td><td>about 82 N·mm</td><td>2</td></tr>
+<tr><th scope="row">Hip stall ÷ needed, worst position overall <small>calculated</small></th><td>1.2</td><td>2.7</td><td>2</td></tr>
+<tr><th scope="row">Wheel stall ÷ needed, 10° slope <small>calculated</small></th><td>1.7</td><td>4.0</td><td>3</td></tr>
+<tr><th scope="row">First peak, 0.10 m drop <small>simulated</small></th><td>53 to 111 N</td><td>58 to 140 N</td><td>5</td></tr>
+<tr><th scope="row">Leg travel used <small>simulated</small></th><td>100%</td><td>37%</td><td>5</td></tr>
+<tr><th scope="row">Lowest safety factor in the leg <small>simulated</small></th><td>2.4</td><td>0.8 to 1.1</td><td>6</td></tr>
+</tbody>
+</table>
+<div class="keep">
+<div class="pair">
+<figure id="leg-five-bar"><img src="img/leg-5bar.webp" width="1200" height="900" loading="lazy" alt="Two motors drive two thighs. Two calves meet at the wheel."><figcaption><b class="five">5-bar</b> Two motors control where the wheel sits.</figcaption></figure>
+<figure id="leg-four-bar"><img src="img/leg-4bar.webp" width="1200" height="900" loading="lazy" alt="One servo drives a thigh. A second bar keeps the calf in step."><figcaption><b class="four">4-bar</b> One servo moves the wheel along a fixed curve.</figcaption></figure>
+</div>
+<div class="pair" id="leg-wheel-path">
+<figure class="d5"><svg viewBox="0 0 440 444" role="img" aria-label="5-bar linkage, squatted and extended, with link lengths, motor swing and wheel travel.">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 .8 8 4 0 7.2z"/></marker></defs>
+<circle class="wheel ghost" cx="220.0" cy="192.2" r="51.0"/>
+<line class="ghost" x1="160.0" y1="100.0" x2="105.5" y2="16.2"/>
+<line class="ghost" x1="280.0" y1="100.0" x2="334.5" y2="16.2"/>
+<line class="ghost" x1="105.5" y1="16.2" x2="220.0" y2="192.2"/>
+<line class="ghost" x1="334.5" y1="16.2" x2="220.0" y2="192.2"/>
+<circle class="pin ghost" cx="105.5" cy="16.2" r="3.2"/>
+<circle class="pin ghost" cx="334.5" cy="16.2" r="3.2"/>
+<circle class="pin ghost" cx="220.0" cy="192.2" r="3.2"/>
+<circle class="wheel link" cx="220.0" cy="340.0" r="51.0"/>
+<line class="link" x1="160.0" y1="100.0" x2="92.1" y2="173.4"/>
+<line class="link" x1="280.0" y1="100.0" x2="347.9" y2="173.4"/>
+<line class="link" x1="92.1" y1="173.4" x2="220.0" y2="340.0"/>
+<line class="link" x1="347.9" y1="173.4" x2="220.0" y2="340.0"/>
+<circle class="pin link" cx="92.1" cy="173.4" r="3.2"/>
+<circle class="pin link" cx="347.9" cy="173.4" r="3.2"/>
+<circle class="pin link" cx="220.0" cy="340.0" r="3.2"/>
+<line class="ground" x1="124.0" y1="391.0" x2="316.0" y2="391.0"/>
+<line class="force" x1="220.0" y1="436.0" x2="220.0" y2="395.0"/>
+<text class="" x="230.0" y="428.0" text-anchor="start"><tspan class='v'>F</tspan></text>
+<circle class="motor" cx="160.0" cy="100.0" r="8.4"/>
+<text class="" x="160.0" y="134.0" text-anchor="middle"><tspan class='v'>τ</tspan><tspan class='sub' dy='3'>1</tspan></text>
+<circle class="motor" cx="280.0" cy="100.0" r="8.4"/>
+<text class="" x="280.0" y="134.0" text-anchor="middle"><tspan class='v'>τ</tspan><tspan class='sub' dy='3'>2</tspan></text>
+<line class="ext" x1="160.0" y1="88.0" x2="160.0" y2="68.0"/>
+<line class="ext" x1="280.0" y1="88.0" x2="280.0" y2="68.0"/>
+<line class="dim arrows" x1="160.0" y1="74.0" x2="280.0" y2="74.0"/>
+<text class="" x="220.0" y="64.0" text-anchor="middle">60</text>
+<text class="" x="328.0" y="126.0" text-anchor="start">thigh 50</text>
+<text class="" x="322.0" y="228.0" text-anchor="start">calf 105</text>
+<path class="dim arrows" d="M96.7 2.8A116.0 116.0 0 0 0 81.3 185.2"/>
+<text class="" x="76.0" y="102.0" text-anchor="middle">104°</text>
+<line class="ext" x1="220.0" y1="192.2" x2="418.0" y2="192.2"/>
+<line class="ext" x1="220.0" y1="340.0" x2="418.0" y2="340.0"/>
+<line class="dim arrows" x1="412.0" y1="192.2" x2="412.0" y2="340.0"/>
+<text class="" x="406.0" y="266.1" text-anchor="middle" transform="rotate(-90 406.0 266.1)">travel 73.9</text>
+</svg></figure>
+<figure class="d4"><svg viewBox="0 0 440 444" role="img" aria-label="4-bar linkage, squatted and extended, with link lengths, servo swing and wheel travel.">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 .8 8 4 0 7.2z"/></marker></defs>
+<circle class="wheel ghost" cx="143.4" cy="164.1" r="37.0"/>
+<line class="ghost" x1="140.0" y1="100.0" x2="238.6" y2="133.6"/>
+<line class="ghost" x1="175.4" y1="67.6" x2="261.5" y2="126.2"/>
+<line class="ghost" x1="238.6" y1="133.6" x2="261.5" y2="126.2"/>
+<line class="ghost" x1="238.6" y1="133.6" x2="143.4" y2="164.1"/>
+<line class="ghost" x1="261.5" y1="126.2" x2="143.4" y2="164.1"/>
+<circle class="pin ghost" cx="238.6" cy="133.6" r="3.2"/>
+<circle class="pin ghost" cx="261.5" cy="126.2" r="3.2"/>
+<circle class="pin ghost" cx="143.4" cy="164.1" r="3.2"/>
+<circle class="pin ghost" cx="175.4" cy="67.6" r="3.2"/>
+<circle class="wheel link" cx="150.4" cy="280.1" r="37.0"/>
+<line class="link" x1="140.0" y1="100.0" x2="193.0" y2="189.7"/>
+<line class="link" x1="175.4" y1="67.6" x2="203.3" y2="167.9"/>
+<line class="link" x1="193.0" y1="189.7" x2="203.3" y2="167.9"/>
+<line class="link" x1="193.0" y1="189.7" x2="150.4" y2="280.1"/>
+<line class="link" x1="203.3" y1="167.9" x2="150.4" y2="280.1"/>
+<circle class="pin link" cx="193.0" cy="189.7" r="3.2"/>
+<circle class="pin link" cx="203.3" cy="167.9" r="3.2"/>
+<circle class="pin link" cx="150.4" cy="280.1" r="3.2"/>
+<circle class="pin link" cx="175.4" cy="67.6" r="3.2"/>
+<polyline class="path" points="143.4,164.1 143.6,168.3 143.8,172.5 144.0,176.5 144.1,180.3 144.3,184.1 144.4,187.8 144.6,191.4 144.7,194.9 144.8,198.4 144.9,201.7 144.9,205.1 145.0,208.3 145.0,211.5 145.1,214.6 145.1,217.7 145.1,220.7 145.1,223.7 145.1,226.6 145.1,229.5 145.0,232.3 145.0,235.1 145.0,237.9 145.0,240.6 145.0,243.3 145.0,246.0 145.1,248.6 145.1,251.2 145.2,253.7 145.3,256.2 145.5,258.7 145.7,261.2 145.9,263.6 146.2,266.0 146.6,268.4 147.1,270.8 147.7,273.2 148.5,275.5 149.3,277.8 150.4,280.1"/>
+<line class="ground" x1="60.0" y1="317.1" x2="240.0" y2="317.1"/>
+<line class="force" x1="150.4" y1="362.1" x2="150.4" y2="321.1"/>
+<text class="" x="160.4" y="354.1" text-anchor="start"><tspan class='v'>F</tspan></text>
+<line class="frame" x1="140.0" y1="100.0" x2="175.4" y2="67.6"/>
+<circle class="motor" cx="140.0" cy="100.0" r="8.4"/>
+<text class="" x="126.0" y="92.0" text-anchor="end"><tspan class='v'>τ</tspan></text>
+<line class="leader" x1="102.0" y1="110.0" x2="166.5" y2="144.8"/>
+<text class="" x="98.0" y="114.0" text-anchor="end">crank 52.1</text>
+<line class="leader" x1="304.0" y1="102.0" x2="189.3" y2="117.8"/>
+<text class="" x="308.0" y="106.0" text-anchor="start">rocker 52.1</text>
+<line class="leader" x1="304.0" y1="158.0" x2="198.2" y2="178.8"/>
+<text class="" x="308.0" y="162.0" text-anchor="start">coupler 12</text>
+<line class="leader" x1="240.0" y1="252.0" x2="171.7" y2="234.9"/>
+<text class="" x="244.0" y="256.0" text-anchor="start">calf 50</text>
+<line class="leader" x1="216.0" y1="36.0" x2="157.7" y2="83.8"/>
+<text class="" x="220.0" y="40.0" text-anchor="start">frame 24</text>
+<path class="dim arrows" d="M207.2 213.6A132.0 132.0 0 0 0 265.0 142.5"/>
+<text class="" x="258.0" y="204.0" text-anchor="start">41°</text>
+<line class="ext" x1="143.4" y1="164.1" x2="22.0" y2="164.1"/>
+<line class="ext" x1="150.4" y1="280.1" x2="22.0" y2="280.1"/>
+<line class="dim arrows" x1="28.0" y1="164.1" x2="28.0" y2="280.1"/>
+<text class="" x="22.0" y="222.1" text-anchor="middle" transform="rotate(-90 22.0 222.1)">travel 58.0</text>
+</svg></figure>
+</div>
+<p class="note">Both legs squatted and extended, to the same scale. Lengths in mm. The 4-bar’s wheel drifts 3.5 mm fore-and-aft over its travel. <small>calculated</small></p>
+</div>
+</section>
+<section class="sheet" data-project="Wheeled leg">
 <h3>Key decisions</h3>
 <table class="text" aria-label="Design decisions for the leg">
 <thead><tr><th scope="col">Choice</th><th scope="col">Alternatives</th><th scope="col">Why</th><th scope="col">Tradeoff</th></tr></thead>
@@ -90,23 +200,42 @@
 <tr><th scope="row">PETG links</th><td data-h="Alternatives">PLA+, PLA-CF, PETG-CF</td><td data-h="Why">Bends before it snaps in a fall.</td><td data-h="Tradeoff">Less stiff</td></tr>
 </tbody>
 </table>
-<h3>5-bar vs. 4-bar</h3>
-<p>I ran the same analysis on two open-source robots, one with each linkage. Every number in the comparison below is for those two designs.</p>
-<div class="pair">
-<figure id="leg-five-bar"><img src="img/leg-5bar.webp" width="1200" height="900" loading="lazy" alt="Two motors drive two thighs. Two calves meet at the wheel."><figcaption><b>5-bar</b> Two motors control where the wheel sits.</figcaption></figure>
-<figure id="leg-four-bar"><img src="img/leg-4bar.webp" width="1200" height="900" loading="lazy" alt="One servo drives a thigh. A second bar keeps the calf in step."><figcaption><b>4-bar</b> One servo moves the wheel along a fixed curve.</figcaption></figure>
-</div>
-<figure id="leg-wheel-path"><img class="chart" src="img/wheel_path.svg" width="920" height="500" loading="lazy" alt="Side view of both linkages at three heights with the path of the wheel."><figcaption>Both legs at three heights. The 4-bar’s wheel drifts 3.5 mm fore-and-aft over its travel. <small>calculated</small></figcaption></figure>
 </section>
 <section class="sheet" data-project="Wheeled leg">
-<h3>Hip torque</h3>
+<h3><span class="n">2</span>Hip torque</h3>
 <p>For a small change in leg height, the work done by the motors equals the work done on the load. The Jacobian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D409;</mi></mrow></math> maps motor angle to wheel displacement, so its transpose maps ground force back to motor torque:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="bold-italic">&#x003C4;</mi></mrow><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>&#x1D409;</mi><mrow><mi>T</mi></mrow></msup><mi>&#x1D405;</mi><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msubsup><mi>&#x1D409;</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>m</mi><mi>i</mi></msub><mi>&#x1D420;</mi></mrow></math></div>
 <p class="note">Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x1D405;</mi></mrow></math> is the ground force on the wheel minus the wheel’s own weight, and the sum accounts for the weight of each link.</p>
 <div class="pair">
+<figure id="leg-hip-height"><svg viewBox="0 0 430 300" role="img" aria-label="Hip torque against leg height for both legs, with each motor's stall torque.">
+<line class="grid" x1="46" x2="318" y1="254.0" y2="254.0"/><text class="tick" x="38" y="258.0" text-anchor="end">0.0</text>
+<line class="grid" x1="46" x2="318" y1="205.6" y2="205.6"/><text class="tick" x="38" y="209.6" text-anchor="end">0.1</text>
+<line class="grid" x1="46" x2="318" y1="157.2" y2="157.2"/><text class="tick" x="38" y="161.2" text-anchor="end">0.2</text>
+<line class="grid" x1="46" x2="318" y1="108.8" y2="108.8"/><text class="tick" x="38" y="112.8" text-anchor="end">0.3</text>
+<line class="grid" x1="46" x2="318" y1="60.4" y2="60.4"/><text class="tick" x="38" y="64.4" text-anchor="end">0.4</text>
+<line class="grid" x1="46" x2="318" y1="12.0" y2="12.0"/><text class="tick" x="38" y="16.0" text-anchor="end">0.5</text>
+<line class="axis" x1="76.2" x2="76.2" y1="254" y2="259"/><text class="tick" x="76.2" y="273" text-anchor="middle">40</text>
+<line class="axis" x1="136.7" x2="136.7" y1="254" y2="259"/><text class="tick" x="136.7" y="273" text-anchor="middle">60</text>
+<line class="axis" x1="197.1" x2="197.1" y1="254" y2="259"/><text class="tick" x="197.1" y="273" text-anchor="middle">80</text>
+<line class="axis" x1="257.6" x2="257.6" y1="254" y2="259"/><text class="tick" x="257.6" y="273" text-anchor="middle">100</text>
+<line class="axis" x1="318.0" x2="318.0" y1="254" y2="259"/><text class="tick" x="318.0" y="273" text-anchor="middle">120</text>
+<line class="axis" x1="46" x2="318" y1="254" y2="254"/><text class="tick" x="182.0" y="294" text-anchor="middle">Leg height (mm)</text>
+<text class="tick" x="14" y="133.0" text-anchor="middle" transform="rotate(-90 14 133.0)">Torque per hip motor (N·m)</text>
+<line x1="97.4" x2="318" y1="147.5" y2="147.5" stroke="var(--five)" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="324" y="151.5" fill="var(--five)">5-bar stall 0.22</text>
+<polyline fill="none" stroke="var(--five)" stroke-width="2.2" stroke-linejoin="round" points="97.4,248.1 99.3,245.4 101.1,243.1 103.0,241.1 104.8,239.1 106.7,237.4 108.5,235.7 110.4,234.1 112.2,232.5 114.1,231.0 115.9,229.6 117.8,228.2 119.7,226.8 121.5,225.5 123.3,224.2 125.2,223.0 127.1,221.8 128.9,220.6 130.7,219.4 132.6,218.3 134.5,217.2 136.3,216.1 138.1,215.1 140.0,214.1 141.8,213.1 143.7,212.1 145.6,211.1 147.4,210.1 149.2,209.2 151.1,208.4 153.0,207.5 154.8,206.6 156.6,205.8 158.5,205.0 160.4,204.2 162.2,203.4 164.0,202.6 165.9,201.9 167.8,201.2 169.6,200.5 171.5,199.8 173.3,199.1 175.2,198.5 177.0,197.9 178.9,197.2 180.7,196.6 182.5,196.0 184.4,195.5 186.3,194.9 188.1,194.4 189.9,193.8 191.8,193.4 193.7,192.9 195.5,192.4 197.4,191.9 199.2,191.5 201.1,191.0 202.9,190.6 204.8,190.2 206.6,189.8 208.5,189.4 210.3,189.1 212.2,188.7 214.0,188.4 215.9,188.1 217.7,187.8 219.6,187.5 221.4,187.2 223.3,186.9 225.1,186.7 227.0,186.4 228.8,186.2 230.7,186.0 232.5,185.8 234.4,185.6 236.2,185.4 238.1,185.3 239.9,185.1 241.8,184.9 243.6,184.8 245.5,184.7 247.3,184.6 249.2,184.5 251.0,184.4 252.9,184.4 254.7,184.3 256.6,184.3 258.4,184.3 260.3,184.2 262.1,184.2 264.0,184.2 265.8,184.2 267.7,184.3 269.5,184.3 271.4,184.4 273.2,184.4 275.1,184.4 276.9,184.5 278.8,184.6 280.6,184.7 282.5,184.9 284.3,185.0 286.2,185.1 288.0,185.3 289.9,185.5 291.7,185.7 293.6,185.9 295.4,186.0 297.3,186.2 299.1,186.5 301.0,186.7 302.8,187.0 304.7,187.2 306.5,187.5 308.4,187.8 310.2,188.1 312.1,188.4 314.0,188.7 315.8,189.0 317.6,189.4"/>
+<circle cx="166.9" cy="201.5" r="4" fill="#fff" stroke="var(--five)" stroke-width="2"/>
+<text x="323.6" y="193.4" fill="var(--five)">5-bar needed</text>
+<line x1="54.1" x2="318" y1="40.4" y2="40.4" stroke="var(--four)" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="324" y="44.4" fill="var(--four)">4-bar stall 0.44</text>
+<polyline fill="none" stroke="var(--four)" stroke-width="2.2" stroke-linejoin="round" points="54.1,174.7 55.6,175.3 57.0,176.0 58.5,176.6 59.9,177.1 61.4,177.7 62.8,178.3 64.3,178.9 65.7,179.4 67.2,179.9 68.6,180.5 70.1,181.0 71.5,181.5 73.0,182.1 74.5,182.6 75.9,183.0 77.4,183.5 78.8,184.0 80.3,184.5 81.8,184.9 83.2,185.4 84.7,185.9 86.1,186.3 87.6,186.7 89.0,187.2 90.5,187.6 91.9,188.0 93.4,188.4 94.8,188.9 96.3,189.2 97.7,189.6 99.2,190.0 100.7,190.4 102.1,190.8 103.6,191.2 105.0,191.6 106.5,191.9 107.9,192.3 109.4,192.6 110.9,193.0 112.3,193.4 113.8,193.7 115.2,194.0 116.7,194.4 118.1,194.7 119.6,195.0 121.0,195.4 122.5,195.7 123.9,196.0 125.4,196.4 126.8,196.6 128.3,197.0 129.8,197.3 131.2,197.6 132.7,197.9 134.1,198.2 135.6,198.5 137.0,198.8 138.5,199.1 140.0,199.4 141.4,199.6 142.9,199.9 144.3,200.2 145.8,200.5 147.2,200.7 148.7,201.0 150.1,201.2 151.6,201.5 153.0,201.8 154.5,202.1 155.9,202.3 157.4,202.6 158.9,202.8 160.3,203.1 161.8,203.3 163.2,203.6 164.7,203.8 166.2,204.1 167.6,204.3 169.1,204.5 170.5,204.8 172.0,205.0 173.4,205.2 174.9,205.5 176.3,205.7 177.8,205.9 179.2,206.1 180.7,206.4 182.2,206.6 183.6,206.8 185.1,207.0 186.5,207.2 188.0,207.4 189.4,207.6 190.9,207.8 192.3,208.0 193.8,208.2 195.3,208.4 196.7,208.6 198.2,208.7 199.6,208.9 201.1,209.1 202.5,209.3 204.0,209.5 205.5,209.6 206.9,209.8 208.4,210.0 209.8,210.1 211.3,210.2 212.7,210.4 214.2,210.5 215.6,210.7 217.1,210.8 218.5,210.9 220.0,211.0 221.4,211.1 222.9,211.2 224.4,211.3 225.8,211.4 227.3,211.5"/>
+<circle cx="136.7" cy="198.7" r="4" fill="#fff" stroke="var(--four)" stroke-width="2"/>
+<text x="233.3" y="215.5" fill="var(--four)">4-bar needed</text>
+<text class="tick" x="151.8" y="185.7" text-anchor="middle">standing</text>
+</svg><figcaption>Torque per hip motor against leg height, wheel centred. <small>calculated</small></figcaption></figure>
 <figure id="leg-hip-map"><img class="chart" src="img/torque_map_5bar.svg" width="760" height="460" loading="lazy" alt="Map of hip torque against wheel position. It is highest with the leg tall and the wheel far from centre."><figcaption>5-bar hip torque across the workspace, in N·m. The worst case is a tall leg with the wheel pushed off to one side. <small>calculated</small></figcaption></figure>
-<div>
-<table aria-label="Standing hip torque">
+</div>
+<table class="cmp" aria-label="Standing hip torque">
 <thead><tr><th scope="col">Standing <small>calculated</small></th><th scope="col">5-bar robot</th><th scope="col">4-bar robot</th></tr></thead>
 <tbody>
 <tr><th scope="row">Robot mass</th><td>1.04 kg</td><td>0.40 kg</td></tr>
@@ -118,16 +247,16 @@
 </tbody>
 </table>
 <p class="note">Stall torques are from the motor makers.</p>
-</div>
-</div>
 <h4>Why the 5-bar needs less torque</h4>
 <p>Averaged over the stroke, required torque only depends on how far each motor rotates. With <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> motors turning through <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>&#x003C6;</mi></mrow></math> to lift a weight <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math>:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>&#x003C4;</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mfrac><mrow><mi>W</mi><mspace width="0.167em" /><mi>s</mi></mrow><mrow><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>&#x003C6;</mi></mrow></mfrac></mrow></math></div>
 <p>The 5-bar turns two motors 104° over 73.9 mm of travel (about 20 N·mm per newton lifted), while the 4-bar turns one motor 41° over 58.0 mm (about 82 N·mm). Trading torque for angular travel suits motors with no gearbox, which is what keeps the leg backdrivable.</p>
-<h3>Wheel torque</h3>
+</section>
+<section class="sheet" data-project="Wheeled leg">
+<h3><span class="n">3</span>Wheel torque</h3>
 <p>The robot behaves like an inverted pendulum with the wheels at the base. Climbing a slope <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> and accelerating at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> set the required wheel torque, given total mass <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math>, wheel radius <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math>, and moving mass <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>t</mi></msub></mrow></math> (including wheel inertia):</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>l</mi><mi>o</mi><mi>p</mi><mi>e</mi></mrow></msub><mo>&#x0003D;</mo><mi>m</mi><mspace width="0.167em" /><mi>g</mi><mspace width="0.167em" /><mi>R</mi><mi>sin</mi><mi>&#x003B1;</mi><mspace width="2em" /><msub><mi>T</mi><mrow><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>l</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>m</mi><mi>t</mi></msub><mspace width="0.167em" /><mi>a</mi><mspace width="0.167em" /><mi>R</mi></mrow></math></div>
-<table aria-label="Wheel motor margins">
+<table class="cmp" aria-label="Wheel motor margins">
 <thead><tr><th scope="col">Stall torque ÷ torque needed <small>calculated</small></th><th scope="col">5-bar robot</th><th scope="col">4-bar robot</th></tr></thead>
 <tbody>
 <tr><th scope="row">Recover from a 5° lean</th><td>4.9</td><td>10.8</td></tr>
@@ -139,12 +268,20 @@
 <p>The 5-bar robot’s small motors don’t leave much margin. Mine are larger: on the bench, my hip motors stall at <strong>2.4 N·m</strong> and my wheel motors at <strong>0.36 N·m</strong>. <small>measured</small></p>
 </section>
 <section class="sheet" data-project="Wheeled leg">
-<h3>Landing loads</h3>
+<h3><span class="n">4</span>Balance control</h3>
+<p>The robot balances as an inverted pendulum using ADRC (active disturbance rejection control). It treats pitch <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> and wheel torque <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math> with a single lumped model:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>&#x003B8;</mi><mo>&#x000A8;</mo></mover><mo>&#x0003D;</mo><mi>f</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mn>0</mn></msub><mi>u</mi></mrow></math></div>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mn>0</mn></msub></mrow></math> is the pitch acceleration per unit of wheel torque, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> lumps together everything the model leaves out: gravity, slopes, friction, and changes in weight or leg height. An observer with bandwidth <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C9;</mi><mi>o</mi></msub></mrow></math> estimates pitch <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover></mrow></math>, pitch rate <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mover><mi>&#x003B8;</mi><mo>&#x002D9;</mo></mover></mrow><mo>&#x0005E;</mo></mover></mrow></math>, and the disturbance <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>f</mi><mo>&#x0005E;</mo></mover></mrow></math> from the measured pitch.</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>u</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>&#x003C9;</mi><mi>c</mi><mn>2</mn></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B8;</mi><mi>r</mi></msub><mo>&#x02212;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>2</mn><msub><mi>&#x003C9;</mi><mi>c</mi></msub><mover accent="true"><mrow><mover><mi>&#x003B8;</mi><mo>&#x002D9;</mo></mover></mrow><mo>&#x0005E;</mo></mover><mo>&#x02212;</mo><mover accent="true"><mi>f</mi><mo>&#x0005E;</mo></mover></mrow><mrow><msub><mi>b</mi><mn>0</mn></msub></mrow></mfrac></mrow></math></div>
+<p>With target pitch <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B8;</mi><mi>r</mi></msub></mrow></math> and controller bandwidth <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C9;</mi><mi>c</mi></msub></mrow></math>, subtracting <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mi>f</mi><mo>&#x0005E;</mo></mover></mrow></math> cancels the disturbance without needing an integral term. That leaves three parameters to tune (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mn>0</mn></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C9;</mi><mi>c</mi></msub></mrow></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C9;</mi><mi>o</mi></msub></mrow></math>), with a tradeoff on the observer: pushing <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C9;</mi><mi>o</mi></msub></mrow></math> higher lets in more gyro noise and leaves less margin for delay.</p>
+</section>
+<section class="sheet" data-project="Wheeled leg">
+<h3><span class="n">5</span>Landing loads</h3>
 <p>When the robot drops from height <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math> and stops over leg travel <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math>, energy balance gives the average force on the body. Adding leg travel is the cheapest way to bring it down:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>F</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mi>m</mi><mspace width="0.167em" /><mi>g</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>s</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 <p>The initial impact spike behaves differently. It hits a few milliseconds after contact, before the leg has time to fold, so the body barely matters. Instead, it is driven by wheel mass <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>w</mi></msub></mrow></math>, tyre stiffness <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math>, and impact speed <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math>:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>p</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><msup><mi>k</mi><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn></mrow></msup><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mstyle><mspace width="0.167em" /><msub><mi>m</mi><mi>w</mi></msub><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>5</mn></mrow></msup></mrow></math></div>
-<table aria-label="Landing loads for a 0.10 m drop">
+<table class="cmp" aria-label="Landing loads for a 0.10 m drop">
 <thead><tr><th scope="col">0.10 m drop on two wheels, per leg</th><th scope="col">5-bar robot</th><th scope="col">4-bar robot</th></tr></thead>
 <tbody>
 <tr><th scope="row">Average leg force <small>calculated</small></th><td>11 N</td><td>4 N</td></tr>
@@ -154,13 +291,15 @@
 </table>
 <p class="note">The range covers tyre stiffness from 0.3 to 3 times the assumed value; pressing the real tyre on a scale would narrow it down. The 5-bar runs out of travel from drops above about 0.09 m.</p>
 <p>I wouldn’t claim one leg lands better than the other. In simulation, which one came out ahead depended on how stiff the leg was set and how far it was extended at touchdown, so a real drop test is needed to settle it.</p>
-<h3>Where each leg breaks</h3>
+</section>
+<section class="sheet" data-project="Wheeled leg">
+<h3><span class="n">6</span>Where each leg breaks</h3>
 <div class="pair">
-<figure id="leg-fea-five"><img src="img/leg-fea-5bar.webp" width="1200" height="900" loading="lazy" alt="Stress plot of the four 5-bar links. The calves carry the highest stress."><figcaption><b>5-bar</b> The wheel sits 23.5 mm off to one side, so landing twists the calves. That causes nearly all the stress. <small>simulated</small></figcaption></figure>
-<figure id="leg-fea-four"><img src="img/leg-fea-4bar.webp" width="1200" height="900" loading="lazy" alt="Close-up of the 4-bar calf. Stress peaks in the narrow neck between two pins."><figcaption><b>4-bar</b> The entire load funnels through a 5.7 × 3.2 mm neck between two pins. <small>simulated</small></figcaption></figure>
+<figure id="leg-fea-five"><img src="img/leg-fea-5bar.webp" width="1200" height="900" loading="lazy" alt="Stress plot of the four 5-bar links. The calves carry the highest stress."><figcaption><b class="five">5-bar</b> The wheel sits 23.5 mm off to one side, so landing twists the calves. That causes nearly all the stress. <small>simulated</small></figcaption></figure>
+<figure id="leg-fea-four"><img src="img/leg-fea-4bar.webp" width="1200" height="900" loading="lazy" alt="Close-up of the 4-bar calf. Stress peaks in the narrow neck between two pins."><figcaption><b class="four">4-bar</b> The entire load funnels through a 5.7 × 3.2 mm neck between two pins. <small>simulated</small></figcaption></figure>
 </div>
 <p class="note">Both plots show a 0.10 m drop on one wheel with the leg extended, the harshest case I ran.</p>
-<table aria-label="Hand calculation beside FEA">
+<table class="cmp" aria-label="Hand calculation beside FEA">
 <thead><tr><th scope="col">Two-wheel landing, 0.10 m</th><th scope="col">5-bar calf</th><th scope="col">4-bar neck</th></tr></thead>
 <tbody>
 <tr><th scope="row">Stress by hand <small>calculated</small></th><td>18.2 MPa</td><td>45.5 MPa</td></tr>
@@ -170,11 +309,15 @@
 </tbody>
 </table>
 <p class="note">Rounded corners only. The 4-bar’s range comes from the servo’s rotor inertia, which the maker doesn’t publish. On a one-wheel landing, the 5-bar drops below 1 as well. My own links are PETG, so these factors don’t carry over to them.</p>
-<h3>Leg assembly</h3>
+</section>
+<section class="sheet" data-project="Wheeled leg">
+<div class="lead">
 <figure id="leg-exploded"><img src="img/leg-exploded.webp" width="1800" height="1342" loading="lazy" alt="Motors, thighs, calves, bearings, wheel motor and tyre pulled apart along their axes."><figcaption>5-bar leg: hip motors, links, bearings, wheel motor, and tyre.</figcaption></figure>
-<h3>Takeaway and next steps</h3>
-<p>I went with the 5-bar because it splits the load across two motors, avoids a gearbox, and lets me place the wheel under the body. The 4-bar is lighter, uses two fewer motors, and is simpler to control.</p>
+<div>
+<h3><span class="n">7</span>Next steps</h3>
 <p>Next, I’d bring the wheel closer to the plane of the links, round the inside corners of the calves, and add a hard stop before the leg can fold flat. After that, I’d log a real drop.</p>
+</div>
+</div>
 </section>
 <footer>Leg CAD based on open-source designs. Mechanical build, firmware and tuning by me. PCB open source.</footer>
 </article>
@@ -201,21 +344,40 @@
 <p>I started with 3D-printed strain wave reducers, then switched to machined 50:1 units for better precision.</p>
 </div>
 </div>
+<section class="footage">
 <h3>Bench tests</h3>
 <div class="pair photos">
 <figure id="arm-static-load"><img src="../shared/assets/media/u-robotic-arm/static-load.webp" width="850" height="1100" loading="lazy" alt="Red machined arm holding a suspended load"><figcaption><b>2 kg static load</b> <small>measured</small><br>Machined arm, elbow bent.</figcaption></figure>
 <figure id="arm-repeatability"><img src="../shared/assets/media/u-robotic-arm/repeatability.webp" width="486" height="456" loading="lazy" alt="Dial indicator in contact with the arm"><figcaption><b>0.04 mm repeatability</b> <small>measured</small><br>Printed arm. Return position read on a dial indicator; the photo shows one reading.</figcaption></figure>
 </div>
-<h3>Assembly</h3>
-<figure id="arm-exploded"><img src="img/arm-exploded.webp" width="1200" height="900" loading="lazy" alt="Base, shoulder, upper arm, elbow, forearm and wrist pulled apart with their motors and reducers."><figcaption>Joints, motors, and reducers in order from the base.</figcaption></figure>
+</section>
 <section class="sheet" data-project="Robotic arm">
-<h3>Joint torque</h3>
+<h3><span class="n">1</span>Summary</h3>
+<p>The arm held 2 kg with the elbow bent. Straight out, the motors can still hold it, but 9.84 N·m is already past the shoulder reducer’s 8.3 N·m repeated-peak limit and 1.8 times its 5.5 N·m average limit, so it would wear early. At 3 kg, both the shoulder and wrist motors stall while lifting.</p>
+<table aria-label="Summary at 2 kg">
+<thead><tr><th scope="col">At 2 kg</th><th scope="col">Result</th><th scope="col">Section</th></tr></thead>
+<tbody>
+<tr><th scope="row">J2 shoulder torque, moving <small>calculated</small></th><td>11.09 N·m</td><td>2</td></tr>
+<tr><th scope="row">J2 shoulder reducer margin <small>calculated</small></th><td><strong>0.75</strong></td><td>2</td></tr>
+<tr><th scope="row">J2 shoulder motor margin <small>calculated</small></th><td>1.13</td><td>2</td></tr>
+<tr><th scope="row">Lowest safety factor, machined <small>simulated</small></th><td>9.9</td><td>3</td></tr>
+<tr><th scope="row">Lowest safety factor, printed, ABS <small>simulated</small></th><td>1.14</td><td>3</td></tr>
+<tr><th scope="row">Tool-tip drop, aluminium <small>simulated</small>, <small>calculated</small></th><td>3.0 mm</td><td>4</td></tr>
+<tr><th scope="row">Tool-tip drop, ABS <small>simulated</small>, <small>calculated</small></th><td>24.7 mm</td><td>4</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sheet" data-project="Robotic arm">
+<h3><span class="n">2</span>Joint torque</h3>
 <p>The worst-case pose is straight out and horizontal. Because the elbow is offset 52.2 mm perpendicular to the forearm, it only adds to the reach along the diagonal:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>146.0</mn><mo>&#x0002B;</mo><msqrt><mrow><msup><mn>52.2</mn><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><msup><mn>114.9</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>&#x0002B;</mo><mn>72.0</mn><mo>&#x0003D;</mo><mn>344.2</mn><mtext>&#x000A0;</mtext><mtext>mm</mtext></mrow></math></div>
 <p>Each joint holds every mass beyond it at its own moment arm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math>, so the shoulder already sees 3.1 N·m before lifting any payload:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>m</mi><mi>i</mi></msub><mspace width="0.167em" /><mi>g</mi><mspace width="0.167em" /><msub><mi>x</mi><mi>i</mi></msub><mspace width="2em" /><msub><mi>T</mi><mrow><mn>2</mn><mo>&#x0002C;</mo><mspace width="0.167em" /><mn>2</mn><mspace width="0.167em" /><mi>k</mi><mi>g</mi></mrow></msub><mo>&#x0003D;</mo><mn>3.09</mn><mo>&#x0002B;</mo><mn>2.0</mn><mo>&#x000B7;</mo><mn>9.81</mn><mo>&#x000B7;</mo><mn>0.344</mn><mo>&#x0003D;</mo><mn>9.84</mn><mtext>&#x000A0;</mtext><mtext>N·m</mtext></mrow></math></div>
 <p>Lifting adds inertial torque from accelerating each link. Using the firmware limits (30°/s, reached at 100°/s² at the shoulder), the stepper supplies that torque through gear ratio <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and drivetrain efficiency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> (0.78 for the reducer × 0.95 for the belt):</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mi>N</mi><mspace width="0.167em" /><mi>&#x003B7;</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>11.09</mn></mrow><mrow><mn>50</mn><mo>&#x000B7;</mo><mn>0.74</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.300</mn><mtext>&#x000A0;</mtext><mtext>N·m</mtext></mrow></math></div>
+<div class="pair">
+<figure id="arm-exploded"><img src="img/arm-exploded.webp" width="1200" height="900" loading="lazy" alt="Base, shoulder, upper arm, elbow, forearm and wrist pulled apart with their motors and reducers."><figcaption>Joints, motors, and reducers in order from the base.</figcaption></figure>
+<div>
 <table aria-label="Joint loads and margins at 2 kg">
 <thead><tr><th scope="col">2 kg, moving <small>calculated</small></th><th scope="col">Torque</th><th scope="col">Motor margin</th><th scope="col">Reducer margin</th></tr></thead>
 <tbody>
@@ -226,12 +388,13 @@
 <tr><th scope="row">J5 wrist</th><td>1.72 N·m</td><td>1.24</td><td>1.9</td></tr>
 </tbody>
 </table>
+</div>
+</div>
 <p class="note">Margin is the part’s rated limit divided by the load it carries. Reducer margins use the maker’s repeated-peak limit, and motor curves come from comparable motors of the same size. Each joint is evaluated in its own worst-case pose (J1 swinging sideways, J4 with the wrist turned perpendicular to the forearm). J6 has no gearbox and carries almost nothing when the load is centred.</p>
 <figure id="arm-load"><img class="chart" src="img/joint2_torque_vs_load.svg" width="720" height="460" loading="lazy" alt="Shoulder torque rises with load and crosses the reducer’s repeated-peak limit at 1.3 kg and the motor’s limit at 2.4 kg."><figcaption>Shoulder torque vs. load. While lifting, the reducer passes its repeated-peak limit at 1.3 kg and the motor stalls at 2.4 kg. <small>calculated</small></figcaption></figure>
-<p>The arm held 2 kg with the elbow bent. Straight out, the motors can still hold it, but 9.84 N·m is already past the shoulder reducer’s 8.3 N·m repeated-peak limit and 1.8 times its 5.5 N·m average limit, so it would wear early. At 3 kg, both the shoulder and wrist motors stall while lifting.</p>
 </section>
 <section class="sheet" data-project="Robotic arm">
-<h3>Upper arm strength</h3>
+<h3><span class="n">3</span>Upper arm strength</h3>
 <div class="pair">
 <figure id="arm-fea"><img src="img/arm-fea.webp" width="1200" height="900" loading="lazy" alt="Stress in the upper arm. It is low in both plates and high in the short web between them."><figcaption>Upper arm in ABS, lifting 3 kg. The load twists the short web joining the two plates. <small>simulated</small></figcaption></figure>
 <figure id="arm-fea-peak"><img src="img/arm-fea-peak.webp" width="1200" height="900" loading="lazy" alt="Close-up of the web. The highest stress is at the corners of the motor pocket."><figcaption>Peak stress at a rounded corner is 32.8 MPa, at the 3 mm radius of the motor pocket. The colour scale caps at 30. <small>simulated</small></figcaption></figure>
@@ -248,10 +411,14 @@
 <p>Treating the web as a bar in torsion (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>44</mn></mrow></math> mm wide, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>10.5</mn></mrow></math> mm thick), it carries <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>10.8</mn></mrow></math> N·m in ABS at 3 kg:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>1.8</mn><mspace width="0.167em" /><mi>t</mi><mo>&#x0002F;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>w</mi><mspace width="0.167em" /><msup><mi>t</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="2em" /><msub><mi>&#x003C3;</mi><mrow><mi>v</mi><mi>M</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mspace width="0.167em" /><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mn>13.2</mn><mtext>&#x000A0;</mtext><mtext>MPa</mtext></mrow></math></div>
 <p>FEA gives 16.6 MPa in the same spot, putting the hand calculation 21% low. The formula assumes a long bar that’s free to warp, whereas this web is only 10 mm long and held at both ends. In FEA, its wide faces carry 63% of the twist instead of 50%, which matches the gap. The twisting moment itself agrees within 1%.</p>
-<h3>Why the tool sags</h3>
+</section>
+<section class="sheet" data-project="Robotic arm">
+<h3><span class="n">4</span>Why the tool sags</h3>
 <figure id="arm-sag"><img class="chart" src="img/tip_deflection.svg" width="720" height="440" loading="lazy" alt="In aluminium most of the 3.0 mm sag is reducer twist and bearing tilt. In ABS most of the 24.7 mm is link bending."><figcaption>Tool-tip drop holding 2 kg straight out. Link bending <small>simulated</small>, reducers and bearings <small>calculated</small></figcaption></figure>
 <p>In aluminium, reducers and bearings account for about three-quarters of the 3.0 mm drop, so thickening the links wouldn’t help much. In ABS, link bending is 91% of the 24.7 mm. Backlash, belts, and screw joints aren’t included, so the real drop will be larger.</p>
-<h3>Limits and next steps</h3>
+</section>
+<section class="sheet" data-project="Robotic arm">
+<h3><span class="n">5</span>Limits and next steps</h3>
 <table class="text" aria-label="Limits and next changes">
 <thead><tr><th scope="col">Limit</th><th scope="col">At 2 kg</th><th scope="col">Next step</th></tr></thead>
 <tbody>
@@ -288,6 +455,23 @@
 </table>
 </div>
 </div>
+<section class="sheet" data-project="SG4 strain gauge interface">
+<h3><span class="n">1</span>Results against requirements</h3>
+<table aria-label="SG4 results">
+<thead><tr><th scope="col">Requirement <small>calculated</small></th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Met</th><th scope="col">Section</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sample rate per channel</th><td>thousands</td><td>8000 /s</td><td>yes</td><td></td></tr>
+<tr><th scope="row">USB current, maximum</th><td>500 mA</td><td>337 mA</td><td>yes</td><td>2</td></tr>
+<tr><th scope="row">Switch leakage at 2.535 V</th><td>50 µε</td><td>30 to 40 µε</td><td>yes</td><td>3</td></tr>
+<tr><th scope="row">Switch leakage at 1.207 V</th><td>50 µε</td><td>62 to 85 µε</td><td><strong>no</strong></td><td>3</td></tr>
+<tr><th scope="row">Regulator, 5.25 V USB</th><td>125 °C</td><td>112 °C</td><td>yes</td><td></td></tr>
+<tr><th scope="row">Regulator, 5.5 V USB</th><td>125 °C</td><td>128 °C</td><td><strong>no</strong></td><td></td></tr>
+<tr><th scope="row">Logging to microSD</th><td>yes</td><td>socket only</td><td><strong>no</strong></td><td></td></tr>
+</tbody>
+</table>
+<p class="note">Regulator numbers assume 25 °C ambient while writing a microSD card with 50 mA on the expansion port; with today’s firmware, the worst case is 93 °C. Leakage includes the switches and surge protection. The ADC’s input current adds a larger steady offset, roughly 450 µε, which zeroing removes, though its drift isn’t specified and will have to be measured.</p>
+</section>
+<section class="sheet" data-project="SG4 strain gauge interface">
 <h3>Key decisions</h3>
 <table class="text" aria-label="Design decisions for the SG4">
 <thead><tr><th scope="col">Choice</th><th scope="col">Alternatives</th><th scope="col">Why</th><th scope="col">Tradeoff</th></tr></thead>
@@ -298,8 +482,9 @@
 <tr><th scope="row">25 ppm/°C bridge resistor</th><td data-h="Alternatives">10 ppm/°C</td><td data-h="Why">Saved $3 across five boards.</td><td data-h="Tradeoff">Drift over 5 °C rose from 92 to 108 µε</td></tr>
 </tbody>
 </table>
+</section>
 <section class="sheet" data-project="SG4 strain gauge interface">
-<h3>Signal and noise</h3>
+<h3><span class="n">2</span>Signal and noise</h3>
 <figure id="sg4-chain"><img class="chart" src="img/signal-chain.svg" width="1600" height="720" loading="lazy" alt="Gauge bridge, filter, converter, processor and browser page, with the bridge supply measured on its own channel."><figcaption>Signal chain for one channel, configured as a quarter bridge at 2.535 V. <small>calculated</small></figcaption></figure>
 <p>A gauge with factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mi>F</mi></mrow></math> in one arm of a bridge excited at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>e</mi><mi>x</mi></mrow></msub></mrow></math> shifts the output by a quarter of its fractional resistance change, scaled by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mrow><mi>e</mi><mi>x</mi></mrow></msub></mrow></math>. At 1000 µε:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi>e</mi><mi>x</mi></mrow></msub><mspace width="0.167em" /><mi>G</mi><mi>F</mi><mspace width="0.167em" /><mi>&#x003B5;</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>2.535</mn><mo>&#x000B7;</mo><mn>2</mn><mo>&#x000B7;</mo><mn>0.001</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>1.27</mn><mtext>&#x000A0;</mtext><mtext>mV</mtext></mrow></math></div>
@@ -307,30 +492,22 @@
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msubsup><mi>v</mi><mrow><mi>A</mi><mi>D</mi><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>&#x0002B;</mo><mn>4</mn><mspace width="0.167em" /><msub><mi>k</mi><mi>B</mi></msub><mspace width="0.167em" /><mi>T</mi><mspace width="0.167em" /><mi>R</mi><mspace width="0.167em" /><mi>B</mi></mrow></msqrt><mo>&#x0003D;</mo><msqrt><mrow><msup><mn>1.20</mn><mrow><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><msup><mn>0.165</mn><mrow><mn>2</mn></mrow></msup></mrow></msqrt><mo>&#x0003D;</mo><mn>1.21</mn><mtext>&#x000A0;</mtext><mtext>µV</mtext></mrow></math></div>
 <p class="result">Noise <strong>0.96 µε rms</strong> at 4 kSPS · <strong>0.61 µε rms</strong> at 1 kSPS <small>calculated</small></p>
 <p>That’s for a quarter bridge at 2.535 V; at 1.207 V, noise rises to 2.0 and 1.3 µε. Since the ADC dominates, lower resistor values would barely help.</p>
-<h3>What limits accuracy</h3>
+</section>
+<section class="sheet" data-project="SG4 strain gauge interface">
+<h3><span class="n">3</span>What limits accuracy</h3>
 <p>Temperature drift dominates the error. One 25 ppm/°C resistor in the bridge shows up as 25 / GF = 12.5 µε per °C, and three of them count in a quarter bridge: the resistor beside the gauge and the 1 kΩ pair setting the midpoint. Treating them as independent:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mrow><mi>d</mi><mi>r</mi><mi>i</mi><mi>f</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>&#x000B7;</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mi>G</mi><mi>F</mi></mrow></mfrac><mspace width="0.167em" /><mi>&#x00394;</mi><mi>T</mi><mo>&#x0003D;</mo><mn>21.7</mn><mo>&#x000B7;</mo><mn>5</mn><mo>&#x0003D;</mo><mn>108</mn><mtext>&#x000A0;</mtext><mtext>µε</mtext></mrow></math></div>
 <figure id="sg4-budget"><img class="chart" src="img/error-budget.svg" width="1600" height="900" loading="lazy" alt="Bar chart. Resistor drift of 108 microstrain is by far the largest error shown."><figcaption>Quarter bridge at 1000 µε after a 5 °C shift, with resistors at their 25 ppm/°C limit (188 µε if all three add in the same direction). The gauge’s own temperature error is not included. <small>calculated</small></figcaption></figure>
 <p>Drift makes up 99% of the squared error in the chart, or 87% if worst-case switch leakage is counted too, so there’s no point chasing lower noise first. Until the resistors are upgraded, the workaround is to let the board warm up and zero it right before each test. A half bridge cuts the drift to about 44 µε, and a full bridge removes it.</p>
 </section>
 <section class="sheet" data-project="SG4 strain gauge interface">
-<h3>Results against requirements</h3>
-<table aria-label="SG4 results">
-<thead><tr><th scope="col">Requirement <small>calculated</small></th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Met</th></tr></thead>
-<tbody>
-<tr><th scope="row">Sample rate per channel</th><td>thousands</td><td>8000 /s</td><td>yes</td></tr>
-<tr><th scope="row">USB current, maximum</th><td>500 mA</td><td>337 mA</td><td>yes</td></tr>
-<tr><th scope="row">Switch leakage at 2.535 V</th><td>50 µε</td><td>30 to 40 µε</td><td>yes</td></tr>
-<tr><th scope="row">Switch leakage at 1.207 V</th><td>50 µε</td><td>62 to 85 µε</td><td><strong>no</strong></td></tr>
-<tr><th scope="row">Regulator, 5.25 V USB</th><td>125 °C</td><td>112 °C</td><td>yes</td></tr>
-<tr><th scope="row">Regulator, 5.5 V USB</th><td>125 °C</td><td>128 °C</td><td><strong>no</strong></td></tr>
-<tr><th scope="row">Logging to microSD</th><td>yes</td><td>socket only</td><td><strong>no</strong></td></tr>
-</tbody>
-</table>
-<p class="note">Regulator numbers assume 25 °C ambient while writing a microSD card with 50 mA on the expansion port; with today’s firmware, the worst case is 93 °C. Leakage includes the switches and surge protection. The ADC’s input current adds a larger steady offset, roughly 450 µε, which zeroing removes, though its drift isn’t specified and will have to be measured.</p>
-<h3>Next steps</h3>
-<p>Swap in a 10 ppm/°C bridge resistor and a matched 1 kΩ pair that tracks to 5 ppm/°C, dropping the 5 °C drift from 108 to about 28 µε. Move the regulator to a larger package, write the microSD logging code, then build the board and measure zero drift against temperature first.</p>
+<div class="lead">
 <figure id="sg4-top"><img src="img/sg4-top.webp" width="1400" height="892" loading="lazy" alt="Top view of the board with the terminal names printed beside each channel."><figcaption>Top side. Each channel has dedicated terminals for 120 and 350 Ω gauges.</figcaption></figure>
+<div>
+<h3><span class="n">4</span>Next steps</h3>
+<p>Swap in a 10 ppm/°C bridge resistor and a matched 1 kΩ pair that tracks to 5 ppm/°C, dropping the 5 °C drift from 108 to about 28 µε. Move the regulator to a larger package, write the microSD logging code, then build the board and measure zero drift against temperature first.</p>
+</div>
+</div>
 </section>
 <footer>Design files at <a href="https://github.com/ErnestWang31/sg4-open">github.com/ErnestWang31/sg4-open</a></footer>
 </article>
@@ -358,6 +535,24 @@
 </table>
 </div>
 </div>
+<section class="sheet" data-project="Bike computer">
+<h3><span class="n">1</span>Results against requirements</h3>
+<table aria-label="Bike computer results">
+<thead><tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Met</th><th scope="col">Section</th></tr></thead>
+<tbody>
+<tr><th scope="row">Battery life, music <small>calculated</small></th><td>20 h</td><td>17.5 h</td><td><strong>no</strong></td><td>2</td></tr>
+<tr><th scope="row">Battery life, sensors <small>calculated</small></th><td>30 h</td><td>32 h</td><td>yes</td><td>2</td></tr>
+<tr><th scope="row">Sleep current <small>calculated</small></th><td>150 µA</td><td>109 µA</td><td>yes</td><td>2</td></tr>
+<tr><th scope="row">Mount pull, 50 N <small>calculated</small></th><td>holds</td><td>factor 1.8</td><td>yes</td><td>3</td></tr>
+<tr><th scope="row">Mount twist, 2 N·m <small>calculated</small></th><td>holds</td><td>factor 2.1</td><td>yes</td><td>3</td></tr>
+<tr><th scope="row">O-ring squeeze <small>simulated</small></th><td>0.2 mm</td><td>0.13 mm</td><td><strong>no</strong></td><td>4</td></tr>
+<tr><th scope="row">IPX5 spray</th><td>no leak</td><td>needs a test</td><td>not shown</td><td></td></tr>
+<tr><th scope="row">1 m drop</th><td>survives</td><td>needs a test</td><td>not shown</td><td></td></tr>
+</tbody>
+</table>
+<p class="note">Battery life is for a new 2550 mAh cell at 20 °C; cold and age pull it below both targets. Mount factors are the lowest across the tab, inserts, and case, leaving out the mount screws because the seller gives no grade.</p>
+</section>
+<section class="sheet" data-project="Bike computer">
 <h3>Key decisions</h3>
 <table class="text" aria-label="Design decisions for the bike computer">
 <thead><tr><th scope="col">Choice</th><th scope="col">Alternatives</th><th scope="col">Why</th><th scope="col">Tradeoff</th></tr></thead>
@@ -368,8 +563,9 @@
 <tr><th scope="row">No clamp diode on 3.3 V</th><td data-h="Alternatives">Clamp fitted</td><td data-h="Why">It can leak 600 µA, four times the sleep budget.</td><td data-h="Tradeoff">No clamp on that rail</td></tr>
 </tbody>
 </table>
+</section>
 <section class="sheet" data-project="Bike computer">
-<h3>Battery life</h3>
+<h3><span class="n">2</span>Battery life</h3>
 <p>Each part draws current <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>i</mi></msub></mrow></math> from rail <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>i</mi></msub></mrow></math> for a fraction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math> of the ride, and the regulator’s efficiency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> turns that into battery power:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003B7;</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>V</mi><mi>i</mi></msub><mspace width="0.167em" /><msub><mi>I</mi><mi>i</mi></msub><mspace width="0.167em" /><msub><mi>D</mi><mi>i</mi></msub></mrow></math></div>
 <figure id="bike-power"><img class="chart" src="img/power_budget.svg" width="1600" height="860" loading="lazy" alt="Three stacked bars of battery power. With music the ESP32 takes 340 of 511 milliwatts."><figcaption>Battery power in mW. Currents come from the chip makers, except the microSD card, which is assumed; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math> is assumed too since the ride firmware isn’t written yet. <small>calculated</small></figcaption></figure>
@@ -384,13 +580,15 @@
 <tr><th scope="row">2550 mAh, 300 cycles, used at −5 °C</th><td>24 h</td><td>19 h</td><td>10.5 h</td></tr>
 </tbody>
 </table>
-<h3>Mount load</h3>
+</section>
+<section class="sheet" data-project="Bike computer">
+<h3><span class="n">3</span>Mount load</h3>
 <p>The pull test isn’t the worst case. Pushing on the top edge levers the device about the rim of the mount: with a push <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> at 53 mm from the mount axis and the rim at 17 mm, the two tab wings carry:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>w</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>s</mi></mrow></msub><mo>&#x0003D;</mo><mi>F</mi><mspace width="0.167em" /><mfrac><mrow><mi>a</mi><mo>&#x02212;</mo><mi>r</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>50</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>53</mn><mo>&#x02212;</mo><mn>17</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>106</mn><mtext>&#x000A0;</mtext><mtext>N</mtext></mrow></math></div>
 <p>That’s twice the 50 N pull test. The lowest safety factors are 1.7 at the threaded inserts and 1.9 at the root of the bought tab’s wings, assuming the tab is glass-filled nylon. <small>calculated</small> Since the wing thickness and material are estimates, I’d test this push alongside the pull.</p>
 </section>
 <section class="sheet" data-project="Bike computer">
-<h3>Rear seal</h3>
+<h3><span class="n">4</span>Rear seal</h3>
 <div class="pair">
 <figure id="bike-fea"><img src="img/bike-fea.webp" width="1400" height="1050" loading="lazy" alt="Rear cover bowed outward between its corner screws, by up to 0.29 mm on the long sides."><figcaption>The O-ring pushes the cover open between the corner screws (deformation scaled 25×). <small>simulated</small></figcaption></figure>
 <div>
@@ -409,29 +607,19 @@
 </div>
 </div>
 <p>Stiffness is what fails here. Away from the screws, stress peaks at 13 MPa against a 43 MPa material strength. Holding the cover midway along each long side leaves 0.32 mm of squeeze (0.20 mm at the loosest tolerances), while a softer O-ring alone only leaves 0.22 and 0.14 mm. <small>simulated</small></p>
-<h3>Results against requirements</h3>
-<table aria-label="Bike computer results">
-<thead><tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Met</th></tr></thead>
-<tbody>
-<tr><th scope="row">Battery life, music <small>calculated</small></th><td>20 h</td><td>17.5 h</td><td><strong>no</strong></td></tr>
-<tr><th scope="row">Battery life, sensors <small>calculated</small></th><td>30 h</td><td>32 h</td><td>yes</td></tr>
-<tr><th scope="row">Sleep current <small>calculated</small></th><td>150 µA</td><td>109 µA</td><td>yes</td></tr>
-<tr><th scope="row">Mount pull, 50 N <small>calculated</small></th><td>holds</td><td>factor 1.8</td><td>yes</td></tr>
-<tr><th scope="row">Mount twist, 2 N·m <small>calculated</small></th><td>holds</td><td>factor 2.1</td><td>yes</td></tr>
-<tr><th scope="row">O-ring squeeze <small>simulated</small></th><td>0.2 mm</td><td>0.13 mm</td><td><strong>no</strong></td></tr>
-<tr><th scope="row">IPX5 spray</th><td>no leak</td><td>needs a test</td><td>not shown</td></tr>
-<tr><th scope="row">1 m drop</th><td>survives</td><td>needs a test</td><td>not shown</td></tr>
-</tbody>
-</table>
-<p class="note">Battery life is for a new 2550 mAh cell at 20 °C; cold and age pull it below both targets. Mount factors are the lowest across the tab, inserts, and case, leaving out the mount screws because the seller gives no grade.</p>
-<h3>Assembly</h3>
+</section>
+<section class="sheet" data-project="Bike computer">
+<div class="lead">
 <figure id="bike-exploded"><img src="img/bike-exploded.webp" width="1800" height="1125" loading="lazy" alt="Lens, case, display, board, battery, O-ring, rear cover and mount tab pulled apart in order."><figcaption>Lens, case, display, board, battery, O-ring, rear cover, and mount tab (cables omitted).</figcaption></figure>
+<div>
+<h3><span class="n">5</span>Next steps</h3>
+<p>Redesign the rear joint so it’s held midway along each long side (right now a screw there doesn’t fit beside the battery) and spread the load under the corner screw heads, where pressure reaches the nylon’s strength. Before ordering boards, measure music current on an ESP32 development board and the real capacity of one cell, since those two numbers decide whether 20 h is possible.</p>
+</div>
+</div>
 <div class="pair">
 <figure id="bike-back"><img src="img/bike-back.webp" width="1200" height="900" loading="lazy" alt="Back of the case with four corner screws and a round mount tab."><figcaption><b>Rear cover</b> Four corner screws and the mount tab. Render.</figcaption></figure>
 <figure id="bike-board"><img src="img/bike-board.webp" width="1200" height="900" loading="lazy" alt="Green circuit board with the processor module, receiver and power parts."><figcaption><b>Board</b> Component side. Render.</figcaption></figure>
 </div>
-<h3>Next steps</h3>
-<p>Redesign the rear joint so it’s held midway along each long side (right now a screw there doesn’t fit beside the battery) and spread the load under the corner screw heads, where pressure reaches the nylon’s strength. Before ordering boards, measure music current on an ESP32 development board and the real capacity of one cell, since those two numbers decide whether 20 h is possible.</p>
 </section>
 <footer>Design files at <a href="https://github.com/ErnestWang31/bike-computer-open">github.com/ErnestWang31/bike-computer-open</a>, currently an earlier revision than the one shown here. Mount tab by TUSITA.</footer>
 </article>
