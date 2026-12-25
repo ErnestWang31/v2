@@ -206,6 +206,10 @@ tbody th{font-weight:600}
 .shelf figure{flex:var(--a) 1 calc(var(--a)*250px);max-width:min(100%,var(--w),calc(var(--a)*470px));min-width:0}
 .shelf img,.shelf video{width:100%;border-radius:4px}
 .shelf .clear img{border-radius:0}
+/* one wide drawing whose labels must stay readable */
+#next .shelf{display:block;margin-top:2.4rem}
+#next .shelf figure{width:auto;max-width:1060px;margin:0}
+#next .shelf img{width:100%;height:auto;max-height:none}
 /* drawings on white paper: the paper becomes the sky */
 .shelf .paper img{border-radius:0;mix-blend-mode:multiply;filter:brightness(1.05)}
 .dark .shelf .paper img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
