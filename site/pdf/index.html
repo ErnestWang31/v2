@@ -515,22 +515,21 @@
       <article id="bike" aria-labelledby="bike-title">
 <header>
 <h2 id="bike-title">Bike computer</h2>
-<p>A GPS bike computer that logs rides and plays music. Designed, not yet built.</p>
+<p>A GPS bike computer that stores rides and routes as plain files, with no app or account. Designed, not yet built.</p>
 </header>
 <div class="lead">
-<figure id="bike-front"><img src="img/bike-front.webp" width="1400" height="1050" loading="lazy" alt="Dark grey case with a tall reflective display, side buttons and a scroll wheel."><figcaption>Render of the closed device. The ride screen is an illustration.</figcaption></figure>
+<figure id="bike-front"><img src="img/bike2-hero.webp" width="1400" height="1167" loading="lazy" alt="Black case with a tall reflective display showing speed and a route, and one button on the side."><figcaption>Render of the closed device. The ride is invented. Map data © OpenStreetMap contributors.</figcaption></figure>
 <div>
 <h3>Requirements</h3>
 <table aria-label="Bike computer requirements">
 <thead><tr><th scope="col">Quantity</th><th scope="col">Target</th></tr></thead>
 <tbody>
-<tr><th scope="row">Battery life with music</th><td>20 h or more</td></tr>
-<tr><th scope="row">Battery life without</th><td>30 h or more</td></tr>
-<tr><th scope="row">Sleep current</th><td>under 150 µA</td></tr>
-<tr><th scope="row">Mount pull</th><td>50 N</td></tr>
-<tr><th scope="row">Mount twist</th><td>2 N·m</td></tr>
+<tr><th scope="row">Battery life</th><td>20 h or more</td></tr>
+<tr><th scope="row">Size, up to</th><td>59 × 98 × 23.5 mm</td></tr>
+<tr><th scope="row">Mount pry</th><td>50 N</td></tr>
 <tr><th scope="row">Water</th><td>IPX5 spray</td></tr>
-<tr><th scope="row">Drop</th><td>1 m</td></tr>
+<tr><th scope="row">Screen</th><td>readable in sun</td></tr>
+<tr><th scope="row">Files</th><td>FIT or GPX over USB</td></tr>
 </tbody>
 </table>
 </div>
@@ -540,88 +539,104 @@
 <table aria-label="Bike computer results">
 <thead><tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Met</th><th scope="col">Section</th></tr></thead>
 <tbody>
-<tr><th scope="row">Battery life, music <small>calculated</small></th><td>20 h</td><td>17.5 h</td><td><strong>no</strong></td><td>2</td></tr>
-<tr><th scope="row">Battery life, sensors <small>calculated</small></th><td>30 h</td><td>32 h</td><td>yes</td><td>2</td></tr>
-<tr><th scope="row">Sleep current <small>calculated</small></th><td>150 µA</td><td>109 µA</td><td>yes</td><td>2</td></tr>
-<tr><th scope="row">Mount pull, 50 N <small>calculated</small></th><td>holds</td><td>factor 1.8</td><td>yes</td><td>3</td></tr>
-<tr><th scope="row">Mount twist, 2 N·m <small>calculated</small></th><td>holds</td><td>factor 2.1</td><td>yes</td><td>3</td></tr>
-<tr><th scope="row">O-ring squeeze <small>simulated</small></th><td>0.2 mm</td><td>0.13 mm</td><td><strong>no</strong></td><td>4</td></tr>
-<tr><th scope="row">IPX5 spray</th><td>no leak</td><td>needs a test</td><td>not shown</td><td></td></tr>
-<tr><th scope="row">1 m drop</th><td>survives</td><td>needs a test</td><td>not shown</td><td></td></tr>
+<tr><th scope="row">Battery life, new cell <small>calculated</small></th><td>20 h</td><td>61 h</td><td>yes</td><td>3</td></tr>
+<tr><th scope="row">Battery life, worst case <small>calculated</small></th><td>20 h</td><td>27 h</td><td>yes</td><td>3</td></tr>
+<tr><th scope="row">Size, with buttons and mount plate</th><td>59 × 98 × 23.5 mm</td><td>58 × 96.7 × 20.6 mm</td><td>yes</td><td></td></tr>
+<tr><th scope="row">Mount pry, 50 N <small>simulated</small></th><td>holds</td><td>factor 1.5</td><td>yes</td><td>4</td></tr>
+<tr><th scope="row">Space around the GPS antenna</th><td>10 mm</td><td>4 to 5 mm</td><td><strong>no</strong></td><td>6</td></tr>
+<tr><th scope="row">IPX5 spray</th><td>no leak</td><td>needs a test</td><td>not shown</td><td>5</td></tr>
 </tbody>
 </table>
-<p class="note">Battery life is for a new 2550 mAh cell at 20 °C; cold and age pull it below both targets. Mount factors are the lowest across the tab, inserts, and case, leaving out the mount screws because the seller gives no grade.</p>
+<p class="note">Worst case assumes an aged cell at −10 °C with every part at its highest current. The 10 mm clearance is the antenna maker’s guideline for parts taller than 3 mm.</p>
+</section>
+<section class="sheet" data-project="Bike computer">
+<h3><span class="n">2</span>Case layout</h3>
+<p>I scored three case layouts against the requirements, weighting mount retention, safe charging, battery life, and rain protection highest.</p>
+<table aria-label="Case layouts compared">
+<thead><tr><th scope="col">Layout</th><th scope="col">Opening seal</th><th scope="col">Main risk</th><th scope="col">Score out of 5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Flat case, split front and back</th><td>256 mm gasket</td><td>cover bows between screws</td><td>3.72</td></tr>
+<tr><th scope="row">Lid with a battery nose</th><td>256 mm ring, 47 mm ring</td><td>lid ring leaks</td><td>3.43</td></tr>
+<tr><th scope="row">Drawer: one-piece body, one end cap</th><td>110 mm ring</td><td>ring lands on a printed surface</td><td><strong>4.08</strong></td></tr>
+</tbody>
+</table>
+<p>The drawer layout came out ahead because it has the shortest seal and keeps any seam out of the mount load path. It is a close call: with equal weights, it ties the flat case.</p>
+<figure id="bike-exploded"><img src="img/bike2-exploded.webp" width="1600" height="1169" loading="lazy" alt="Labelled exploded view: window, one-piece body, buttons, steel mount plate, tray, screen, main board, battery, two sealing rings and end cap."><figcaption>The board, battery and screen slide out of the rider end on one tray. Map data © OpenStreetMap contributors.</figcaption></figure>
 </section>
 <section class="sheet" data-project="Bike computer">
 <h3>Key decisions</h3>
 <table class="text" aria-label="Design decisions for the bike computer">
 <thead><tr><th scope="col">Choice</th><th scope="col">Alternatives</th><th scope="col">Why</th><th scope="col">Tradeoff</th></tr></thead>
 <tbody>
-<tr><th scope="row">One ESP32</th><td data-h="Alternatives">ESP32 with two extra processors</td><td data-h="Why">Fewer parts and one firmware codebase.</td><td data-h="Tradeoff">No ANT+ sensors, and higher draw with the radio off</td></tr>
-<tr><th scope="row">Printed nylon case</th><td data-h="Alternatives">Machined aluminium</td><td data-h="Why">RF passes through it, so the antenna doesn’t need a separate cap or seam.</td><td data-h="Tradeoff">Less stiff</td></tr>
-<tr><th scope="row">Bought mount tab</th><td data-h="Alternatives">Tab printed into the cover</td><td data-h="Why">Printed wings only had a safety factor of 1.2 to 2.3 at 50 N (depending on the nylon), and print tolerances were wider than the fit allows.</td><td data-h="Tradeoff">Two threaded inserts</td></tr>
-<tr><th scope="row">No clamp diode on 3.3 V</th><td data-h="Alternatives">Clamp fitted</td><td data-h="Why">It can leak 600 µA, four times the sleep budget.</td><td data-h="Tradeoff">No clamp on that rail</td></tr>
+<tr><th scope="row">SAM-M10Q GPS</th><td data-h="Alternatives">LC86G</td><td data-h="Why">The LC86G draws about 30 mA, more than twice as much.</td><td data-h="Tradeoff">Wants more clearance than the case has</td></tr>
+<tr><th scope="row">STM32L433</th><td data-h="Alternatives">nRF52840 module</td><td data-h="Why">Its USB bootloader lives in ROM, so a bad update can’t brick it. No second antenna beside the GPS.</td><td data-h="Tradeoff">No Bluetooth sensors</td></tr>
+<tr><th scope="row">Reflective screen</th><td data-h="Alternatives">E-paper</td><td data-h="Why">E-paper is rated 0 to 50 °C and takes about 0.3 s to refresh.</td><td data-h="Tradeoff">Black and white only</td></tr>
+<tr><th scope="row">Printed ASA body</th><td data-h="Alternatives">Aluminium</td><td data-h="Why">Metal beside the antenna blocks the GPS signal.</td><td data-h="Tradeoff">Weakest across the print layers</td></tr>
 </tbody>
 </table>
 </section>
 <section class="sheet" data-project="Bike computer">
-<h3><span class="n">2</span>Battery life</h3>
-<p>Each part draws current <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>i</mi></msub></mrow></math> from rail <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mi>i</mi></msub></mrow></math> for a fraction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math> of the ride, and the regulator’s efficiency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> turns that into battery power:</p>
-<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003B7;</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>V</mi><mi>i</mi></msub><mspace width="0.167em" /><msub><mi>I</mi><mi>i</mi></msub><mspace width="0.167em" /><msub><mi>D</mi><mi>i</mi></msub></mrow></math></div>
-<figure id="bike-power"><img class="chart" src="img/power_budget.svg" width="1600" height="860" loading="lazy" alt="Three stacked bars of battery power. With music the ESP32 takes 340 of 511 milliwatts."><figcaption>Battery power in mW. Currents come from the chip makers, except the microSD card, which is assumed; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math> is assumed too since the ride firmware isn’t written yet. <small>calculated</small></figcaption></figure>
-<p>With music playing, the ESP32 takes two-thirds of the power. Assuming 95% of the cell’s labelled capacity is usable:</p>
-<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>3000</mn><mtext>&#x000A0;</mtext><mtext>mAh</mtext><mo>&#x000B7;</mo><mn>3.7</mn><mtext>&#x000A0;</mtext><mtext>V</mtext><mo>&#x000B7;</mo><mn>0.95</mn></mrow><mrow><mn>511</mn><mtext>&#x000A0;</mtext><mtext>mW</mtext></mrow></mfrac><mo>&#x0003D;</mo><mn>20.6</mn><mtext>&#x000A0;</mtext><mtext>h</mtext></mrow></math></div>
-<p>That’s the best case. The label implies 493 Wh per litre, whereas two cells with datasheets come in at 387 and 419. At 419, this cell holds about 2550 mAh:</p>
-<table aria-label="Battery life">
-<thead><tr><th scope="col">Battery life <small>calculated</small></th><th scope="col">No radio</th><th scope="col">Sensors</th><th scope="col">Music</th></tr></thead>
+<h3><span class="n">3</span>Battery life</h3>
+<p>Because the regulator is linear, battery current is just the sum of the part currents:</p>
+<table aria-label="Current while riding">
+<thead><tr><th scope="col">Current while riding <small>calculated</small></th><th scope="col">Typical</th><th scope="col">Worst</th></tr></thead>
 <tbody>
-<tr><th scope="row">3000 mAh, new, 20 °C</th><td>48 h</td><td>37 h</td><td>21 h</td></tr>
-<tr><th scope="row">2550 mAh, new, 20 °C</th><td>41 h</td><td>32 h</td><td><strong>17.5 h</strong></td></tr>
-<tr><th scope="row">2550 mAh, 300 cycles, used at −5 °C</th><td>24 h</td><td>19 h</td><td>10.5 h</td></tr>
+<tr><th scope="row">GPS receiver</th><td>12.3 mA</td><td>15.3 mA</td></tr>
+<tr><th scope="row">Processor, assumed</th><td>1.5 mA</td><td>4.5 mA</td></tr>
+<tr><th scope="row">Screen</th><td>0.15 mA</td><td>0.29 mA</td></tr>
+<tr><th scope="row">Barometer, flash, charger</th><td>0.31 mA</td><td>0.80 mA</td></tr>
+<tr><th scope="row">Total</th><td><strong>14.3 mA</strong></td><td><strong>20.9 mA</strong></td></tr>
 </tbody>
 </table>
+<p>With 875 mAh usable from the 950 mAh cell:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>875</mn><mtext>&#x000A0;</mtext><mtext>mAh</mtext></mrow><mrow><mn>14.3</mn><mtext>&#x000A0;</mtext><mtext>mA</mtext></mrow></mfrac><mo>&#x0003D;</mo><mn>61</mn><mtext>&#x000A0;</mtext><mtext>h</mtext><mspace width="2em" /><msub><mi>t</mi><mrow><mi>w</mi><mi>o</mi><mi>r</mi><mi>s</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>875</mn><mo>&#x000B7;</mo><mn>0.8</mn><mo>&#x000B7;</mo><mn>0.8</mn></mrow><mrow><mn>20.9</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>27</mn><mtext>&#x000A0;</mtext><mtext>h</mtext></mrow></math></div>
+<p>The two 0.8 factors account for an aged cell and −10 °C operation. Since the GPS draws 86% of the typical current, nothing else is worth optimising first.</p>
 </section>
 <section class="sheet" data-project="Bike computer">
-<h3><span class="n">3</span>Mount load</h3>
-<p>The pull test isn’t the worst case. Pushing on the top edge levers the device about the rim of the mount: with a push <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> at 53 mm from the mount axis and the rim at 17 mm, the two tab wings carry:</p>
-<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>w</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>s</mi></mrow></msub><mo>&#x0003D;</mo><mi>F</mi><mspace width="0.167em" /><mfrac><mrow><mi>a</mi><mo>&#x02212;</mo><mi>r</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>50</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>53</mn><mo>&#x02212;</mo><mn>17</mn></mrow><mrow><mn>17</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>106</mn><mtext>&#x000A0;</mtext><mtext>N</mtext></mrow></math></div>
-<p>That’s twice the 50 N pull test. The lowest safety factors are 1.7 at the threaded inserts and 1.9 at the root of the bought tab’s wings, assuming the tab is glass-filled nylon. <small>calculated</small> Since the wing thickness and material are estimates, I’d test this push alongside the pull.</p>
-</section>
-<section class="sheet" data-project="Bike computer">
-<h3><span class="n">4</span>Rear seal</h3>
+<h3><span class="n">4</span>Mount load</h3>
 <div class="pair">
-<figure id="bike-fea"><img src="img/bike-fea.webp" width="1400" height="1050" loading="lazy" alt="Rear cover bowed outward between its corner screws, by up to 0.29 mm on the long sides."><figcaption>The O-ring pushes the cover open between the corner screws (deformation scaled 25×). <small>simulated</small></figcaption></figure>
-<div>
-<table aria-label="Rear seal results">
-<thead><tr><th scope="col">Midway between screws</th><th scope="col">Result</th></tr></thead>
+<figure id="bike-mount"><img src="img/bike2-mount.webp" width="1200" height="1000" loading="lazy" alt="The device on a handlebar mount."><figcaption>On a quarter-turn mount. Map data © OpenStreetMap contributors.</figcaption></figure>
+<figure id="bike-back"><img src="img/bike2-underside.webp" width="1200" height="867" loading="lazy" alt="Underside with a round steel plate held by four screws."><figcaption>Steel plate, four screws, no seam in the load path.</figcaption></figure>
+</div>
+<p>The worst load is a 50 N pry at the rider end, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> = 48 mm from the mount axis, reacted by the two steel tabs at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> = 12.55 mm:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mrow><mi>t</mi><mi>a</mi><mi>b</mi><mi>s</mi></mrow></msub><mo>&#x0003D;</mo><mi>F</mi><mspace width="0.167em" /><mfrac><mrow><mi>a</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>50</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>48</mn></mrow><mrow><mn>12.55</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>191</mn><mtext>&#x000A0;</mtext><mtext>N</mtext></mrow></math></div>
+<p>That puts 43 MPa in the tabs against about 205 MPa for the steel. <small>calculated</small> The printed floor is the weaker part. As a hand check, I treated it as a strip as wide as the case (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> = 55 mm, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> = 3.5 mm thick) bending at the edge of the mount:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C3;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>6</mn><mspace width="0.167em" /><mi>F</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>w</mi><mspace width="0.167em" /><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>6</mn><mo>&#x000B7;</mo><mn>50</mn><mo>&#x000B7;</mo><mn>35.45</mn></mrow><mrow><mn>55</mn><mo>&#x000B7;</mo><msup><mn>3.5</mn><mn>2</mn></msup></mrow></mfrac><mo>&#x0003D;</mo><mn>15.8</mn><mtext>&#x000A0;</mtext><mtext>MPa</mtext></mrow></math></div>
+<table aria-label="Stress in the printed floor">
+<thead><tr><th scope="col">Stress across the print layers <small>simulated</small></th><th scope="col">Stress</th><th scope="col">ASA strength ÷ stress</th></tr></thead>
 <tbody>
-<tr><th scope="row">Gap assumed in the design</th><td>0 to 0.10 mm</td></tr>
-<tr><th scope="row">Gap <small>simulated</small></th><td><strong>0.29 mm</strong></td></tr>
-<tr><th scope="row">Gap by hand <small>calculated</small></th><td>0.23 to 0.34 mm</td></tr>
-<tr><th scope="row">O-ring squeeze with no bowing</th><td>0.42 mm</td></tr>
-<tr><th scope="row">O-ring squeeze left <small>simulated</small></th><td><strong>0.13 mm</strong></td></tr>
-<tr><th scope="row">Least squeeze Parker advises</th><td>about 0.2 mm</td></tr>
+<tr><th scope="row">50 N pry, earlier 2.6 mm floor</th><td>32 MPa</td><td><strong>1.0</strong></td></tr>
+<tr><th scope="row">50 N pry, 3.5 mm floor</th><td>20 MPa</td><td>1.5</td></tr>
+<tr><th scope="row">30 g shock, 3.5 mm floor</th><td>2.4 MPa</td><td>13</td></tr>
 </tbody>
 </table>
-<p class="note">The hand calculation treats the cover as a beam between the screw rows, with ends clamped or hinged. The simulation holds the case rigid, so the real gap is probably larger.</p>
-</div>
-</div>
-<p>Stiffness is what fails here. Away from the screws, stress peaks at 13 MPa against a 43 MPa material strength. Holding the cover midway along each long side leaves 0.32 mm of squeeze (0.20 mm at the loosest tolerances), while a softer O-ring alone only leaves 0.22 and 0.14 mm. <small>simulated</small></p>
+<p>The hand calculation is 22% low because it spreads the load across the full width, whereas the real floor concentrates more of it near the mount. Since the body prints standing up, this load pulls across the layers, where ASA fails near 31 MPa instead of 37. That drove the floor thickness up from 2.6 to 3.5 mm.</p>
+<p class="note">Creep, fatigue, and a poorly bonded print are not in the model.</p>
 </section>
 <section class="sheet" data-project="Bike computer">
-<div class="lead">
-<figure id="bike-exploded"><img src="img/bike-exploded.webp" width="1800" height="1125" loading="lazy" alt="Lens, case, display, board, battery, O-ring, rear cover and mount tab pulled apart in order."><figcaption>Lens, case, display, board, battery, O-ring, rear cover, and mount tab (cables omitted).</figcaption></figure>
-<div>
-<h3><span class="n">5</span>Next steps</h3>
-<p>Redesign the rear joint so it’s held midway along each long side (right now a screw there doesn’t fit beside the battery) and spread the load under the corner screw heads, where pressure reaches the nylon’s strength. Before ordering boards, measure music current on an ESP32 development board and the real capacity of one cell, since those two numbers decide whether 20 h is possible.</p>
-</div>
-</div>
+<h3><span class="n">5</span>End cap seal</h3>
+<p>A single 1.78 mm rubber ring seals the end cap. Its squeeze depends directly on how accurately the groove prints:</p>
+<table aria-label="Ring squeeze against print error">
+<thead><tr><th scope="col">Groove error <small>calculated</small></th><th scope="col">Squeeze</th><th scope="col">Groove filled</th></tr></thead>
+<tbody>
+<tr><th scope="row">+0.30 mm, as printed</th><td><strong>0%, leaks</strong></td><td>52%</td></tr>
+<tr><th scope="row">+0.15 mm, after fitting</th><td>9%</td><td>57%</td></tr>
+<tr><th scope="row">On size</th><td>21%</td><td>70%</td></tr>
+<tr><th scope="row">−0.15 mm</th><td>33%</td><td>86%</td></tr>
+<tr><th scope="row">−0.30 mm</th><td>41%</td><td>98%, too full</td></tr>
+</tbody>
+</table>
+<p>A part straight off the printer can’t be trusted to seal. The plan is to print and measure the cap and body mouth first, then adjust the groove to within 0.15 mm.</p>
+</section>
+<section class="sheet" data-project="Bike computer">
 <div class="pair">
-<figure id="bike-back"><img src="img/bike-back.webp" width="1200" height="900" loading="lazy" alt="Back of the case with four corner screws and a round mount tab."><figcaption><b>Rear cover</b> Four corner screws and the mount tab. Render.</figcaption></figure>
-<figure id="bike-board"><img src="img/bike-board.webp" width="1200" height="900" loading="lazy" alt="Green circuit board with the processor module, receiver and power parts."><figcaption><b>Board</b> Component side. Render.</figcaption></figure>
+<figure id="bike-board"><img src="img/bike2-board.webp" width="1200" height="946" loading="lazy" alt="Four-layer board with the GPS antenna at one end and USB-C at the other."><figcaption>Main board, 4 layers, 85 parts, all on one side. The green rails snap off.</figcaption></figure>
+<div>
+<h3><span class="n">6</span>Next steps</h3>
+<p>Print a dummy to check the mount fit, then print the cap and mouth in ASA and spray-test them with a hose. After that, measure GPS reception with the screen 4 to 5 mm from the antenna, since that is the one requirement the layout misses.</p>
+</div>
 </div>
 </section>
-<footer>Design files at <a href="https://github.com/ErnestWang31/bike-computer-open">github.com/ErnestWang31/bike-computer-open</a>, currently an earlier revision than the one shown here. Mount tab by TUSITA.</footer>
 </article>
     </main>
   </div>
