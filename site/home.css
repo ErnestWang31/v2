@@ -3,27 +3,20 @@
 .home .site-name{font-size:clamp(3.6rem,7vw,5.2rem)}
 .who p{margin-top:.2rem;font-size:1.05rem}
 .who h1+p{margin-top:1.1rem}
-.go,.more{display:inline-block;padding:.4rem 0;font:400 2.1rem/1.15 var(--title);text-decoration:none}
-.go{margin-top:1.3rem;font-size:1.95rem}
-.go i,.more i{font:400 .66em/1 "Familjen Grotesk",sans-serif;display:inline-block;margin-left:.35em;transition:transform .6s var(--slow)}
-.go:hover i,.more:hover i,.go:focus-visible i,.more:focus-visible i{transform:translateX(.35em)}
 .what,.else{margin-top:3.4rem}
-.what section+section{margin-top:2.8rem}
 .what h2,.else h2{font-size:1.95rem;margin-bottom:.7rem}
 .what li a{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:0 1.1rem;padding:.28rem 0;border-top:1px solid var(--line);text-decoration:none}
 .what li:last-child a{border-bottom:1px solid var(--line)}
 .what .name{font-size:1.14rem;font-weight:500;letter-spacing:-.01em;text-decoration:underline transparent 1px;text-underline-offset:.3em;transition:text-decoration-color .4s}
 .what a:hover .name,.what a:focus-visible .name{text-decoration-color:currentColor}
 .what .line{font-size:.9rem;text-align:right}
-/* the CAD itself: a strip of 48 frames, turning while pointed at and resting where it was left */
-.cad{width:76px;height:76px;background-size:4800% 100%;background-repeat:no-repeat}
-.cad.still{background-size:86%;background-position:center}
-@media (prefers-reduced-motion:no-preference){.cad:not(.still){animation:turn 5s steps(47) infinite paused}.what a:hover .cad,.what a:focus-visible .cad{animation-play-state:running}}
-@keyframes turn{to{background-position:100% 0}}
+.photo{width:76px;height:76px;object-fit:contain}
 .else .links{width:auto;gap:.1rem 1.3rem}
 .else .links a{display:inline-block;padding:.35rem 0}
 
-/* minimal project page */
+/* minimal project page: opens at once, nothing moves until the model is dragged */
+@view-transition{navigation:none}
+.spin,.triad{transition:none}
 .one{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:center;gap:6vw;padding:90px clamp(26px,7vw,112px) 60px}
 .one .back{position:absolute;left:clamp(26px,7vw,112px);top:max(30px,env(safe-area-inset-top));text-decoration:none;padding:.35rem 0}
 .one .back:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
@@ -37,26 +30,24 @@
 .say .flash{margin-top:1.8rem}
 .say .flash h2{font-size:1.6rem;margin-bottom:.4rem}
 .say .credit{font-size:.86rem}
-.more{margin-top:1.5rem;font-size:1.7rem}
-.show{height:min(44vh,400px);display:grid;place-items:center}
-.show img{max-width:min(100%,300px);max-height:100%;transition:opacity .4s}
-.gl .show img{opacity:0}
-.photo,.photos,.phone{display:none}
+.show{height:min(44vh,400px);display:grid;grid-template:100% / 100%;place-items:center}
+.show img{max-width:min(100%,300px);max-height:100%}
+.gl .show[data-model] img{opacity:0}
+.show:not([data-model]) img{width:100%;max-width:none;height:100%;object-fit:contain}
+.photos{display:none}
 /* phones: one plain list of projects, then photos */
 @media (max-width:899px){
   .home{width:auto;padding:9vh clamp(26px,7vw,112px) clamp(32px,6vh,60px)}
   .home .site-name{font-size:min(14.5vw,5rem)}
   /* sized by the screen's width, so each line stays one line on any phone */
   .who p{font-size:min(4vw,1.05rem);white-space:nowrap}
-  .go,.more,.cad,.show,.what section h2{display:none}
-  .phone{display:block}
+  .show{display:none}
   .what,.else{margin-top:2.7rem}
-  .what section+section{margin-top:0}
-  .what h2.phone,.else h2{font-size:min(7.6vw,2rem);margin-bottom:.7rem}
+  .what h2,.else h2{font-size:min(7.6vw,2rem);margin-bottom:.7rem}
   .else .links{flex-wrap:nowrap;gap:min(4vw,1.4rem);font-size:min(3.75vw,1rem)}
   .what li a,.what li:last-child a{grid-template-columns:48px auto minmax(0,1fr);gap:0 .8rem;padding:.55rem 0;border-top:1px solid var(--line);border-bottom:0}
-  .what section:last-child li:last-child a{border-bottom:1px solid var(--line)}
-  .photo{display:block;width:48px;height:48px;object-fit:contain}
+  .what ul li:last-child a{border-bottom:1px solid var(--line)}
+  .photo{width:48px;height:48px}
   .what .name{font-size:min(3.95vw,1.06rem);white-space:nowrap}
   .what .line{max-width:none;font-size:min(3.35vw,.9rem);white-space:nowrap}
   .one{display:block;padding:84px clamp(26px,7vw,56px) 56px}
