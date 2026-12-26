@@ -366,7 +366,7 @@
 <section class="sheet" data-project="Wolfrom actuator">
 <h3><span class="n">2</span>A ring gear that measures torque</h3>
 <p>The fixed ring gear never turns, yet it reacts almost all of the output torque. By letting its mount flex and bonding strain gauges to it, the joint reads its own torque without a slip ring, moving wires, or a separate sensor.</p>
-
+<figure id="wolfrom-ring"><img src="img/wolfrom-ring-gauges.webp" width="2000" height="1082" loading="lazy" alt="Fixed ring gear with its mount: toothed rim, two plain blades, middle ring, two gauged blades and a screwed flange. A close-up shows the two gauges on one blade."><figcaption>The ring gear and its mount are one steel part. Four gauges make two full bridges.</figcaption></figure>
 <figure id="wolfrom-section"><img src="img/wolfrom-section.webp" width="2200" height="2214" loading="lazy" alt="Labelled section through the actuator, from the output bearing on the left to the guard board on the right. The gauged blade sits above the fixed ring gear."><figcaption>Section through the axis. The gauged blade sits just outside the fixed ring gear.</figcaption></figure>
 <p>The mount is machined as one steel part: the toothed rim, two plain blades, a middle ring, two gauged blades at 90° to the first pair, and a mounting flange. Each blade is stiff along its length and compliant across its thickness, so the crossed pairs react the twist while letting the ring float sideways to share load across the three planets.</p>
 <p>The ring holds the output torque minus what the motor adds, with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> = 57:</p>
@@ -377,7 +377,7 @@
 <p>A full bridge with grids along and across the blade reads:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mrow><mi>b</mi><mi>r</mi><mi>i</mi><mi>d</mi><mi>g</mi><mi>e</mi></mrow></msub><mo>&#x0003D;</mo><mi>&#x003B5;</mi><mspace width="0.167em" /><mfrac><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003BD;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>232</mn><mo>&#x000B7;</mo><mfrac><mrow><mn>1.3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>151</mn><mtext>&#x000A0;</mtext><mi>&#x003BC;</mi><mi>&#x003B5;</mi></mrow></math></div>
 <p>Simulation gives 212 and 192 µε for the two bridges. The hand calculation is about a quarter low, likely because the blade also bends and the gauges sit on one face. Using the same hand method for sideways stiffness gives 0.92 N/µm against 0.87 simulated.</p>
-
+<figure id="wolfrom-strain"><img src="img/wolfrom-ring-strain.webp" width="2000" height="1297" loading="lazy" alt="Simulated stress in the ring mount at 90 newton metres, highest at the slot ends, and strain maps of one gauged blade with the gauge grids drawn on."><figcaption>Stress in the mount and strain under the gauges at 90 N·m, torque alone. <small>simulated</small></figcaption></figure>
 <h4>Shapes I tried</h4>
 <p>Halving the blade thickness doubles the strain, but it cuts sideways stiffness to an eighth. Each iteration traded signal against strength.</p>
 <table class="text" aria-label="Ring mount shapes tried">
@@ -451,7 +451,7 @@
 </section>
 <section class="sheet" data-project="Wolfrom actuator">
 <h3><span class="n">4</span>Gear design</h3>
-
+<figure id="wolfrom-gearset"><img src="img/wolfrom-gearset.webp" width="2000" height="1392" loading="lazy" alt="Sun gear, three planets, fixed ring and output ring, with both rings cut in half."><figcaption>The four gears. One straight planet meshes with both rings.</figcaption></figure>
 <ol class="steps" start="1">
 <li>
 <h4>Tooth counts</h4>
@@ -478,7 +478,7 @@
 <p>Just over one pair of teeth carries the load, so tooth accuracy matters. Thinning each flank by 0.03 mm sets output backlash to 13 arcmin.</p>
 </li>
 </ol>
-
+<figure id="wolfrom-mesh"><img src="img/wolfrom-gear-mesh.webp" width="2000" height="1290" loading="lazy" alt="Planets meshing with the fixed ring and the output ring, and a close-up of one mesh with its line of action and contact limits."><figcaption>Both ring meshes, with the line of action on the fixed ring. <small>calculated</small></figcaption></figure>
 <table aria-label="Final gear sizes">
 <thead><tr><th scope="col">Gear</th><th scope="col">Face width</th><th scope="col">ISO 1328 class</th><th scope="col">Tooth finish</th></tr></thead>
 <tbody>
@@ -646,7 +646,7 @@
 <section class="sheet" data-project="Planetary actuator">
 <h3><span class="n">2</span>A ring gear that measures torque</h3>
 <p>The ring gear stays fixed and reacts 89% of the output torque. It is supported by four short spokes cut into the red sensing body. The spokes deflect slightly under load, and a strain gauge on each reads torque with no moving wires.</p>
-
+<figure id="planetary-body"><img src="img/planetary-sensing-body.webp" width="2200" height="1492" loading="lazy" alt="Red sensing body with four gauged spokes, and the gold ring gear pulled off it along the axis."><figcaption>The ring gear slides onto the rim behind the spokes and is glued and pinned there. <small>calculated</small></figcaption></figure>
 <figure id="planetary-section"><img src="img/planetary-section.webp" width="2200" height="1405" loading="lazy" alt="Labelled section through the actuator, from the output hub on the left to the motor driver on the right. The red sensing body holds the ring gear."><figcaption>Section through the axis. The red sensing body carries the ring gear and bolts to the limb.</figcaption></figure>
 <p>The sensor is sized for 75 N·m. The ring takes the output torque minus what the motor adds, with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> = 8.77:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mrow><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>G</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mn>75</mn><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8.77</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mn>66.4</mn><mtext>&#x000A0;</mtext><mtext>N·m</mtext></mrow></math></div>
@@ -666,7 +666,8 @@
 </tbody>
 </table>
 <p>The hand stress leaves out corner radii, and the hand stiffness leaves out bending of the rim and flange. A spoke this short does not behave like a simple beam, so I designed to the FEA values.</p>
-
+<figure class="wide" id="planetary-gauges"><img src="img/planetary-gauge-positions.webp" width="2200" height="1056" loading="lazy" alt="Rear view of the sensing body with gauges at 45, 135, 225 and 315 degrees, and one spoke seen flat with its two gauge grids."><figcaption>One gauge on each spoke, with two grids at ±45°. <small>calculated</small></figcaption></figure>
+<figure class="wide" id="planetary-strain"><img src="img/planetary-strain.webp" width="2200" height="1028" loading="lazy" alt="Simulated shear strain on the rear face of the sensing body, highest on the four spokes, with a close-up of the 135 degree spoke."><figcaption>Strain at 72 N·m. The spokes read between 362 and 506 µε, and the bridge reads their average, 434 µε. <small>simulated</small></figcaption></figure>
 <h4>Shapes I tried</h4>
 <table class="text" aria-label="Spoke shapes tried">
 <thead><tr><th scope="col">Step</th><th scope="col">Shape</th><th scope="col">What changed it</th><th scope="col">Strain at the gauge</th></tr></thead>
@@ -733,7 +734,7 @@
 </section>
 <section class="sheet" data-project="Planetary actuator">
 <h3><span class="n">4</span>Gear design</h3>
-
+<figure class="wide" id="planetary-gearset"><img src="img/planetary-gearset.webp" width="2200" height="1033" loading="lazy" alt="Sun gear, sun shaft, three planets and ring gear, seen from the output side and from the motor side."><figcaption>The gear set from the output side and the motor side, without the carrier. <small>calculated</small></figcaption></figure>
 <ol class="steps" start="1">
 <li>
 <h4>Tooth counts</h4>
@@ -771,7 +772,7 @@
 <p>Thinning the teeth leaves 0.09 mm of play at the sun and 0.14 mm at the ring, about 24 arcmin at the output. The planets get 9.5 µm of crown and the sun 7 µm of taper, so a slight tilt doesn’t put the whole load on one end of a tooth.</p>
 </li>
 </ol>
-
+<figure class="wide" id="planetary-mesh"><img src="img/planetary-gear-mesh.webp" width="2200" height="918" loading="lazy" alt="Section through the gear set at mid-face, and a close-up of one sun and planet mesh with its line of action."><figcaption>The gear set at mid-face, and where one sun and planet mesh starts and ends contact. <small>calculated</small></figcaption></figure>
 <table aria-label="Final gear sizes">
 <thead><tr><th scope="col">Gear</th><th scope="col">Face width</th><th scope="col">ISO 1328 class</th><th scope="col">Tooth finish</th></tr></thead>
 <tbody>
@@ -793,7 +794,7 @@
 </tbody>
 </table>
 <p>The set passes up to 86 N·m, limited by surface pitting on the sun and planets. Friction in the sun shaft joints is the main sensitivity: at a friction coefficient of 0.145 the set passes 86 N·m, and at 0.20 it drops to 79.6. I later halved the crown on those joints and have not rerun this strength check.</p>
-
+<figure class="wide" id="planetary-tooth-stress"><img src="img/planetary-tooth-stress.webp" width="2200" height="1201" loading="lazy" alt="Four charts of contact pressure and tooth root stress through one mesh, for the sun and planet and for the planet and ring."><figcaption>Tooth stress at 72 N·m in a 2D model with evenly loaded teeth. This is not the basis of the rating. <small>simulated</small></figcaption></figure>
 <p>A plain 2D model with evenly loaded teeth shows only 652 MPa of contact stress against 1551 allowed. That looks far safer than the real gears because it misses twist, tilt, and tooth errors, so it is not used for the rating.</p>
 </section>
 <section class="sheet" data-project="Planetary actuator">
@@ -897,6 +898,7 @@
 </section>
 <section class="sheet" data-project="Planetary actuator">
 <h3><span class="n">8</span>Against the Wolfrom</h3>
+<p>I designed these two because both are planetaries at heart, with differences. Each has a sun, three planets and a fixed ring. The planetary takes its output from the carrier, and the Wolfrom from a second ring.</p>
 <table aria-label="Planetary and Wolfrom actuators compared">
 <thead><tr><th scope="col">Final designs, not built</th><th scope="col">Planetary</th><th scope="col">Wolfrom</th></tr></thead>
 <tbody>

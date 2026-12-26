@@ -106,6 +106,7 @@ p + figure { margin-top: 1rem; }
 h3 .n { display: inline-block; min-width: 1.7rem; color: var(--secondary); font-weight: 400; }
 .sheet > table, .sheet > figure, .sheet > .equation, .sheet > .steps { max-width: var(--measure); }
 .sheet > table.text { max-width: none; }
+.sheet > figure.wide { max-width: none; }
 .five { color: var(--five); } .four { color: var(--four); }
 table.cmp thead th:nth-child(2) { color: var(--five); }
 table.cmp thead th:nth-child(3) { color: var(--four); }
