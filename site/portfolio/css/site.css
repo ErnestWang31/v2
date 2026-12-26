@@ -208,7 +208,7 @@ tbody th{font-weight:600}
 .shelf .clear img{border-radius:0}
 /* one large cutaway, then a wide drawing whose labels must stay readable */
 #next .shelf{display:block;margin-top:2.4rem}
-#next .shelf figure{width:auto;max-width:1060px;margin:0 0 3.4rem}
+#next .shelf figure{width:auto;max-width:clamp(560px,calc((100vh - 7rem)*var(--a)),1060px);margin:0 0 3.4rem}
 #next .shelf .clear{max-width:clamp(560px,calc((100vh - 7rem)*var(--a)),960px)}
 #next .shelf img{width:100%;height:auto;max-height:none}
 /* drawings on white paper: the paper becomes the sky */
