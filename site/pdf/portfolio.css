@@ -106,6 +106,7 @@ p + figure { margin-top: 1rem; }
 .wide { aspect-ratio: 3 / 1; }
 .footage { margin-top: 2rem; }
 .films { display: grid; grid-template-columns: 1.885fr 1.606fr .934fr .777fr; gap: .8rem; }
+.films > figure { margin-top: 0; }
 .films video { object-fit: contain; background: #eee; }
 .photos { grid-template-columns: .773fr 1.066fr; }
 .sheet { margin-top: 2.6rem; padding-top: 1.3rem; border-top: 1px solid var(--ink); }
