@@ -1242,19 +1242,57 @@
     </main>
   </div>
   <script>
-    const links = [...document.querySelectorAll('nav a')];
-    const projects = links.map(link => document.querySelector(link.hash));
-    function markProject() {
-      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-      const index = atEnd ? projects.length - 1 : projects.findLastIndex(p => p.getBoundingClientRect().top <= innerHeight * 0.3);
-      const active = links[Math.max(0, index)];
-      if (active.hasAttribute('aria-current')) return;
-      document.querySelector('nav [aria-current]')?.removeAttribute('aria-current');
-      active.setAttribute('aria-current', 'location');
+    // Side menu: the project on screen shows its sections, the section on screen shows its parts.
+    const nav = document.querySelector('nav');
+    const projects = [...nav.querySelectorAll('a')].map(link => {
+      const at = document.querySelector(link.hash);
+      const project = { at, path: [link], parts: [] };
+      const titles = addList(link);
+      let title, subtitles;
+      for (const heading of at.querySelectorAll('section :is(h3, h4)')) {
+        const text = heading.cloneNode(true);
+        text.querySelector('.n')?.remove();
+        const a = document.createElement('a');
+        a.textContent = text.textContent.trim();
+        heading.id ||= at.id + '-' + a.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        a.href = '#' + heading.id;
+        if (heading.matches('h3')) {
+          titles.append(title = a);
+          subtitles = null;
+        } else {
+          (subtitles ??= addList(title)).append(a);
+        }
+        project.parts.push({ at: heading, path: [...new Set([link, title, a])] });
+      }
+      return project;
+    });
+    function addList(link) {
+      const list = document.createElement('div');
+      list.className = 'sub';
+      list.append(document.createElement('div'));
+      link.after(list);
+      return list.firstChild;
     }
-    addEventListener('scroll', markProject, { passive: true });
-    addEventListener('resize', markProject);
-    markProject();
+    let current = [];
+    function markPlace() {
+      // The reading line drops to the bottom of the window over the last screen, so the last sections get their turn.
+      const left = document.documentElement.scrollHeight - scrollY - innerHeight;
+      const above = line => spot => spot.at.getBoundingClientRect().top <= Math.max(line, innerHeight - left);
+      const project = projects.findLast(above(innerHeight * 0.3)) ?? projects[0];
+      const path = (project.parts.findLast(above(120)) ?? project).path;
+      if (path === current) return;
+      for (const a of current) a.removeAttribute('aria-current');
+      for (const a of path) a.setAttribute('aria-current', 'true');
+      current = path;
+      keepInView();
+    }
+    function keepInView() {
+      nav.scrollTop = current.at(-1).offsetTop - nav.clientHeight / 2;
+    }
+    nav.addEventListener('transitionend', keepInView);
+    addEventListener('scroll', markPlace, { passive: true });
+    addEventListener('resize', markPlace);
+    markPlace();
   </script>
 </body>
 </html>
