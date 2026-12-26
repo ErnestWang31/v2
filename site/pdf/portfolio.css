@@ -167,7 +167,8 @@ table.text th, table.text td { text-align: left; vertical-align: top; }
 table.text:has(th:nth-child(3)) th:first-child { width: 20%; }
 table.text thead th:nth-child(3):not(:last-child) { width: 38%; }
 .chart { max-width: 760px; margin-inline: auto; }
-.pair + figure, figure + .pair { margin-top: 1.6rem; }
+.pair + figure, figure + .pair, figure + figure, .steps + figure { margin-top: 1.6rem; }
+figure + table { margin-top: 1.2rem; }
 
 @media screen and (max-width: 85rem) {
   body { width: calc(100% - 72px); }
