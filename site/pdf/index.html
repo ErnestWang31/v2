@@ -26,6 +26,7 @@
     <nav aria-label="Projects">
       <a href="#wheeled-leg">Wheeled leg</a>
       <a href="#wolfrom">Wolfrom actuator</a>
+      <a href="#planetary">Planetary actuator</a>
       <a href="#arm">Robotic arm</a>
       <a href="#sg4">SG4 strain gauge interface</a>
       <a href="#bike">Bike computer</a>
@@ -599,6 +600,324 @@
 <section class="sheet" data-project="Wolfrom actuator">
 <h3><span class="n">8</span>Next steps</h3>
 <p>Ask a gear shop to confirm the closed output ring and to harden one trial ring without warping its blades. Then build and trip the guard board on the bench. On the first prototype, measure gear damping before anything else, since it decides the speed limit at full torque.</p>
+</section>
+</article>
+
+      <article id="planetary" aria-labelledby="planetary-title">
+<header>
+<h2 id="planetary-title">Planetary actuator</h2>
+<p>A robot joint with a low 8.77:1 gearbox that backdrives easily and measures its own output torque. Designed and simulated, not yet built.</p>
+</header>
+<div class="lead">
+<figure id="planetary-cutaway"><img src="img/planetary-cutaway.webp" width="1600" height="1538" loading="lazy" alt="Cutaway of the actuator. Blue output hub and red sensing body at the front, gold planets and ring gear in the middle, motor and circuit boards at the back."><figcaption>Gold: planets and ring gear. Red: sensing body. Dark blue: output hub. Light blue: sun and rotor. Purple: magnets. Green: electronics.</figcaption></figure>
+<div>
+<h3>Requirements</h3>
+<table aria-label="Planetary requirements">
+<thead><tr><th scope="col">Quantity</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Peak torque, 2 s</th><td>72 N·m</td></tr>
+<tr><th scope="row">Steady torque</th><td>20 N·m</td></tr>
+<tr><th scope="row">Top speed</th><td>6 rad/s</td></tr>
+<tr><th scope="row">Side load</th><td>300 N</td></tr>
+<tr><th scope="row">Supply</th><td>48 V</td></tr>
+<tr><th scope="row">Torque sensing error</th><td>3% or less</td></tr>
+</tbody>
+</table>
+<h3>Size</h3>
+<p>Ø119.5 × 92.95 mm, 3.33 kg, 123 pieces. <small>calculated</small></p>
+</div>
+</div>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">1</span>Results against requirements</h3>
+<table aria-label="Planetary results">
+<thead><tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Met</th><th scope="col">Section</th></tr></thead>
+<tbody>
+<tr><th scope="row">Peak torque for 2 s <small>simulated</small></th><td>72 N·m</td><td>holds to 2 rad/s</td><td>yes</td><td>5</td></tr>
+<tr><th scope="row">Steady torque <small>simulated</small></th><td>20 N·m</td><td>holds to 2 rad/s</td><td>yes</td><td>5</td></tr>
+<tr><th scope="row">Top speed <small>calculated</small></th><td>6 rad/s</td><td>capped at 6, 31.5 free</td><td>yes</td><td>5</td></tr>
+<tr><th scope="row">Winding at 20 N·m, 2 rad/s <small>simulated</small></th><td>110 °C</td><td>91 °C</td><td>yes</td><td>5</td></tr>
+<tr><th scope="row">Gear strength, peak plus 10% <small>simulated</small></th><td>79.2 N·m</td><td>86 N·m</td><td>yes</td><td>4</td></tr>
+<tr><th scope="row">Torque error, all sources added <small>calculated</small></th><td>3%</td><td>3.00%</td><td>just</td><td>2</td></tr>
+<tr><th scope="row">Spoke fatigue, reversed peaks with every limb load <small>simulated</small></th><td>1.0</td><td>0.90</td><td><strong>no</strong></td><td>2</td></tr>
+</tbody>
+</table>
+<p class="note">Results assume a 25 °C room and a metal limb that conducts away 0.5 W/K. The first unit would run at 64 N·m peak and 19 N·m steady until I check friction in the sun shaft. Peak torque started at 90 N·m, dropped to 75 when the hot motor driver couldn’t supply the current, and then to 72 once I had the sun’s real position (section 7).</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">2</span>A ring gear that measures torque</h3>
+<p>The ring gear stays fixed and reacts 89% of the output torque. It is supported by four short spokes cut into the red sensing body. The spokes deflect slightly under load, and a strain gauge on each reads torque with no moving wires.</p>
+
+<figure id="planetary-section"><img src="img/planetary-section.webp" width="2200" height="1405" loading="lazy" alt="Labelled section through the actuator, from the output hub on the left to the motor driver on the right. The red sensing body holds the ring gear."><figcaption>Section through the axis. The red sensing body carries the ring gear and bolts to the limb.</figcaption></figure>
+<p>The sensor is sized for 75 N·m. The ring takes the output torque minus what the motor adds, with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> = 8.77:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mrow><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>G</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mn>75</mn><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8.77</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mn>66.4</mn><mtext>&#x000A0;</mtext><mtext>N·m</mtext></mrow></math></div>
+<p>Each spoke is 6.0 mm long, 4.0 mm wide and 1.5 mm thick, and sits at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> = 43.6 mm:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub></mrow><mrow><mn>4</mn><mi>r</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>66.4</mn></mrow><mrow><mn>4</mn><mo>&#x000B7;</mo><mn>0.0436</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>381</mn><mtext>&#x000A0;</mtext><mtext>N</mtext></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>w</mi><mspace width="0.167em" /><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>381</mn></mrow><mrow><mn>4.0</mn><mo>&#x000B7;</mo><mn>1.5</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>63.5</mn><mtext>&#x000A0;</mtext><mtext>MPa</mtext></mrow></math></div>
+<p>Each gauge has two grids at ±45°. Torque stretches one and squeezes the other, by half the shear strain:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B5;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C4;</mi></mrow><mrow><mn>2</mn><msub><mi>G</mi><mi>s</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>63.5</mn></mrow><mrow><mn>2</mn><mo>&#x000B7;</mo><mn>75800</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>419</mn><mtext>&#x000A0;</mtext><mi>&#x003BC;</mi><mi>&#x003B5;</mi></mrow></math></div>
+<p>With a gauge factor of 2.0 and the simulated 447 µε, the bridge gives:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></mfrac><mo>&#x0003D;</mo><mn>2.0</mn><mo>&#x000B7;</mo><mn>447</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup><mo>&#x0003D;</mo><mn>0.89</mn><mtext>&#x000A0;</mtext><mtext>mV/V</mtext></mrow></math></div>
+<table aria-label="Hand calculation against simulation">
+<thead><tr><th scope="col">At 75 N·m</th><th scope="col">By hand <small>calculated</small></th><th scope="col">FEA <small>simulated</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Strain at the gauges</th><td>419 µε</td><td>447 µε</td></tr>
+<tr><th scope="row">Bending stress at the spoke root</th><td>286 MPa</td><td>358 MPa</td></tr>
+<tr><th scope="row">Twist stiffness, kN·m/rad</th><td>279</td><td>219</td></tr>
+</tbody>
+</table>
+<p>The hand stress leaves out corner radii, and the hand stiffness leaves out bending of the rim and flange. A spoke this short does not behave like a simple beam, so I designed to the FEA values.</p>
+
+<h4>Shapes I tried</h4>
+<table class="text" aria-label="Spoke shapes tried">
+<thead><tr><th scope="col">Step</th><th scope="col">Shape</th><th scope="col">What changed it</th><th scope="col">Strain at the gauge</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td data-h="Shape">Four short beams, bending gauges</td><td data-h="What changed it">The gauge did not fit where the strain was</td><td data-h="Strain at the gauge">564 µε on paper, about 117 real</td></tr>
+<tr><th scope="row">2</th><td data-h="Shape">Four blades along the axis, inside the motor</td><td data-h="What changed it">The gears moved out of the motor</td><td data-h="Strain at the gauge">565 to 571 µε</td></tr>
+<tr><th scope="row">3</th><td data-h="Shape">Four flat spokes, shear gauges</td><td data-h="What changed it">The peak target dropped from 90 to 75 N·m</td><td data-h="Strain at the gauge">459 µε</td></tr>
+<tr><th scope="row">4</th><td data-h="Shape">Ring teeth cut into the same part</td><td data-h="What changed it">The spoke steel is too soft for gear teeth</td><td data-h="Strain at the gauge">437 µε</td></tr>
+<tr><th scope="row">5</th><td data-h="Shape">Separate hard ring, sharp corners</td><td data-h="What changed it">No tool can cut a sharp inside corner</td><td data-h="Strain at the gauge">474 µε</td></tr>
+<tr><th scope="row">6</th><td data-h="Shape">1.0 mm corner radius, 3.6 mm wide</td><td data-h="What changed it">Stress rose from 623 to 738 MPa</td><td data-h="Strain at the gauge">476 µε</td></tr>
+<tr><th scope="row">Final</th><td data-h="Shape">1.0 mm corner radius, 4.0 mm wide</td><td data-h="What changed it">Stress back to 660 MPa, for 6% less signal</td><td data-h="Strain at the gauge">447 µε</td></tr>
+</tbody>
+</table>
+<p class="note">Simulated, except step 1. Steps 1 to 3 are at 90 N·m, the rest at 75. The stresses are at 112.5 N·m with tilt, thrust and side load added.</p>
+<p>The final spoke has a yield factor of 1.50 at that worst load. For endless reversed loading, the fatigue factor is 1.69 at 25 N·m with every limb load on, and 1.24 at 75 N·m with torque alone. At 75 N·m with every limb load on it drops to 0.90, so it is not shown to last under repeated reversed peaks.</p>
+<h4>What the sensor has to ignore</h4>
+<table class="text" aria-label="How each unwanted load is cancelled">
+<thead><tr><th scope="col">Load</th><th scope="col">Left over</th><th scope="col">How it cancels</th></tr></thead>
+<tbody>
+<tr><th scope="row">90 N·m of tilt with 1000 N along the axis</th><td data-h="Left over">0.16%</td><td data-h="How it cancels">One spoke reads up to 70 µε, but opposite spokes read opposite signs.</td></tr>
+<tr><th scope="row">300 N from the side</th><td data-h="Left over">0.21%</td><td data-h="How it cancels">One spoke reads up to 96 µε, and it cancels the same way.</td></tr>
+<tr><th scope="row">Heat</th><td data-h="Left over">0.32% zero, 0.30% gain</td><td data-h="How it cancels">Both grids stretch alike, and an oven run stores what remains.</td></tr>
+<tr><th scope="row">Ring growing against the body</th><td data-h="Left over">0.14%</td><td data-h="How it cancels">All four spokes see the same push.</td></tr>
+<tr><th scope="row">Planets passing by</th><td data-h="Left over">0.10%</td><td data-h="How it cancels">Each spoke swings between 364 and 530 µε, but the average stays put.</td></tr>
+</tbody>
+</table>
+<p>With identical gauges, tilt and side load would cancel almost completely. A gauge 0.2 mm out of position reads up to 3.1% differently, so each spoke is loaded alone and trimmed to within 1%.</p>
+<h4>Error budget</h4>
+<table aria-label="Torque sensing error budget">
+<thead><tr><th scope="col">Error, share of 75 N·m <small>calculated</small></th><th scope="col">Standing still</th><th scope="col">Moving</th></tr></thead>
+<tbody>
+<tr><th scope="row">Output bearing drag</th><td>0.71%</td><td>0.36%</td></tr>
+<tr><th scope="row">Gear loss</th><td>0.51%</td><td>0.26%</td></tr>
+<tr><th scope="row">Heat, zero and gain</th><td>0.32% and 0.30%</td><td>0.32% and 0.30%</td></tr>
+<tr><th scope="row">Side load</th><td>0.21%</td><td>0.21%</td></tr>
+<tr><th scope="row">Tilt and thrust</th><td>0.16%</td><td>0.16%</td></tr>
+<tr><th scope="row">Reader electronics, worst case</th><td>0.31%</td><td>0.31%</td></tr>
+<tr><th scope="row">Ring growth</th><td>0.14%</td><td>0.14%</td></tr>
+<tr><th scope="row">O-ring and silicone</th><td>0.13%</td><td>0.13%</td></tr>
+<tr><th scope="row">Linearity and planet ripple</th><td>0.10% each</td><td>0.10% each</td></tr>
+<tr><th scope="row">Root sum of squares, limit 2%</th><td>1.61%</td><td>1.14%</td></tr>
+<tr><th scope="row">Everything added, limit 3%</th><td><strong>3.00%</strong></td><td>2.39%</td></tr>
+</tbody>
+</table>
+<p>Friction always opposes motion, so I assume the controller can correct half of it while the joint turns. At rest it can act in either direction. The standstill sum is 2.25 N·m, right at the limit with no margin: 3.0% of the sensor’s 75 N·m range, or 3.1% of the 72 N·m rating, and several terms remain assumed until I can measure them.</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">3</span>Gearbox type and ratio</h3>
+<p>The motor drives the sun, the ring is fixed, and the planet carrier drives the output:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>Z</mi><mi>r</mi></msub></mrow><mrow><msub><mi>Z</mi><mi>s</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>101</mn></mrow><mrow><mn>13</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>8.77</mn></mrow></math></div>
+<p>Of the six gearbox types in the Wolfrom section, the planetary was the second easiest to backdrive, at 0.46 N·m. Only the cable capstan was lower, and it takes five times the volume. Reflected rotor inertia scales with the ratio squared, so a low ratio lets the joint give on impact:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>J</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>J</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub><mspace width="0.167em" /><msup><mi>G</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>5.29</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup><mo>&#x000B7;</mo><msup><mn>8.77</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0.041</mn><mtext>&#x000A0;</mtext><msup><mtext>kg·m</mtext><mn>2</mn></msup></mrow></math></div>
+<p>The bell and shaft bring reflected inertia to 0.048 kg·m². The final design takes about 0.90 N·m to backdrive with power off, mostly motor drag. The tradeoff is heat: copper loss falls with the ratio squared, so a low ratio needs a larger motor and higher current.</p>
+<table aria-label="Ratios compared">
+<thead><tr><th scope="col">Ratio, at the earlier 75 N·m <small>calculated</small></th><th scope="col">Current</th><th scope="col">Peak held</th></tr></thead>
+<tbody>
+<tr><th scope="row">9.00</th><td>61.4 A</td><td>2.6 s</td></tr>
+<tr><th scope="row">8.80</th><td>62.8 A</td><td>2.2 s</td></tr>
+<tr><th scope="row">8.77</th><td>63.0 A</td><td>2.2 s</td></tr>
+<tr><th scope="row">8.54</th><td>64.7 A</td><td>0 s</td></tr>
+</tbody>
+</table>
+<p>At 8.54 the current went over the driver’s limit. The final 8.77 came from the tooth counts that passed the strength check in section 4.</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">4</span>Gear design</h3>
+
+<ol class="steps" start="1">
+<li>
+<h4>Tooth counts</h4>
+<p class="result">Sun <strong>13</strong> · Planets <strong>43</strong> · Ring <strong>101</strong></p>
+<p>Three planets fit evenly because (13 + 101) / 3 = 38 is a whole number. The gap between neighbouring planets decides how many fit:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>g</mi><mi>a</mi><mi>p</mi><mo>&#x0003D;</mo><mn>2</mn><mi>a</mi><mi>sin</mi><mfrac><mrow><msup><mn>180</mn><mo>&#x02218;</mo></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x02212;</mo><msub><mi>d</mi><mrow><mi>t</mi><mi>i</mi><mi>p</mi></mrow></msub></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>g</mi><mi>a</mi><msub><mi>p</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x000B7;</mo><mn>28.78</mn><mo>&#x000B7;</mo><mi>sin</mi><msup><mn>60</mn><mo>&#x02218;</mo></msup><mo>&#x02212;</mo><mn>45.70</mn><mo>&#x0003D;</mo><mn>4.1</mn><mtext>&#x000A0;</mtext><mtext>mm</mtext></mrow></math></div>
+<p>Four planets would overlap by 5.0 mm.</p>
+</li>
+<li>
+<h4>Profile shift and centre distance</h4>
+<p>A 13-tooth sun gets its roots cut away unless the teeth are shifted outward by at least:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>Z</mi><mi>s</mi></msub><msup><mi>sin</mi><mn>2</mn></msup><mi>&#x003B1;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>13</mn><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>20</mn><mo>&#x02218;</mo></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.24</mn></mrow></math></div>
+<p>I used +0.55 on the sun, +0.30 on the planets and +0.0825 on the ring. That raises the working pressure angle at the sun to 23.9°:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>m</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><msub><mi>Z</mi><mi>s</mi></msub><mo>&#x0002B;</mo><msub><mi>Z</mi><mi>p</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mi>cos</mi><mi>&#x003B1;</mi></mrow><mrow><mi>cos</mi><msub><mi>&#x003B1;</mi><mi>w</mi></msub></mrow></mfrac></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1.0</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>13</mn><mo>&#x0002B;</mo><mn>43</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mi>cos</mi><msup><mn>20</mn><mo>&#x02218;</mo></msup></mrow><mrow><mi>cos</mi><msup><mn>23.9</mn><mo>&#x02218;</mo></msup></mrow></mfrac><mo>&#x0003D;</mo><mn>28.78</mn><mtext>&#x000A0;</mtext><mtext>mm</mtext></mrow></math></div>
+</li>
+<li>
+<h4>Tooth force</h4>
+<p>The motor supplies 8.54 N·m at peak (section 5), shared by three planets at the sun’s working radius of 6.68 mm:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><mn>3</mn><mspace width="0.167em" /><msub><mi>r</mi><mi>s</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>8.54</mn></mrow><mrow><mn>3</mn><mo>&#x000B7;</mo><mn>0.00668</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>426</mn><mtext>&#x000A0;</mtext><mtext>N</mtext></mrow></math></div>
+</li>
+<li>
+<h4>Module and face width</h4>
+<p>Root stress falls with module times width, and contact stress with the square root of width. Module 0.95 failed, so I used 1.0. A 22 mm face passed only 79 to 84 N·m, so it grew to 23 mm.</p>
+</li>
+<li>
+<h4>Contact ratio</h4>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mrow><mi>s</mi><mi>u</mi><mi>n</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>L</mi><mi>c</mi></msub></mrow><mrow><msub><mi>p</mi><mi>b</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>4.19</mn></mrow><mrow><mn>2.952</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>1.42</mn></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mrow><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>5.04</mn></mrow><mrow><mn>2.952</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>1.71</mn></mrow></math></div>
+<p>The next pair of teeth always takes over before the last one lets go.</p>
+</li>
+<li>
+<h4>Backlash and tooth shape</h4>
+<p>Thinning the teeth leaves 0.09 mm of play at the sun and 0.14 mm at the ring, about 24 arcmin at the output. The planets get 9.5 µm of crown and the sun 7 µm of taper, so a slight tilt doesn’t put the whole load on one end of a tooth.</p>
+</li>
+</ol>
+
+<table aria-label="Final gear sizes">
+<thead><tr><th scope="col">Gear</th><th scope="col">Face width</th><th scope="col">ISO 1328 class</th><th scope="col">Tooth finish</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sun</th><td>24.2 mm</td><td>4</td><td>ground</td></tr>
+<tr><th scope="row">Planets</th><td>23 mm</td><td>4</td><td>ground</td></tr>
+<tr><th scope="row">Ring</th><td>23.75 mm</td><td>6</td><td>finished after hardening</td></tr>
+</tbody>
+</table>
+<p class="note">Module 1.0, 20° pressure angle, straight teeth. All gears are case-hardened 18CrNiMo7-6 at 58 to 62 HRC. No gear shop has confirmed class 4 yet, and with class 5 on the sun or planets the set no longer carries its load.</p>
+<h4>Tooth strength</h4>
+<p>I ran sets of random builds with tooth errors, tilt, sun offset and vibration in a 3D tooth model, using AGMA 2001 strengths. 95% of builds have to pass at the rated torque plus 10%: 79.2 N·m peaks with 24.2 N·m steady.</p>
+<table aria-label="Tooth safety factors">
+<thead><tr><th scope="col">Safety factor in 95% of builds <small>simulated</small></th><th scope="col">Needed</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sun and planet surface</th><td>1.0</td><td>1.02</td></tr>
+<tr><th scope="row">Planet root</th><td>1.25</td><td>1.35</td></tr>
+<tr><th scope="row">Ring root</th><td>1.25</td><td>1.49</td></tr>
+<tr><th scope="row">Sun root</th><td>1.25</td><td>1.73</td></tr>
+</tbody>
+</table>
+<p>The set passes up to 86 N·m, limited by surface pitting on the sun and planets. Friction in the sun shaft joints is the main sensitivity: at a friction coefficient of 0.145 the set passes 86 N·m, and at 0.20 it drops to 79.6. I later halved the crown on those joints and have not rerun this strength check.</p>
+
+<p>A plain 2D model with evenly loaded teeth shows only 652 MPa of contact stress against 1551 allowed. That looks far safer than the real gears because it misses twist, tilt, and tooth errors, so it is not used for the rating.</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">5</span>Motor and heat</h3>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mi>m</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><mrow><mi>G</mi><mspace width="0.167em" /><mi>&#x003B7;</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>72</mn></mrow><mrow><mn>8.77</mn><mo>&#x000B7;</mo><mn>0.961</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>8.54</mn><mtext>&#x000A0;</mtext><mtext>N·m</mtext></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>I</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>T</mi><mi>m</mi></msub></mrow><mrow><msub><mi>K</mi><mi>t</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>8.54</mn></mrow><mrow><mn>0.1414</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>60.4</mn><mtext>&#x000A0;</mtext><mtext>A</mtext></mrow></math></div>
+<p>The motor is a CubeMars RO100 KV55 Lite: a frameless outer rotor, 108.3 mm across with 20 mm of iron. Motor torque grows with the square of the air-gap diameter but only in step with length, so a wide, flat motor suits a low ratio. I did not compare it against other motors.</p>
+<table aria-label="Motor loads against limits">
+<thead><tr><th scope="col">Motor load</th><th scope="col">At 20 N·m</th><th scope="col">At 72 N·m</th><th scope="col">Limit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Motor torque <small>calculated</small></th><td>2.37 N·m</td><td>8.54 N·m</td><td>4.0 / 12 N·m</td></tr>
+<tr><th scope="row">Current, cold magnets <small>calculated</small></th><td>16.8 A</td><td>60.4 A</td><td>62 A</td></tr>
+<tr><th scope="row">Copper loss, hot <small>calculated</small></th><td>43 W</td><td>525 W</td><td>none set</td></tr>
+<tr><th scope="row">Winding <small>simulated</small></th><td>91 °C</td><td>112 °C</td><td>110 °C</td></tr>
+</tbody>
+</table>
+<p>The two motor torque limits are its steady and peak ratings. The driver starts cutting current back at 110 °C and stops at 130. After steady running, a sensor with no delay would start that cut 1.8 s into a 2 s peak. I don’t know the real sensor’s delay yet.</p>
+<p>The motor’s datasheet supports two torque constants, 0.1414 and 0.1503 N·m/A. I used the lower one. Warm magnets are weaker still: with them, 62 A may give only 68 to 70 N·m, which the motor maker has to confirm.</p>
+<figure id="planetary-speed"><svg viewBox="0 -8 540 282" role="img" aria-label="Torque against output speed. Peak torque is 72 newton metres up to 2 radians per second and 50 up to 6. Steady torque is 20 up to 2.2, 13 up to 3.5 and 17 up to 6.">
+<line class="grid" x1="46" x2="520" y1="232.0" y2="232.0"/><text class="tick" x="38" y="236.0" text-anchor="end">0</text>
+<line class="grid" x1="46" x2="520" y1="177.0" y2="177.0"/><text class="tick" x="38" y="181.0" text-anchor="end">25</text>
+<line class="grid" x1="46" x2="520" y1="122.0" y2="122.0"/><text class="tick" x="38" y="126.0" text-anchor="end">50</text>
+<line class="grid" x1="46" x2="520" y1="67.0" y2="67.0"/><text class="tick" x="38" y="71.0" text-anchor="end">75</text>
+<line class="grid" x1="46" x2="520" y1="12.0" y2="12.0"/><text class="tick" x="38" y="16.0" text-anchor="end">100</text>
+<line class="axis" x1="46.0" x2="46.0" y1="232" y2="237"/><text class="tick" x="46.0" y="251" text-anchor="middle">0</text>
+<line class="axis" x1="113.7" x2="113.7" y1="232" y2="237"/><text class="tick" x="113.7" y="251" text-anchor="middle">1</text>
+<line class="axis" x1="181.4" x2="181.4" y1="232" y2="237"/><text class="tick" x="181.4" y="251" text-anchor="middle">2</text>
+<line class="axis" x1="249.1" x2="249.1" y1="232" y2="237"/><text class="tick" x="249.1" y="251" text-anchor="middle">3</text>
+<line class="axis" x1="316.9" x2="316.9" y1="232" y2="237"/><text class="tick" x="316.9" y="251" text-anchor="middle">4</text>
+<line class="axis" x1="384.6" x2="384.6" y1="232" y2="237"/><text class="tick" x="384.6" y="251" text-anchor="middle">5</text>
+<line class="axis" x1="452.3" x2="452.3" y1="232" y2="237"/><text class="tick" x="452.3" y="251" text-anchor="middle">6</text>
+<line class="axis" x1="520.0" x2="520.0" y1="232" y2="237"/><text class="tick" x="520.0" y="251" text-anchor="middle">7</text>
+<path d="M46 73.6H181.4V122.0H452.3V232" fill="none" stroke="var(--five)" stroke-width="2.4"/>
+<path d="M46 188.0H195.0V203.4H283.0V194.6H452.3" fill="none" stroke="var(--four)" stroke-width="2.4"/>
+<text class="tick" x="191.6" y="78.6" style="fill:var(--five)">Peak, up to 2 s</text><text class="tick" x="62.9" y="179.2" style="fill:var(--four)">Steady</text>
+<text class="tick" x="283" y="268" text-anchor="middle">Output speed, rad/s</text><text class="tick" x="46" y="4">Output torque, N·m</text></svg><figcaption>Rated torque against speed. <small>calculated</small></figcaption></figure>
+<table class="text" aria-label="What limits the torque">
+<thead><tr><th scope="col">Speed</th><th scope="col">Peak / steady</th><th scope="col">What sets it</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 to 2 rad/s</th><td data-h="Peak / steady">72 / 20 N·m</td><td data-h="What sets it">Gear strength at peak, winding heat when steady</td></tr>
+<tr><th scope="row">2 to 2.2 rad/s</th><td data-h="Peak / steady">50 / 20 N·m</td><td data-h="What sets it">The knock through the gears if power is lost</td></tr>
+<tr><th scope="row">2.2 to 3.5 rad/s</th><td data-h="Peak / steady">50 / 13 N·m</td><td data-h="What sets it">The drivetrain’s own resonance</td></tr>
+<tr><th scope="row">3.5 to 6 rad/s</th><td data-h="Peak / steady">50 / 17 N·m</td><td data-h="What sets it">Resonance and heat</td></tr>
+</tbody>
+</table>
+<p class="note">The resonance limits assume 1% damping, which has not been measured.</p>
+<p>Heat leaves through the housing and the sensing body into the limb: winding 91 °C, stator seat 89, housing 80, sensing body 72. After hours at 20 N·m, the driver still holds full current for 3.1 s. In a 30 °C room, the steady rating drops to 19.5 N·m.</p>
+<p>The gears are 96.1% efficient, but the whole joint is about 43% efficient at 20 N·m and 2 rad/s: 40 W out, 43 W lost in copper, and about 11 W in the driver, gears, and iron. That is the tradeoff for holding load with a low ratio.</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">6</span>When something fails</h3>
+<p>The joint is sized for impact loads up to 112.5 N·m. A sudden step in motor torque lets the rotor run through the backlash, hit the opposite flank, and wind the gearbox up like a spring. Two things limit that: the robot ramps current at 600 A/s, and a guard board cuts power if current jumps above the command.</p>
+<table aria-label="Fault torques">
+<thead><tr><th scope="col">Fault <small>simulated</small></th><th scope="col">Joint torque, 95% of builds</th><th scope="col">Highest</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blocked limb, normal ramp</th><td>102 N·m</td><td>117 N·m</td></tr>
+<tr><th scope="row">Power lost at full torque</th><td>109 N·m</td><td>118 N·m</td></tr>
+<tr><th scope="row">Driver jumps to full current, guard trips</th><td>101 N·m</td><td>111 N·m</td></tr>
+<tr><th scope="row">Motor leads shorted at 6 rad/s</th><td><strong>193 N·m</strong></td><td>197 N·m</td></tr>
+<tr><th scope="row">Wrong motor angle, limb blocked</th><td><strong>307 N·m</strong></td><td>321 N·m</td></tr>
+</tbody>
+</table>
+<p>At 118 N·m, the weakest part still has a factor of 1.38. The last two faults are known limits I have not solved: a shorted motor twists the sun shaft slightly, and a wrong motor angle can break it and drop the limb. The guard board is only a circuit design so far, and without it a blocked limb reaches 284 N·m.</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3>Design decisions</h3>
+<table class="text" aria-label="Planetary design decisions">
+<thead><tr><th scope="col">Choice</th><th scope="col">Alternatives</th><th scope="col">Why</th><th scope="col">Tradeoff</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gears in front of the motor</th><td data-h="Alternatives">Gears inside the motor</td><td data-h="Why">Inside, the sun was thin and twisted. Its surface safety factor was 0.61 at 90 N·m, against 1.39 in front.</td><td data-h="Tradeoff">0.2 kg heavier</td></tr>
+<tr><th scope="row">Three planets</th><td data-h="Alternatives">Four</td><td data-h="Why">Four overlap by 5.0 mm at this ratio.</td><td data-h="Tradeoff">Side forces don’t cancel with 13 and 101 teeth</td></tr>
+<tr><th scope="row">Case-hardened ring</th><td data-h="Alternatives">Nitrided, or the spokes’ own 17-4PH</td><td data-h="Why">Nitrided passed 71 N·m and 17-4PH only 42, of the 79.2 needed.</td><td data-h="Tradeoff">A separate ring to join on</td></tr>
+<tr><th scope="row">Ring glued and pinned</th><td data-h="Alternatives">Screws or a press fit</td><td data-h="Why">Screws slip, with a factor of 0.92 at 115 N·m. A press fit forces up to 3800 µε into the spokes, over six times the signal.</td><td data-h="Tradeoff">The ring and sensor can never come apart</td></tr>
+<tr><th scope="row">Shear gauges</th><td data-h="Alternatives">Bending gauges</td><td data-h="Why">Placing a gauge 0.2 mm off used to shift its reading by 14%. Now it is 3.1% at most.</td><td data-h="Tradeoff">Each gauge still needs trimming</td></tr>
+<tr><th scope="row">Floating sun, 6 mm shaft</th><td data-h="Alternatives">8 mm shaft</td><td data-h="Why">The sun can centre itself between the planets. At 8 mm, a blocked limb gave 124 N·m, over the 112.5 limit.</td><td data-h="Tradeoff">The shaft is the first part to yield, at 175 N·m</td></tr>
+<tr><th scope="row">Crossed roller output bearing</th><td data-h="Alternatives">Two ball bearings</td><td data-h="Why">One bearing takes tilt, thrust and side load, and two would add length.</td><td data-h="Tradeoff">Its preload is set by grinding the hub seat</td></tr>
+<tr><th scope="row">Steel output hub</th><td data-h="Alternatives">7075 aluminium</td><td data-h="Why">An aluminium seat grows 51 µm more than the bearing when hot.</td><td data-h="Tradeoff">121 g heavier</td></tr>
+<tr><th scope="row">Rotor held by twelve tabs</th><td data-h="Alternatives">Friction</td><td data-h="Why">Friction slips at 112.5 N·m, with a factor of 0.95. A slip would turn the motor’s angle sensor, and torque could reverse without warning.</td><td data-h="Tradeoff">More features to machine</td></tr>
+<tr><th scope="row">moteus-x1 driver at 23 kHz</th><td data-h="Alternatives">A 500 W driver, or 15 to 30 kHz</td><td data-h="Why">The peak needs about 707 W. This driver allows 500 W at 15 kHz and 767 W at 23 kHz.</td><td data-h="Tradeoff">Faster switching makes more heat</td></tr>
+<tr><th scope="row">Current ramp of 600 A/s</th><td data-h="Alternatives">No ramp</td><td data-h="Why">Without it, 27% of normal moves would trip the guard.</td><td data-h="Tradeoff">0.10 s to reach full torque</td></tr>
+<tr><th scope="row">Encoders on motor and output</th><td data-h="Alternatives">Motor encoder only</td><td data-h="Why">The motor encoder repeats every turn, so at power-up it can’t tell where the output is.</td><td data-h="Tradeoff">One more ring and board</td></tr>
+<tr><th scope="row">Thermal paste and a black housing</th><td data-h="Alternatives">Dry joints, bare metal</td><td data-h="Why">At 20 N·m the winding reaches 110 °C with dry joints and 125 °C with a bare housing, against 91.</td><td data-h="Tradeoff">Paste life is not known yet</td></tr>
+<tr><th scope="row">No holding brake</th><td data-h="Alternatives">Brake</td><td data-h="Why">An electrical brake slows a falling limb from about 22 to 3.8 rad/s.</td><td data-h="Tradeoff">It can’t hold the limb, which needs a sprung stop</td></tr>
+</tbody>
+</table>
+<p>Some choices I carried through without comparing them: the 20° pressure angle, straight teeth, holding the ring still, four spokes, and the motor.</p>
+<figure id="planetary-exploded"><img src="img/planetary-exploded.webp" width="2400" height="601" loading="lazy" alt="Exploded view of every main part along the axis, from the bearing ring to the rear cap."><figcaption>The gear half and the motor half are assembled separately, then slide together over the sun shaft.</figcaption></figure>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">7</span>What went wrong</h3>
+<table class="text" aria-label="Mistakes that changed the design">
+<thead><tr><th scope="col">Mistake</th><th scope="col">How I found it</th><th scope="col">What it changed</th></tr></thead>
+<tbody>
+<tr><th scope="row">The sun twisted</th><td data-h="How I found it">I assumed an almost even load along the teeth, a factor of 1.15. A 3D model gave 6.1, with one end of the teeth doing the work.</td><td data-h="What it changed">The gears moved out of the motor, onto a stiffer sun with bigger teeth</td></tr>
+<tr><th scope="row">Gears passed with an error missing</th><td data-h="How I found it">Real tooth flanks are wavy by about 6 µm. Adding that dropped the rating from 75 to 27 N·m.</td><td data-h="What it changed">Bigger teeth, a separate hard ring and class 4 grinding, for 0.43 kg more</td></tr>
+<tr><th scope="row">The sun sat off centre</th><td data-h="How I found it">Adding up every part that moves it gave 30.5 µm, where I had used 14. The gears then passed only 58 N·m.</td><td data-h="What it changed">A floating sun, barrel-shaped planet pins, and a peak of 72 N·m instead of 75</td></tr>
+<tr><th scope="row">The gauge missed the strain</th><td data-h="How I found it">The first beams showed 564 µε on paper, but only about 117 under a real gauge.</td><td data-h="What it changed">Flat spokes with shear gauges</td></tr>
+<tr><th scope="row">Heat tables used cold magnets</th><td data-h="How I found it">With warm magnets, 22 N·m steady took the winding to 111 °C, over the 110 limit.</td><td data-h="What it changed">A steady rating of 20 N·m instead of 22</td></tr>
+</tbody>
+</table>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">8</span>Against the Wolfrom</h3>
+<table aria-label="Planetary and Wolfrom actuators compared">
+<thead><tr><th scope="col">Final designs, not built</th><th scope="col">Planetary</th><th scope="col">Wolfrom</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ratio</th><td>8.77</td><td>57</td></tr>
+<tr><th scope="row">Peak and steady torque</th><td>72 / 20 N·m</td><td>90 / 30 N·m</td></tr>
+<tr><th scope="row">Full torque up to</th><td>2 rad/s</td><td>3 rad/s</td></tr>
+<tr><th scope="row">Mass</th><td>3.33 kg</td><td>4.03 kg</td></tr>
+<tr><th scope="row">Diameter</th><td>119.5 mm</td><td>116 mm</td></tr>
+<tr><th scope="row">Length</th><td>92.95 mm</td><td>129.3 mm</td></tr>
+<tr><th scope="row">Torque to push it back</th><td>0.90 N·m</td><td>2 to 12 N·m</td></tr>
+<tr><th scope="row">Rotor inertia at the output</th><td>0.048 kg·m²</td><td>0.25 kg·m²</td></tr>
+<tr><th scope="row">Gearbox efficiency</th><td>96%</td><td>74%</td></tr>
+<tr><th scope="row">Backlash</th><td>24 arcmin</td><td>13 arcmin</td></tr>
+<tr><th scope="row">Winding at steady torque, 2 rad/s</th><td>91 °C</td><td>59 °C</td></tr>
+</tbody>
+</table>
+<p>The planetary suits a joint that needs to give when pushed; the Wolfrom suits one that holds weight. Their targets and assumed damping differ, so this table shows the tradeoff rather than a winner.</p>
+</section>
+<section class="sheet" data-project="Planetary actuator">
+<h3><span class="n">9</span>Next steps</h3>
+<p>Ask a gear shop whether it can grind a 13-tooth sun to class 4, since the gear set fails without it. Ask the motor maker for the torque at 62 A when hot. Then lay out and test the guard board. On the first prototype, check the sun shaft’s friction before going above 64 N·m, and measure the torque error at standstill.</p>
 </section>
 </article>
 
